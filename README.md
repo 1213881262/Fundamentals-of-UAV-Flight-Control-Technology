@@ -34,7 +34,7 @@
 | [04](#04--线性代数) | 线性代数 · 旋转、协方差与混控矩阵 | NED / FRD / ENU 约定、ZYX 欧拉角、四元数归一化与 slerp、矩阵在飞控中的四类用途 |
 | [05](#05--信号与系统) | 信号与系统 · 采样、滤波与相位代价 | 采样与混叠、PT1 / Biquad / 动态陷波 / RPM Filter、D 项单独滤波、延迟预算 |
 | [06](#06--开源飞控框架) | 开源飞控框架 · 四种工程取舍 | PX4、ArduPilot、Betaflight、iNAV 逐个拆解 + 八维度对照表 |
-| [07](#07--地面站与调试) | 地面站与调试 · 把日志变成判断 | 四大地面站、八步标准流程、PID 调参方法、日志格式对照、故障排查表 |
+| [07](#07--地面站与调试) | 地面站与调试 · 把日志变成判断 | 四大地面站、八步标准流程、PID 调参方法、日志格式对照、**HUD 报错速查（PreArm / Arm 38 条 + 飞行中 9 条，逐条带源码行号）**、故障排查表 |
 | [08](#08--起飞检查清单) | 起飞检查清单 · 起飞前 12 项 | 12 项预飞检查（本地存储）、后续学习路线 |
 
 ### 交互演示索引
@@ -46,6 +46,8 @@
 | 03 | [一维卡尔曼高度融合](#%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C-03--%E4%B8%80%E7%BB%B4%E5%8D%A1%E5%B0%94%E6%9B%BC%E9%AB%98%E5%BA%A6%E8%9E%8D%E5%90%88) | [03 · 多源数据融合](#03--多源数据融合) |
 | 04 | [欧拉角 → 旋转矩阵 / 四元数](#%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C-04--%E6%AC%A7%E6%8B%89%E8%A7%92--%E6%97%8B%E8%BD%AC%E7%9F%A9%E9%98%B5--%E5%9B%9B%E5%85%83%E6%95%B0) | [04 · 线性代数](#04--线性代数) |
 | 05 | [一阶低通：截止频率的代价](#%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C-05--%E4%B8%80%E9%98%B6%E4%BD%8E%E9%80%9A%E6%88%AA%E6%AD%A2%E9%A2%91%E7%8E%87%E7%9A%84%E4%BB%A3%E4%BB%B7) | [05 · 信号与系统](#05--信号与系统) |
+
+除这五个仿真演示外，[07 · 地面站与调试](#07--地面站与调试) 的 HUD 报错表上还有一个关键字过滤框：输入 `compass`、`HDOP`、`frame class`、`vibration` 等任意片段即实时隐藏不匹配的行，并显示「命中 / 总数」，按 Esc 清空。README 里的表格是其完整静态版本，不含过滤交互。
 
 ---
 
@@ -138,7 +140,7 @@ $$FM = P_{\mathrm{ideal}} / P_{\mathrm{actual}}$$
 | 主题 | 内容 |
 | --- | --- |
 | 桨盘载荷与悬停效率 | 桨盘载荷 $W/A$ 越大，诱导速度越高，悬停效率越低。大直径低转速的桨盘能用更小的诱导功率托起同样的重量，这是长航时机型的第一性原理。 |
-| 前飞与平移升力 | 前飞时桨盘获得来流，诱导功率下降。多旋翼通常在 8–15 m/s 区间效率改善明显；继续加速后机体阻力占主导，功率曲线会重新上升。 |
+| 前飞与平移升力 | 前飞时桨盘获得来流（前进比 μ 增大），诱导功率下降；继续加速后机体寄生阻力占主导，总功率重新上升，因此存在一个效率峰值空速。拐点位置随风量、桨距、桨盘载荷与机体阻力变化很大——以自己机型的「电流—空速」曲线实测为准，不要套用别人的数值区间。 |
 | 地面效应 | 离地一个桨径以内，下洗被地面压缩，诱导速度降低，相同转速产生更大推力。起降阶段的手感变化，部分来自这里。 |
 | 涡环与快速下降 | 垂直下降速度过大时，桨盘可能吸入自身下洗气流形成涡环，出现抖动与掉高。规范做法是带一点前飞分量，或限制下降率。 |
 
@@ -153,6 +155,10 @@ $$L = \tfrac{1}{2}\rho V^{2} S\, C_L$$
 > [!TIP] 调参经验 / PROP
 >
 > 竞速机用 5 寸三叶、高 KV 换取响应；远航机用 7–10 寸低 KV 换取效率。换桨后必须重新检查电流、电调温度与 PID——气动特性变了，控制回路也跟着变。
+
+> **依据 / SOURCES**
+> 升力公式 $L = \tfrac{1}{2}\rho V^{2} S C_L$ 与失速由迎角决定，属标准空气动力学，可对照 NASA 的入门条目 [Lift Equation](https://www.grc.nasa.gov/www/k-12/airplane/lifteq.html)。桨盘载荷—诱导功率、前飞来流降低诱导功率、地面效应与涡环状态为动量理论与叶剖面理论的定性结论（方向可靠，具体数值随机架而异）。
+> **本页刻意不给数值：**效率峰值空速、涡环出现的下降率、地面效应影响高度区间——这些都与桨径、桨距、重量和机体外形强相关，任何跨机型的「通用数字」都不可信，请以自己机型的电流 / 振动实测为准。桨径与 KV 的搭配属于社区共识型经验，标注在本卡片内。
 
 ---
 
@@ -269,6 +275,10 @@ $$\begin{bmatrix} M_1 \\ M_2 \\ M_3 \\ M_4 \end{bmatrix} = \begin{bmatrix} 1 & -
 >
 > 先机械（桨、螺丝、软安装），再滤波，最后 PID。每次只改一个量，用日志验证，而不是凭一次悬停的手感。失控保护与解锁检查必须在第一次推油门前完成。
 
+> **依据 / SOURCES**
+> 混控演示的电机编号与转向取自 ArduPilot 的 Quad X 定义：`MOTOR_FRAME_TYPE_X` 中 1 号位 45°/CCW、2 号 −135°/CCW、3 号 −45°/CW、4 号 135°/CW（[libraries/AP_Motors/AP_MotorsMatrix.cpp:589-597](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Motors/AP_MotorsMatrix.cpp)，Copter-4.4.4），与官方 [Autopilot Output Functions](https://ardupilot.org/plane/docs/common-rcoutput-mapping.html) 里「motor1 = 前右、motor2 = 后左、motor3 = 前左、motor4 = 后右」的说明一致。同一份源码里还有 `MOTOR_FRAME_TYPE_BF_X`（`:624-636`）：1 号后右、2 号前右、3 号后左、4 号前左，正是 Betaflight 的序号——从 FPV 机架迁到 ArduPilot 时不必重排线，选对 FRAME_TYPE 即可。
+> 串级结构、PID 公式、限幅与抗饱和为经典控制理论的标准内容；「内环显著快于外环」是带宽分离原则的通俗表述。本页演示是线性简化模型，不含电机一阶滞后、饱和恢复与延迟，不能当作真实性能预测。
+
 ---
 
 ## 03 · 多源数据融合
@@ -292,11 +302,11 @@ $$\begin{bmatrix} M_1 \\ M_2 \\ M_3 \\ M_4 \end{bmatrix} = \begin{bmatrix} 1 & -
 
 ### 互补滤波：用重力拉住陀螺
 
-陀螺积分提供高频姿态，加速度计在低频提供重力方向。互补滤波用系数 $\alpha$ 把两者加权：$\alpha$ 接近 1 时更信陀螺，动态好但漂移慢；接近 0 时更信加速度计，受振动与线性加速度影响大。Mahony 与 Madgwick 在此基础上用 PI 修正或梯度下降，把误差反馈到陀螺零偏上。
+陀螺积分提供高频姿态，加速度计在低频提供重力方向。互补滤波用系数 $\alpha$ 把两者加权：$\alpha$ 越接近 1 越信陀螺，响应快、但零偏与积分漂移会一路累积；$\alpha$ 越接近 0 越信加速度计，长期不漂，却会被振动与线性加速度带偏。Mahony 与 Madgwick 在此基础上用 PI 修正或梯度下降，把误差反馈到陀螺零偏上。
 
 $$\hat{\theta}_{k+1} = \alpha\left(\hat{\theta}_{k} + \omega\,dt\right) + (1-\alpha)\,\theta_{\mathrm{acc}}$$
 
-一维互补滤波：$\alpha$ 常用 0.95–0.99，按采样率与噪声特性调整。
+一维互补滤波：$\alpha$ 必须跟采样率一起定——每秒实际保留的陀螺权重是 $\alpha^{f_s\cdot 1\,\mathrm{s}}$，同样的 $\alpha$ 在 1 kHz 与 8 kHz 下含义完全不同，不存在通用数值。
 
 ```js
 // Mahony（简化伪代码）
@@ -308,7 +318,7 @@ q         = normalize(q)                           // 每步归一化
 
 ### EKF：把不确定性也算进去
 
-卡尔曼滤波维护状态均值与协方差：预测步用运动模型传播不确定性，更新步用观测把方差收紧。EKF 对非线性模型做一阶线性化。PX4 EKF2 与 ArduPilot EKF3 都是 24 维状态估计器，包含姿态、速度、位置、零偏、风与磁偏。
+卡尔曼滤波维护状态均值与协方差：预测步用运动模型传播不确定性，更新步用观测把方差收紧。EKF 对非线性模型做一阶线性化。PX4 的 EKF2 与 ArduPilot 的 EKF3 都是 **24 维**状态估计器：前者源码写明 `_k_num_states{24}`（`src/modules/ekf2/EKF/ekf.h:62`，v1.14.0），后者状态向量按 `Vector24` 排布（`libraries/AP_NavEKF3/AP_NavEKF3_core.h` 的 `state_elements`，Copter-4.4.4）。两边编号几乎一致：姿态四元数 0–3、速度 4–6、位置 7–9、陀螺零偏 10–12、加计零偏 13–15、地磁 16–18、水平风 22–23；只有 19–21 语义不同——ArduPilot 放机体磁场，PX4 放磁力计零偏（`ekf.h:907-940`）。所以「24 维」不能当成两者等价的说法。
 
 $$\hat{x}^{-} = F\hat{x} + Bu \qquad P^{-} = F P F^{\mathsf T} + Q$$
 
@@ -359,7 +369,12 @@ check:    P must stay symmetric, positive-definite and converging
 
 > [!WARNING] 振动与估计 / VIBRATION
 >
-> 桨叶不平衡带来的数百赫兹振动会直接污染加速度计，让融合把「振动」当成「重力」。先解决机械振动，再谈估计器参数；否则你会不断用更重的滤波去掩盖一个结构问题。
+> 桨叶不平衡带来的中高频振动会直接污染加速度计，让融合把「振动」当成「重力」。先解决机械振动，再谈估计器参数；否则你会不断用更重的滤波去掩盖一个结构问题。ArduPilot 的判定是可查的：日志 `VIBE` 各轴低于 30 m/s/s 通常可接受，超过 30 可能有问题，超过 60 几乎一定会影响位置 / 高度保持；`Clip0/1/2` 记录加速度计触到 16 G 上限的次数，理想为 0、低于 100 一般可接受。该数值本身由「5 Hz 高通去除机体运动 + 差方在 2 Hz 滤波后开方」算出（`AP_InertialSensor.cpp` 的 `calc_vibration_and_clipping()`）。EKF 端另有自动补偿：垂直速度新息为正且方差 > 1.0 时启动抗振增益（`ArduCopter/ekf_check.cpp:247-282`）。
+
+> **依据 / SOURCES**
+> 24 维状态与编号：[ArduPilot · AP_NavEKF3_core.h（`state_elements` / `Vector24`）](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_NavEKF3/AP_NavEKF3_core.h)、[PX4 · ekf.h:62, 907-940](https://github.com/PX4/PX4-Autopilot/blob/v1.14.0/src/modules/ekf2/EKF/ekf.h)。
+> 振动阈值与 `Clip` 判据、以及「5 Hz 高通 + 2 Hz 低通」的日志滤波算法：ArduPilot [Measuring Vibration](https://ardupilot.org/copter/docs/common-measuring-vibration.html)（CC BY-SA）。抗振补偿的触发条件：[ArduCopter/ekf_check.cpp:247-304](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/ekf_check.cpp)。
+> 预测 / 更新公式与互补滤波的加权关系为标准估计理论与教科书内容；本页的演示曲线是二维简化模型（高度 + 垂直速度），只用于建立直觉，不代表真实 EKF 的量测集合。
 
 ---
 
@@ -383,7 +398,7 @@ check:    P must stay symmetric, positive-definite and converging
 
 $$R = R_z(\psi)\cdot R_y(\theta)\cdot R_x(\varphi)$$
 
-先滚转、再俯仰、最后偏航；顺序不同，结果不同。
+同一个乘积的两种读法：绕机体轴「先滚转、再俯仰、最后偏航」，或绕固定轴从 Z 到 X 依次外旋。顺序换了结果就不同。
 
 $$R^{\mathsf T}R = I \qquad \det R = 1$$
 
@@ -430,11 +445,15 @@ $$\mathrm{slerp}(q_0,\,q_1,\,t) = q_0\left(q_0^{-1}q_1\right)^{t}$$
 
 **应当观察到**：矩阵第三列就是机体 Z 轴在世界系中的方向；只动 Yaw 时第一、二行随之旋转而第三行不变，这直观说明了偏航绕「世界 Z」的旋转特性；把 Pitch 拉到 ±90° 附近，滚转与偏航的作用方向趋于一致，即万向锁（Gimbal lock）的表现，而此时四元数四个分量依然连续有效——这正是飞控内部用四元数而不用欧拉角做状态的原因。三轴同时非零时矩阵元素会明显交叉耦合，说明「先滚转、再俯仰、最后偏航」的顺序不可交换。
 
-> [!NOTE] 使用 ZYX 内旋约定（yaw → pitch → roll）。画面为轴测投影，仅用于理解方向，不参与飞控计算。
+> [!NOTE] 演示采用上面的 ZYX 乘积（$R = R_z R_y R_x$，代码里即 `m00 = cy·cp` 那一组）。画面为轴测投影，仅用于理解方向关系，不参与任何飞控计算。
 
 > [!IMPORTANT] 数值细节 / NORMALIZE
 >
 > 单位四元数需要每步归一化；长时间积分后的四元数会「变长」，旋转矩阵随之缩放，表现为姿态估计慢性失真。EKF 用误差状态法避免这一问题。
+
+> **依据 / SOURCES**
+> 「两大栈都用四元数表示姿态」可回源码确认：ArduPilot EKF3 的状态 `0..3` 即 `QuaternionF quat`（[AP_NavEKF3_core.h · state_elements](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_NavEKF3/AP_NavEKF3_core.h)），PX4 EKF2 的 `ekf.h` 同样以四元数为首组状态并按 24 维协方差传播（[src/modules/ekf2/EKF/ekf.h:62, 907-940](https://github.com/PX4/PX4-Autopilot/blob/v1.14.0/src/modules/ekf2/EKF/ekf.h)）。
+> SO(3) 性质、ZYX 欧拉角、$v' = q v q^{*}$、slerp、最小二乘校准与 $\tau = M\omega^2$ 的控制分配均为线性代数与刚体运动学的标准结论，不属于本页的原创判断。NED / FRD 与 ENU / FLU 的符号差异请把你自己的外参写成矩阵再逐轴核对，跨系统联调时这是最常见的错误来源。
 
 ---
 
@@ -442,7 +461,7 @@ $$\mathrm{slerp}(q_0,\,q_1,\,t) = q_0\left(q_0^{-1}q_1\right)^{t}$$
 
 **05 / SIGNALS & SYSTEMS** · 信号与系统：采样、滤波与相位代价。
 
-滤波不是为了把曲线变漂亮，而是为了在噪声与相位之间取舍。陀螺环越高频，振动越容易折叠进控制带宽；滤波器越重，相位滞后越大，振荡反而更难压。
+滤波不是为了把曲线变漂亮，而是为了在噪声与相位之间取舍。采样率决定哪些振动会被折叠进控制带宽，滤波器决定剩下的噪声能穿过多少；滤波越重，相位滞后越大，振荡反而越难压。
 
 ### 采样与混叠
 
@@ -452,7 +471,7 @@ $$f_{\mathrm{alias}} = \left| f - k\,f_s \right|$$
 
 600 Hz 振动 @ 1 kHz 采样 → 折叠到 400 Hz。
 
-工程做法是组合拳：ADC 前模拟低通、数字滤波、合理降采样，而不是只在控制输出端做一层滤波。Betaflight 的陀螺采样常带 32 kHz 过采样与片内滤波，再降到 8 kHz 环路。
+工程做法是组合拳：ADC 前模拟低通、数字滤波、合理降采样，而不是只在控制输出端做一层滤波。开源 FPV 固件的常规做法是让陀螺采样率高于 PID 环速率，在数字域先滤波再降采样交给环路；具体倍率取决于目标板与固件配置，不要记成固定数字。
 
 ### 滤波器工具箱
 
@@ -498,6 +517,11 @@ $$|H| = \frac{1}{\sqrt{1 + (f/f_c)^{2}}} \qquad \angle H = -\arctan\left(f/f_c\r
 >
 > 先用日志找振动频率，再用陷波打掉它，最后才用低通收尾。盲目降低截止频率，只会用延迟换安静，最终在姿态响应上付出代价。
 
+> **依据 / SOURCES**
+> 本节可核对的部分都是公式代入：混叠频率 $f_{\mathrm{alias}} = |f - k f_s|$（600 Hz 落在 1 kHz 采样上即 400 Hz）、一阶 RC 的幅频 / 相频与群延迟 $\tau_g \approx 1/(2\pi f_c)$、PWM 400 Hz 对应 2.5 ms 周期——属信号与系统教材结论，本页演示图直接由这些公式算出。
+> 振动量的判据与「先看频谱再调滤波」的做法来自 ArduPilot [Measuring Vibration](https://ardupilot.org/copter/docs/common-measuring-vibration.html)。
+> **未给出数值的地方是有意为之：**各陷波的中心频率、Q 值与低通截止频率都依赖具体机架、桨与电机，任何「通用值」都会误导；请用你自己机型的 FFT / Blackbox 频谱定位。
+
 ---
 
 ## 06 · 开源飞控框架
@@ -510,7 +534,7 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 
 `AUTOPILOT` · 科研与行业 · 模块化飞行栈 —— NuttX / uORB / EKF2 / ROS 2
 
-发布/订阅总线把传感器、估计、控制与导航解耦为可替换模块。EKF2 是 24 维状态估计器，原生支持 MAVLink、MAVSDK、ROS 2（uXRCE-DDS）与 Gazebo SITL。适合需要二次开发、集群与载荷集成的项目。
+发布/订阅总线把传感器、估计、控制与导航解耦为可替换模块。EKF2 是 24 维状态估计器（`_k_num_states{24}`，`src/modules/ekf2/EKF/ekf.h:62`，v1.14.0），原生支持 MAVLink、MAVSDK、ROS 2（uXRCE-DDS）与 Gazebo SITL。适合需要二次开发、集群与载荷集成的项目。
 
 **适合**：科研、集群、行业应用、ROS 2 集成 · 文档：<https://docs.px4.io/>
 
@@ -524,9 +548,9 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 
 ### Betaflight
 
-`FPV` · FPV 竞速 · 极致角速率环 —— STM32 / 8 kHz 陀螺 / Feedforward / Blackbox
+`FPV` · FPV 竞速 · 极致角速率环 —— STM32 / Gyro 8 kHz（典型） / Feedforward / Blackbox
 
-以角速率控制为核心，feedforward、动态陷波、RPM Filter、Airmode 等特性围绕手感与响应优化；Blackbox 日志是调参标准工具。没有自主航线能力，专注手动飞行。
+以角速率控制为核心，feedforward、动态陷波、RPM Filter、Airmode 等特性围绕手感与响应优化；Blackbox 日志是调参标准工具。它**没有任务级自主航线**，但自 4.x 起内置 *GPS Rescue*：失控后按「爬升—回航—下降—上锁」兜底，默认参数即要求 `minSats = 8`、`allowArmingWithoutFix = false`、返航高度 30 m（`src/main/pg/gps_rescue_multirotor.c:33-50`）。这是应急手段，不是导航系统。
 
 **适合**：穿越机、竞速、花飞与自由式飞行 · 文档：<https://betaflight.com/>
 
@@ -546,10 +570,10 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 | --- | --- | --- | --- | --- |
 | 定位 | 模块化飞控栈 | 跨载具自驾仪 | FPV 率环固件 | 导航分支 |
 | 载具 | 多旋翼 / 固定翼 / VTOL | 多旋翼 / 固定翼 / 车船潜 | 多旋翼为主 | 多旋翼 / 固定翼 |
-| 状态估计 | EKF2（24 状态） | EKF3（24 状态） | 互补 / 简化 | 简化 EKF / 互补 |
-| 实时系统 | NuttX | ChibiOS / NuttX | 裸机 + 调度 | 裸机 + 调度 |
-| 主循环量级 | ~250 Hz – 1 kHz | ~400 Hz | 陀螺 8 kHz | 1–4 kHz |
-| 自主导航 | 完整 | 完整 | 无 | 基础 |
+| 状态估计 | EKF2（24 状态，`ekf.h:62`） | EKF3（24 状态，`AP_NavEKF3_core.h`） | 互补式姿态解算，无位置 EKF | 导航滤波器 + 姿态解算（依版本） |
+| 实时系统 | NuttX | ChibiOS / NuttX | 裸机 + 协作调度器 | 裸机 + 协作调度器 |
+| 控制循环量级 | 由 uORB 以 IMU 数据驱动，速率依版本与配置 | `SCHED_LOOP_RATE` 默认 400 Hz（可配） | PID 循环随陀螺速率，典型数 kHz | 同 BF 体系，典型 1–4 kHz（依目标） |
+| 自主导航 | 完整（任务 / 航线 / 避障接口） | 完整（任务 / 航线 / 地形 / Lua） | 仅 GPS Rescue 应急返航 | 基础（航点 / 返航 / 定高） |
 | 常用地面站 | QGroundControl | Mission Planner / QGC | BF Configurator | iNAV Configurator |
 | 典型用户 | 科研 / 行业 | 任务 / 固定翼 | 竞速 / 花飞 | 远航 / 入门自主 |
 
@@ -557,13 +581,17 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 >
 > 穿越机 → Betaflight；航点测绘与固定翼长航时 → ArduPilot；科研、ROS 2 与集群 → PX4；想要 BF 的调参手感再加简单返航 → iNAV。四者的共同骨架都是「传感器 → 估计 → 控制 → 混控」，差异在模块边界、调度方式与工具链。
 
+> **依据 / SOURCES**
+> 表中可核对的数字均来自源码：[ArduPilot · AP_Scheduler.cpp:37-40](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Scheduler/AP_Scheduler.cpp)（`SCHED_LOOP_RATE` 默认：Copter / Heli / Sub 为 400，其余载具 50）；[PX4 · ekf.h:62, 907-940](https://github.com/PX4/PX4-Autopilot/blob/v1.14.0/src/modules/ekf2/EKF/ekf.h)（EKF2 状态数 24 与各状态编号）；[ArduPilot · AP_NavEKF3_core.h](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_NavEKF3/AP_NavEKF3_core.h)（EKF3 的 `state_elements` / `Vector24`）；[Betaflight · gps_rescue_multirotor.c:33-50](https://github.com/betaflight/betaflight/blob/master/src/main/pg/gps_rescue_multirotor.c)（GPS Rescue 及其默认参数）。
+> **标注为「典型 / 依配置」的条目**（Betaflight 陀螺速率、iNAV 循环量级、状态估计类型）只给量级方向，具体数值由目标板、固件版本与参数决定，本页不把它们当成结论；PX4 主循环不给单一数字，因为其速率由 uORB 订阅与调度决定而非全局常量。
+
 ---
 
 ## 07 · 地面站与调试
 
 **07 / GCS & DEBUGGING** · 地面站与调试：把日志变成判断。
 
-地面站是飞控的可视化外壳：参数、校准、日志、失效保护都在这里完成。会看日志的人，调参效率通常是别人的数倍。
+地面站是飞控的可视化外壳：参数、校准、日志、失效保护都在这里完成。会不会读飞控给出的那条文本，决定你是带着依据排障，还是靠猜。
 
 ### 四个地面站
 
@@ -592,10 +620,10 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 | 固件 | 方法 | 做法 |
 | --- | --- | --- |
 | Betaflight | 手动迭代 | 从默认值开始：先调 P 让响应跟手，再用 D 压超调，I 处理慢漂与风，FF 提升摇杆跟随。RPM / 动态陷波到位后再动 D。 |
-| ArduPilot | Autotune | 在自稳或定高模式下自动激励各轴，生成 ATC_RAT_* 参数。Autotune 前必须完成滤波与机械检查，否则自动整定会放大问题。 |
+| ArduPilot | Autotune | 官方流程是在 **AltHold** 里做：飞机先要在定高下「基本能飞」，因为整定靠的是三个轴的反复 twitch。它自动整定 Stabilize P、Rate 的 P/D 与最大角加速度，输出到 `ATC_RAT_*` 等参数。做之前先按官方建议把动态陷波（Harmonic Notch）配好，必要时先跑 QuikTune，否则自动整定会放大噪声甚至炸机。注意 Autotune 开关在 Stabilize 下也会生效——没准备好别拨。 |
 | PX4 | 日志驱动 | 用 Flight Review 看角速率跟踪误差与电机输出。先确认估计与滤波正常，再微调 MC_ROLLRATE_P 等参数，用日志验证每一步。 |
 
-经验对照：
+经验对照（**经验判断 / 非源码结论**：它是排查顺序的提示，不是因果结论；同一现象的真实成因请用日志确认——振动频谱、电机饱和度、姿态跟踪误差）：
 
 | 现象 | 优先怀疑 |
 | --- | --- |
@@ -603,6 +631,10 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 | 低频摆 | 降 I 或查重心 |
 | 上升慢 | P 偏小或电压不足 |
 | 刹车软 | FF / D 不足 |
+
+> **依据 / SOURCES**
+> ArduPilot 侧的整定流程、AltHold 前置条件、陷波先行与 `ATC_RAT_*` / `AUTOTUNE_AGGR` / `ATC_INPUT_TC` 的作用，取自官方 [AutoTune](https://ardupilot.org/copter/docs/autotune.html)、[Manual tuning of Roll and Pitch](https://ardupilot.org/copter/docs/ac_rollpitchtuning.html)、[Managing Gyro Noise](https://ardupilot.org/copter/docs/common-imu-notch-filtering.html)（CC BY-SA）。HUD 上的进度与结果文本核对自 [AC_AutoTune_Multi.cpp:119, 490-492](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AC_AutoTune/AC_AutoTune_Multi.cpp)（Copter-4.4.4）。
+> PX4 的日志复盘入口是 [Flight Review](https://review.px4.io/)，参数名如 `MC_ROLLRATE_P` 属其姿态/角速率控制器一组。Betaflight 的 PID 与 FF 结构可回源码看 [src/main/flight/pid.c](https://github.com/betaflight/betaflight/blob/master/src/main/flight/pid.c)。
 
 ### 日志分析：每种固件看什么
 
@@ -614,13 +646,124 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 | PX4 | ULog (.ulg) · Flight Review | 振动、姿态跟踪、执行器饱和、EKF 新息、电池 | 角速率跟踪误差持续偏大 = 增益或延迟问题；新息超限 = 观测被拒绝 |
 | ArduPilot | DataFlash (.bin) · Mission Planner | VIBE、RATE、IMU、GPS、EKF3 | 振动长期高于 30 m/s² 需处理；EKF 新息频繁超限先查 GPS/磁 |
 
+> **依据 / SOURCES**
+> 日志扩展名与工具为各项目的公开格式：Betaflight `.bbl`、PX4 `.ulg`（Flight Review）、ArduPilot DataFlash `.bin`。
+> ArduPilot 的振动判据（低于 30 m/s/s 通常可接受、超过 60 几乎一定影响定高 / 定点，`Clip` 对应 16 G 削顶）取自 [Measuring Vibration](https://ardupilot.org/copter/docs/common-measuring-vibration.html)；该页同时说明 `LOG_BITMASK` 建议直接设为 65535、用 `LOG_FILE_RATEMAX` 控制体积——想复盘就先别省日志。
+> 表中「典型判据」列给的是解读方向；具体阈值（贴顶比例、新息上限）请按你自己机型的基线判定，本页不虚构通用门限。
+
+### HUD 报错速查：PreArm / Arm 在说什么
+
+![HUD 报错速查专栏：读法三原则、MAV_SEVERITY 等级表与关键字过滤条](assets/img/gcs-hud.png)
+
+HUD 上那行红字不是随机文案。ArduPilot 的解锁检查失败文本由 `check_failed()` 统一生成：先在原文前套上 `PreArm: %s` 或 `Arm: %s` 前缀，再按 MAVLink 的 `MAV_SEVERITY` 发给地面站（`libraries/AP_Arming/AP_Arming.cpp:217-262`，Copter-4.4.4）。前缀说明是哪一类检查拦住了你，等级说明该不该立刻管，文本才说明去查什么。下面每一条都按源码行号与官方文档逐条核对过。
+
+> [!IMPORTANT] 读法三原则 / HOW TO READ
+>
+> 1. **先看等级再看字。** 拦住解锁的文本默认就是 CRITICAL，飞行中的失效保护同级别；INFO 与 NOTICE 多是进度和结果，DEBUG 是降级后的噪声。
+> 2. **`PreArm:` 是「不让你解锁」，不是飞控坏了。** 官方流程是连上地面站、打开遥控器、试着解锁，HUD 会以红色显示**第一条**失败原因，逐条解决而不是同时抓。
+> 3. **报错消失不等于问题解决。** 关掉某个检查位后该检查根本不再执行；仍会上报的分支会被降级成 DEBUG，多数地面站默认不显示（`AP_Arming.cpp:233-237`）。
+
+**表：MAV_SEVERITY 等级、来源与处置优先级**
+
+| 值 / 等级 | MAVLink 官方定义（摘要） | ArduPilot 中的典型来源 | 该不该管 |
+| --- | --- | --- | --- |
+| 0 EMERGENCY | 系统已不可用，属于 panic 级 | 飞控极少用 statustext 发这一级 | 立即处置，已起飞就降落 |
+| 1 ALERT | 需要立即采取行动；非关键系统出错 | 同上 | 立即处置 |
+| 2 CRITICAL | 必须立即采取行动；主系统失效 | 解锁检查失败的默认等级（`AP_Arming.cpp:233`）；EKF 新息超限、振动补偿启动 | 必须先解决，否则别起飞 |
+| 3 ERROR | 次级 / 冗余系统出错 | 冗余传感器相关告警 | 当天处理 |
+| 4 WARNING | 不解决将来会出错；官方举例为低电量告警 | 提前量告警（如 EKF 主核切换 `ekf_check.cpp:243`） | 记进检查项，落地查 |
+| 5 NOTICE | 发生了不寻常的事，但不是错误，应查根因 | AutoTune 单轴完成与结果（`AC_AutoTune_Multi.cpp:490-492`） | 事后复盘时看 |
+| 6 INFO | 正常运行信息，无需动作 | Arming motors（`ArduCopter/AP_Arming.cpp:717`）、AutoTune 进度 | 可忽略 |
+| 7 DEBUG | 调试信息，正常运行不应出现 | 被关掉的检查位仍然上报时的降级等级（`AP_Arming.cpp:233-237`） | 排障时把地面站过滤等级放到最低 |
+
+在线页面里这张表下面有一个关键字过滤框（`compass`、`HDOP`、`frame class`、`vibration`……），会实时隐藏不匹配的行并显示「命中 / 总数」；README 里的表格是完整静态版。
+
+**表：ArduPilot Copter 常见 PreArm / Arm 报错、触发条件与出处**
+
+| HUD 原文（源码字面量）· 出处 | 中文与触发条件 | 先查什么 |
+| --- | --- | --- |
+| `PreArm: 3D Accel calibration needed` · `AP_Arming.cpp:440` | 还没做加速度计（3D）校准 | 地面站完成加速度计校准；官方要求重做后让飞控预热再重启 |
+| `PreArm: Accels inconsistent` · `AP_Arming.cpp:452` | 两颗加速度计差异超过阈值（文档举例 0.75 m/s/s，阈值即 ARMING_ACCTHRESH） | 重校 + 预热重启；持续失败按官方建议换飞控。内燃机动力机型可查 ARMING_OPTIONS bit 2 |
+| `PreArm: Gyros inconsistent` · `AP_Arming.cpp:458` | 两颗陀螺一致性差（文档举例 ≥5 deg/s） | 上电后保持静止等校准完成；桌面有振动就换个地方 |
+| `PreArm: Compass not healthy` · `AP_Arming.cpp:523` | 罗盘没有给出有效数据 | 查接线、罗盘是否启用、外参配置 |
+| `PreArm: Compass offsets too high` · `AP_Arming.cpp:543` | 罗盘偏置超出 COMPASS_OFS_MAX | 远离机架金属与电源线重校；必要时按官方建议禁用内置罗盘 |
+| `PreArm: Check mag field: …, max …, min …` · `AP_Arming.cpp:550` | 实测磁场强度超出允许区间 | 换场地（远离钢筋、扬声器、大块金属）后重校；阈值见 ARMING_MAGTHRESH |
+| `PreArm: Compasses inconsistent` · `AP_Arming.cpp:556` | 多罗盘之间方向或场强对不上 | 核对 COMPASS_ORIENT，重校，必要时禁用内置 |
+| `PreArm: GPS 1: Bad fix` · `AP_Arming.cpp:594` | 该 GPS 没有可靠定位 | 到开阔地等星；排查图传 / 电源的射频干扰 |
+| `PreArm: AHRS: waiting for home` · `AP_Arming.cpp:606` | 还没有定位，无法设定 HOME 点 | 同上；室内基本无解，搬出去 |
+| `PreArm: GPS positions differ by XX.Xm` · `AP_Arming.cpp:613` | 双 GPS 报告位置差过大（文档举例 ≥50 m） | 查两台 GPS 的安装朝向、接线与干扰源 |
+| `PreArm: GPS and AHRS differ by X.Xm` · `AP_Arming.cpp:629` | GPS 与 EKF 位置差过大（文档举例 ≥10 m） | 等收敛或挪到天空开阔处再试 |
+| `PreArm: High GPS HDOP` · `ArduCopter/AP_Arming.cpp:388` | HDOP 劣于 GPS_HDOP_GOOD；单独报这一条是为了避免和「完全没锁星」混淆 | 等星或换位置。官方明确：调大 GPS_HDOP_GOOD「很少是个好主意」 |
+| `PreArm: Logging failed` / `No SD card` / `Logging not started` · `AP_Arming.cpp:317 / 321 / 1532` | 日志写不下去（卡坏、没插卡、写失败） | 格式化或换卡；确认 LOG_BITMASK。只是排障台架时，可以只关 LOGGING 这一个检查位 |
+| `PreArm: Downloading logs` · `AP_Arming.cpp:325` | 正在下载日志，禁止解锁 | 等下载完成或重启飞控，别硬推油门 |
+| `PreArm: Hardware safety switch` · `AP_Arming.cpp:672` | 硬件安全开关未按下（多在三脚架 / GPS 上） | 按一下开关；确无开关的板子按官方做法设 BRD_SAFETY_DEFLT=0 并重启（`AP_BoardConfig.cpp:167`） |
+| `PreArm: Duplicate Aux Switch Options` · `AP_Arming.cpp:697` | 两个 RCx_OPTION 配了同一个辅助功能 | 用辅助功能表逐项对齐，删掉重复项 |
+| `PreArm: Mode channel and RCn_OPTION conflict` · `AP_Arming.cpp:701` | 飞行模式通道同时被用作辅助功能 | 改 FLTMODE_CH 或该通道的 RCx_OPTION |
+| `PreArm: Roll (RC1) is not neutral` · `AP_Arming.cpp:716` | 副翼 / 升降摇杆没回中（解锁要求中位） | 摇杆回中；反复出现就重做遥控器校准 |
+| `PreArm: RC1_MIN is greater than RC1_TRIM` · `AP_Arming.cpp:760` | 通道行程配置自相矛盾（MIN / TRIM / MAX 关系错） | 重做遥控器校准，而不是手改单个 TRIM |
+| `PreArm: Roll radio min too high` · `AP_Arming.cpp:1683` | 该通道 RCx_MIN 高于 1300，官方判定为校准不足 | 完整走一遍遥控器校准流程 |
+| `PreArm: Radio failsafe on` · `AP_Arming.cpp:786` | 接收机已处于失控保护状态 | 打开遥控器、确认接收机链路；核对 FS_THR_VALUE / FS_OPTIONS |
+| `PreArm: Motors: Check frame class and type` · `ArduCopter/AP_Arming.cpp:49` → `AP_Motors_Class.cpp:290` | 电机初始化失败，通常是机架类型无效。Copter 看的是 FRAME_CLASS / FRAME_TYPE | 选对机架类型后再解锁。跨机型时注意参数名不同，别把 Copter 的结论直接套到 Plane 垂起上 |
+| `PreArm: Invalid MultiCopter FRAME_CLASS` · `ArduCopter/AP_Arming.cpp:257` | 多旋翼固件配了直升机机架（或反之） | 改 FRAME_CLASS 或刷对应载具的固件 |
+| `PreArm: Interlock/E-Stop Conflict` · `ArduCopter/AP_Arming.cpp:24` | 电机互锁与急停 / 紧急停车同时被配置 | 去掉其中一个辅助功能，两者不允许并存 |
+| `PreArm: Battery failsafe` · `ArduCopter/AP_Arming.cpp:157` | 电池已进入失控保护状态 | 查实际电压 / 容量与 BATT_LOW_VOLT、BATT_LOW_MAH 设置是否合理 |
+| `PreArm: GCS failsafe on` · `ArduCopter/AP_Arming.cpp:530` | 遥测链路失控保护已触发 | 确认链路连接；核对 FS_GCS_ENABLE 与 FS_OPTIONS |
+| `PreArm: Altitude disparity` · `ArduCopter/AP_Arming.cpp:124` | 气压计高度与 EKF 高度差过大（文档举例 ≥1 m） | 等 EKF 收敛、预热；持续不一致按官方建议重启飞控 |
+| `PreArm: Need Position Estimate` · `ArduCopter/AP_Arming.cpp:462` | EKF 还没有位置估计（当前模式需要定位） | 到室外等星，确认罗盘与加速度计已校准，查 EK3_SRC 配置 |
+| `PreArm: Need Alt Estimate` · `ArduCopter/AP_Arming.cpp:563` | EKF 还没有高度估计 | 预热、完成加速度计校准后再试 |
+| `PreArm: EKF height variance` · `ArduCopter/AP_Arming.cpp:505` | 高度方向新息方差超限，官方归因于气压不稳或振动过大 | 按 Measuring Vibration 查 VIBE 与 Clip，再考虑减振 / 调滤波 |
+| `PreArm: EKF compass variance` · `ArduCopter/AP_Arming.cpp:493` | 磁航向新息方差超限 | 远离金属与干扰，重校罗盘，必要时禁用内置罗盘 |
+| `PreArm: Main loop slow (xxxHz < xxxHz)` · `AP_Arming.cpp:998` | 实测主循环低于**设定值**的 90%（判定式 `loop_rate_pct < 0.90`，不是固定 400 Hz）。Copter / Helicopter / Sub 的 `SCHED_LOOP_RATE` 默认 400，其余载具默认 50（`AP_Scheduler.cpp:37-38`） | 属 ARMING_CHECK_SYSTEM 位：等它恢复、关掉不用的功能、降低 SCHED_LOOP_RATE 或换更强的飞控（官方顺序） |
+| `PreArm: Board (X.Xv) out of range 4.3-5.8v` · `AP_Arming.cpp:940` | 飞控供电轨电压超范围 | 查供电与 USB 线；官方提示仅用 USB 供电时插电池或换线 |
+| `PreArm: Missing mission item: takeoff` · `AP_Arming.cpp:822` | ARMING_MIS_ITEMS 要求的任务项没出现在航点里 | 补上 TAKEOFF / LAND / RTL，或改 ARMING_MIS_ITEMS 的要求 |
+| `PreArm: terrain disabled` / `waiting for terrain data` · `AP_Arming.cpp:1096` / 官方文档 | 航点用了地形高度但地形功能未启用 / 数据未到 | 设 TERRAIN_ENABLE=1 或改用绝对 / 相对高度；同时核对 RTL_ALT_TYPE |
+| `Arm: Throttle too high` · `ArduCopter/AP_Arming.cpp:635` | 注意前缀变成 `Arm:`：这是解锁瞬间的检查（手动油门类模式要求油门零位） | 油门收到底再解锁；不要靠关 RC 检查位绕过 |
+| `Arm: Leaning` · `ArduCopter/AP_Arming.cpp:609` | 机体倾斜角大于 ATC_ANGLE_MAX | 把飞机放平 |
+| `Arm: AUTO mode not armable` · `ArduCopter/AP_Arming.cpp:597` | 当前模式不允许解锁（文本里的模式名是运行时填入的） | 先切到可解锁模式（如 Loiter / Stabilize），或按要求设置 RTL_OPTIONS |
+
+#### 飞行中也会出现的地面站文本
+
+| HUD 原文 · 出处 | 等级 | 触发条件（源码核对） | 含义与动作 |
+| --- | --- | --- | --- |
+| `EKF variance` · `ArduCopter/ekf_check.cpp:86` | CRITICAL | 方差超限累计 10 次（10 Hz 判定，约 1 秒）后触发 EKF 失控保护；同一告警最快每 30 秒发一次（`EKF_CHECK_WARNING_TIME`） | 估计已不可信。动作由 `FS_EKF_ACTION` 决定：1 降落 / 2 定高 / 3 连 Stabilize 也降落；阈值由 `FS_EKF_THRESH` 设定（0.6 严格、0.8 默认、1.0 宽松），见 `ArduCopter/Parameters.cpp:385-397`。落地查振动、GPS 与磁干扰 |
+| `EKF Failsafe: changed to RTL Mode` · `ekf_check.cpp:194` | CRITICAL | EKF 失控保护动作已切换飞行模式 | 知道发生了什么，别当成遥控器失灵 |
+| `EKF Failsafe Cleared` · `ekf_check.cpp:208` | CRITICAL | 方差重新回到阈值内 | 已恢复，但事件已记入日志，仍要复盘 |
+| `Vibration compensation ON` · `ekf_check.cpp:289` | CRITICAL | `FS_VIBE_ENABLE=1`、已解锁、处于非手动油门模式，且垂直速度新息为正 + 方差 > 1.0（或 EKF 判定受振动影响）持续 1 秒以上 | 位置环已切到抗振增益：这不代表修好了振动，只是暂时不让它污染高度 / 位置。落地做减振与滤波 |
+| `Vibration compensation OFF` · `ekf_check.cpp:304` | CRITICAL | 条件消失约 15 秒后自动恢复 | 同上，属事件通知 |
+| `EKF primary changed:n` · `ekf_check.cpp:243` | WARNING | EKF3 主核（lane）发生切换 | 切换本身是保护机制；频繁切换说明某核被持续判坏 |
+| `AutoTune: Roll R 25%` · `AC_AutoTune_Multi.cpp:119` | INFO | 单轴整定进度（按 AUTOTUNE 成功计数推进） | 正常进行中 |
+| `AutoTune: Roll complete` + 结果行 · `AC_AutoTune_Multi.cpp:490-492` | NOTICE | 单轴完成，随后两行给出 Rate 的 P/I/D 与 Angle P、最大加速度 | 官方要求把结果读一遍再保存；不认就退回原参数 |
+| `Arming motors` · `ArduCopter/AP_Arming.cpp:717` | INFO | 解锁成功 | 正常操作信息 |
+
+#### 看不到报错怎么办
+
+1. **确认「第一条」** —— 官方说明：HUD 只显示**第一个**失败原因（红色）。解决一条后可能立刻冒出下一条，这是正常流程，不是报错乱跳。
+2. **检查位是否被关** —— `check_failed()` 里有一条容易踩空的规则：如果对应检查位没在 ARMING_CHECK 中开启，同一条文本会以 DEBUG 级别发出（`AP_Arming.cpp:233-237`），默认就被地面站过滤掉。把显示等级调到最低，或把检查位打开。
+3. **它在等你解锁** —— 未解锁时失败的 PreArm 项约每 30 秒重发一次；只想在解锁失败瞬间看到，就设 ARMING_OPTIONS bit 1（官方文档）。
+4. **全关也解不了** —— ARMING_CHECK=0 只是「只做强制检查」：遥控器是否在校准中、串口协议冲突，加上 Copter 的强制 GPS 与高度估计检查仍会执行（`AP_Arming.cpp:1539-1548`、`ArduCopter/AP_Arming.cpp:660-674`）。所以「检查全关还解不了锁」是设计如此。
+5. **日志侧一起看** —— 报错是瞬间的，日志是连续的。官方建议 LOG_BITMASK 直接开成 65535（要压体积用 LOG_FILE_RATEMAX，而不是逐项关掉），否则复盘时会缺 VIBE、EKF3、GPS 这些关键消息。
+6. **查不到就回源码** —— 地面站的中文翻译与社区表格都可能滞后。按上表的英文原文回到对应固件 tag 的源码里搜字面量，是唯一不会骗人的确认方式。
+
+> [!WARNING] 版本与机型 / 别把口诀跨版本套
+>
+> 本节的参数名按 **Copter-4.4.4** 源码核对。`ARMING_CHECK`（位掩码＝**要执行**哪些检查，默认 1＝All）在 4.4.4（`AP_Arming.cpp:141`）与 4.6.3（`:164`）都存在；到 **4.7.0** 该项已被 `ARMING_SKIPCHK`（位掩码＝**要跳过**哪些，默认 0，-1 跳过全部非强制项）取代（`AP_Arming.cpp:201`），官方 Pre-Arm 文档与参数表现在描述的都是后者。语义相反，拿旧口诀改新固件会把检查关反。
+> 机型侧：PreArm 检查走的是共用库 `libraries/AP_Arming`（Plane-4.4.4 与 Copter-4.4.4 的该文件字节完全一致，MD5 `00089b4f…`），所以文本可以共用；但**参数名与行为不能跨机型套用**，机架 / 电机类检查在 Copter 上对应 FRAME_CLASS，Plane 的垂直起降另有一套参数。官方也明确：除台架测试外不要禁用解锁检查。
+
+> **依据 / SOURCES**
+> 源码逐行核对自 ArduPilot 官方仓库对应 tag：[libraries/AP_Arming/AP_Arming.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Arming/AP_Arming.cpp) · [ArduCopter/AP_Arming.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/AP_Arming.cpp) · [ArduCopter/ekf_check.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/ekf_check.cpp) · [AP_Motors_Class.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Motors/AP_Motors_Class.cpp) · [AC_AutoTune_Multi.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AC_AutoTune/AC_AutoTune_Multi.cpp)。
+> 中文释义与处置取自官方 [Pre-Arm Safety Checks](https://ardupilot.org/copter/docs/common-prearm-safety-checks.html)（CC BY-SA，含 Message / Cause / Solution 全表）与 [Measuring Vibration](https://ardupilot.org/copter/docs/common-measuring-vibration.html)；参数含义见 [Copter 参数表](https://ardupilot.org/copter/docs/parameters.html)（LOG_BITMASK、ARMING_SKIPCHK）。
+> 等级定义取自 MAVLink [common.xml · MAV_SEVERITY](https://mavlink.io/en/messages/common.html#MAV_SEVERITY)。
+> **线索与勘误：** 条目范围参考社区整理《史上最全｜ArduPilot 地面站 HUD 报错速查》（低空主理人 · 虎总宝宝，2026-11-24，按正则统计 `GCS_SEND_TEXT()` 与 `check_failed()` 得 353 条）；本文未直接采用其结论，全部回源码复核。其中「等级取自 `GCS.h:1444`」在 Copter-4.4.4 不成立——该文件只有 1326 行，`GCS_SEND_TEXT` 宏定义在 `GCS.h:1305-1323`，而 `MAV_SEVERITY` 枚举本身来自 MAVLink 的 `common.xml`。
+
 ### 常见故障排查
+
+下表是**现场经验归纳**，不是源码结论：同一现象往往有多条成因，顺序只表示「先查便宜的、再查麻烦的」。凡涉及 ArduPilot 的具体判据（新息方差、HDOP、振动阈值、日志开关），以上一节带行号的条目为准。
 
 **表：无人机常见故障与排查路径**
 
 | 现象 | 常见原因 | 排查顺序 |
 | --- | --- | --- |
-| 无法解锁 | 校准未完成、GPS 模式未就绪、油门未归零、USB 连接（BF）、安全开关未按 | 看地面站解锁提示 → 逐项通过 arming check → 检查遥控与模式 |
+| 无法解锁 | ArduPilot：见上表逐条 `PreArm:` 原文（校准、罗盘 / GPS、安全开关、日志、油门与模式冲突等）。Betaflight：看 Configurator 顶部的 arming disable 提示，以界面实际给出的条目为准 | 先读地面站给出的那条原因，再按提示逐项通过 arming check；不要靠关检查位绕过 |
 | 起飞即侧翻 | 电机序号 / 转向 / 桨向错误、飞控安装方向未设、混控选错 | 拆桨电机测试 → 核对机架类型与板载朝向 → 检查桨的旋转方向 |
 | 悬停漂移 | 罗盘干扰、加速度计未校平、重心偏移、光流 / GPS 未就绪 | 室外重校罗盘 → 检查电流线走向 → 校平与配重 |
 | 高频振荡 | D 过大、滤波过开、机架共振、桨叶损伤 | 看 FFT 找频率 → 检查桨与软安装 → 再收滤波或降 D |
@@ -647,7 +790,7 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 - [ ] 飞控、加速度计、罗盘、陀螺仪校准完成
 - [ ] 遥控器通道、行程与飞行模式映射正确
 - [ ] 解锁开关、失控保护与低电压保护已设置
-- [ ] GPS 卫星数 ≥ 8 且 HDOP 可接受（自主飞行）
+- [ ] GNSS 已 3D 定位且 HDOP 优于 `GPS_HDOP_GOOD`（ArduPilot 的 `PreArm: High GPS HDOP` 即此判据）；用 Betaflight GPS Rescue 时其默认 `minSats = 8`
 - [ ] 罗盘无磁干扰，机头指向与实际一致
 - [ ] 电池电压、内阻与固定绑带检查
 - [ ] 重心在几何中心，机架螺丝与机臂无松动
@@ -663,6 +806,13 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 3. [Betaflight 文档：滤波、PID 与 Blackbox](https://betaflight.com/docs)
 4. [MAVLink 协议：地面站与飞控的通信约定](https://mavlink.io/zh/)
 
+> **内容核对说明 / VERIFICATION LOG**
+> 本轮核对时间 **2026-12-01**，源码取自 ArduPilot `Copter-4.4.4` / `Plane-4.4.4` / `Copter-4.6.3` / `4.7.0` 标签、PX4 `v1.14.0`、Betaflight `master`。凡是能落到文件与行号的结论，正文已就地标注；给不出出处的内容按下面两种方式处理。
+> **已删除：**「多旋翼 8–15 m/s 效率改善明显」（无来源，且拐点随机型而变，改为要求自己实测的电流—空速曲线）；「互补滤波 α 常用 0.95–0.99」（不存在通用取值，改为与采样率的关系式）；「USB 连接导致 Betaflight 无法解锁」（未在其源码中找到对应的解锁阻止项）。
+> **已降级为「典型 / 依配置」：**各固件的主循环与陀螺采样速率、Betaflight 与 iNAV 的状态估计类型——这些数值由板级目标、固件版本和参数决定，不作为结论表述。
+> **已更正：**「Betaflight 无自主导航」→ 实际提供 `GPS Rescue`（`src/main/pg/gps_rescue_multirotor.c:33-50`）；「EKF 报错等级取自 `GCS.h:1444`」→ `GCS_SEND_TEXT` 宏在 `GCS.h:1305-1323`，该文件仅 1326 行，等级枚举定义在 MAVLink 的 `common.xml`；「`ARMING_CHECK` 语义」→ 4.7.0 起参数已改为取反语义的 `ARMING_SKIPCHK`。
+> **仍是经验判断：**第 07 节「常见故障排查」表、第 04 节 PID 调参顺序、气动章节的定性描述（动量理论与叶剖面理论的标准结论）。它们给出的是排查方向而非可引用数值，实际判据请以对应固件源码与官方文档为准。
+
 ---
 
 ## 站点形态与文件结构
@@ -673,7 +823,7 @@ PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV
 index.html          页面结构与全部正文
 assets/css/main.css 深色 HUD 风格样式、响应式布局与设计变量
 assets/js/main.js   侧边导航定位、阅读进度、检查清单本地存储
-assets/js/demos.js  五个 Canvas / SVG 交互演示
+assets/js/demos.js  五个 Canvas / SVG 交互演示与 HUD 报错表过滤
 assets/img/         本 README 使用的站点与演示截图
 ```
 
@@ -708,6 +858,15 @@ https://<用户名>.github.io/Fundamentals-of-UAV-Flight-Control-Technology/
 - [Betaflight](https://betaflight.com/) · [官方文档](https://betaflight.com/docs)
 - [iNAV 固件](https://github.com/iNavFlight/inav)
 - [MAVLink 协议](https://mavlink.io/) · [中文](https://mavlink.io/zh/) · [QGroundControl](http://qgroundcontrol.com/)
+
+正文中每条结论性内容的直接出处（按章节就地标注「依据 / SOURCES」）：
+
+- ArduPilot 官方文档：[Pre-Arm Safety Checks](https://ardupilot.org/copter/docs/common-prearm-safety-checks.html) · [Measuring Vibration](https://ardupilot.org/copter/docs/common-measuring-vibration.html) · [AutoTune](https://ardupilot.org/copter/docs/autotune.html) · [Manual tuning of Roll and Pitch](https://ardupilot.org/copter/docs/ac_rollpitchtuning.html) · [Managing Gyro Noise](https://ardupilot.org/copter/docs/common-imu-notch-filtering.html) · [Copter 参数表](https://ardupilot.org/copter/docs/parameters.html) · [Autopilot Output Functions](https://ardupilot.org/plane/docs/common-rcoutput-mapping.html)（CC BY-SA）
+- ArduPilot 源码（tag `Copter-4.4.4`）：[libraries/AP_Arming/AP_Arming.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Arming/AP_Arming.cpp) · [ArduCopter/AP_Arming.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/AP_Arming.cpp) · [ArduCopter/ekf_check.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/ekf_check.cpp) · [AP_Motors/AP_MotorsMatrix.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Motors/AP_MotorsMatrix.cpp) · [AC_AutoTune/AC_AutoTune_Multi.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AC_AutoTune/AC_AutoTune_Multi.cpp) · [AP_NavEKF3/AP_NavEKF3_core.h](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_NavEKF3/AP_NavEKF3_core.h) · [AP_Scheduler/AP_Scheduler.cpp](https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Scheduler/AP_Scheduler.cpp)
+- PX4 源码（tag `v1.14.0`）：[src/modules/ekf2/EKF/ekf.h](https://github.com/PX4/PX4-Autopilot/blob/v1.14.0/src/modules/ekf2/EKF/ekf.h)
+- Betaflight 源码（`master`）：[src/main/pg/gps_rescue_multirotor.c](https://github.com/betaflight/betaflight/blob/master/src/main/pg/gps_rescue_multirotor.c) · [src/main/flight/pid.c](https://github.com/betaflight/betaflight/blob/master/src/main/flight/pid.c)
+- 协议与基础理论：[MAVLink · MAV_SEVERITY](https://mavlink.io/en/messages/common.html#MAV_SEVERITY) · [NASA Lift Equation](https://www.grc.nasa.gov/www/k-12/airplane/lifteq.html)
+- 社区线索（结论未直接采用，全部回源码复核）：《史上最全｜ArduPilot 地面站 HUD 报错速查》，低空主理人 · 虎总宝宝，2026-11-24
 
 > [!WARNING] 内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。
 

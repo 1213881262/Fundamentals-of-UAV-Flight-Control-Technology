@@ -1103,9 +1103,55 @@
     draw();
   }
 
+  function initHudFilter() {
+    const input = $('hudFilter');
+    const out = $('hudCount');
+    const bodies = Array.from(document.querySelectorAll('[data-hud-rows]'));
+    if (!input || !bodies.length) return;
+
+    const groups = bodies.map((body) => {
+      const rows = Array.from(body.querySelectorAll('tr'));
+      rows.forEach((row) => { row.dataset.hud = row.textContent.toLowerCase(); });
+      const empty = document.createElement('tr');
+      const td = document.createElement('td');
+      td.setAttribute('colspan', String(rows[0] ? rows[0].children.length : 3));
+      td.className = 'hud-empty';
+      td.textContent = '没有匹配的条目 —— 换个关键字，或回对应固件 tag 的源码里搜英文原文。';
+      empty.appendChild(td);
+      empty.hidden = true;
+      body.appendChild(empty);
+      return { rows, empty };
+    });
+    const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
+
+    const apply = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      groups.forEach((group) => {
+        let visible = 0;
+        group.rows.forEach((row) => {
+          const hit = !q || row.dataset.hud.includes(q);
+          row.hidden = !hit;
+          if (hit) visible += 1;
+        });
+        group.empty.hidden = visible !== 0;
+        shown += visible;
+      });
+      if (out) out.textContent = q ? shown + ' / ' + total + ' 条' : total + ' 条';
+    };
+
+    input.addEventListener('input', apply);
+    input.addEventListener('search', apply);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { input.value = ''; apply(); }
+    });
+    apply();
+  }
+
   initPID();
   initMixer();
   initKalman();
   initRotation();
   initFilter();
+  initHudFilter();
 })();
