@@ -1,1 +1,70 @@
-IyDpo57mjqflrp7pqozlrqQgwrcgRnVuZGFtZW50YWxzIG9mIFVBViBGbGlnaHQgQ29udHJvbCBUZWNobm9sb2d5Cgrml6DkurrmnLrpo57mjqfmioDmnK/kuI7lnLDpnaLnq5nosIPor5Xnn6Xor4blupPvvJrmiorkuIDmnrblpJrml4vnv7zvvIzku47moajlj7bmsJTmtYHorrLliLDlnLDpnaLnq5nml6Xlv5fjgIIKCuS7juahqOWPtuWJlumdoueahOi/juinku+8jOWIsCBFS0Yg55qE5Y2P5pa55beu77yb5LuOIDgga0h6IOeahOmZgOieuueOr++8jOWIsCBCbGFja2JveCDph4znmoTkuIDmnaHmjK/liqjpopHosLHjgILov5nph4zmiorml6DkurrmnLrpo57mjqfmi4bmiJDlj6/ku6XnkIbop6PjgIHlj6/ku6XosIPjgIHlj6/ku6XlpI3njrDnmoTnn6Xor4bjgIIKCue6r+mdmeaAgeWNlemhteermeeCue+8jOaXoOahhuaetuOAgeaXoOaehOW7uuatpemqpO+8jOebtOaOpeaJk+W8gCBgaW5kZXguaHRtbGAg5Y2z5Y+v5rWP6KeI44CCCgojIyDlhoXlrrnnm67lvZUKCnwg57yW5Y+3IHwg56ug6IqCIHwg5Li76KaB5YaF5a65IHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IDAwIHwgW+ezu+e7n+aAu+iniF0oI292ZXJ2aWV3KSB8IOS8oOaEn+WZqOmYteWIlyDihpIg54q25oCB5Lyw6K6hIOKGkiDkuLLnuqfmjqfliLYg4oaSIOaOp+WItuWIhumFjSDihpIg5omn6KGM5LiO5Y+N6aaI55qE5a6M5pW06ZO+6Lev77yM5Lul5Y+K5a6e5pe25oCn44CB5Y+v6Z2g5oCn5LiO5Y+v6KeC5rWL5oCnIHwKfCAwMSB8IFvnqbrmsJTliqjlipvlraZdKCNhZXJvKSB8IOahqOWPtuWJlumdouS4jui/juinkuOAgeebtOW+hOaYr+esrOS4gOadoOadhuOAgUtWIOWGs+WumuWTjeW6lOOAgeWPjeaJreefqeWNs+WBj+iIquOAgeWcsOmdouaViOW6lOS4jua2oeeOr+OAgeahqOebmOi9veiNt+S4juaCrOWBnOaViOeOhyB8CnwgMDIgfCBb5peg5Lq65py65o6n5Yi2XSgjY29udHJvbCkgfCDkvY3nva4gLyDpgJ/luqYgLyDlp7/mgIEgLyDop5LpgJ/njofkuLLnuqflm57ot6/jgIFQSUQg5Zyo5ZCE5Zue6Lev55qE6KeS6Imy44CB5YmN6aaI44CB5o6n5Yi25YiG6YWN5LiO6L6T5Ye66ZmQ5bmF5LiL55qE56ev5YiG5oqX6aWx5ZKMIHwKfCAwMyB8IFvlpJrmupDmlbDmja7ono3lkIhdKCNmdXNpb24pIHwg5LqS6KGl5ruk5rOi44CBTWFob255IOS4jiBNYWRnd2lja+OAgUVLRiDnmoTpooTmtYvigJTmm7TmlrDkuI7ljY/mlrnlt67kvKDmkq3jgIHlkITkvKDmhJ/lmajnmoTlmarlo7DnibnmgKfkuI7lpLHmlYjmqKHlvI8gfAp8IDA0IHwgW+e6v+aAp+S7o+aVsF0oI21hdGgpIHwg5Z2Q5qCH57O757qm5a6a5LiOIFpZWCDmrKfmi4nop5LjgIHml4vovaznn6npmLXkuI7lm5vlhYPmlbDlvZLkuIDljJbjgIHljY/mlrnlt67kvKDmkq3jgIHmt7fmjqfnn6npmLXkuI7kvKrpgIYgfAp8IDA1IHwgW+S/oeWPt+S4juezu+e7n10oI3NpZ25hbHMpIHwg6YeH5qC35LiO5re35Y+g44CBUFQxIC8gQmlxdWFkIC8g5Yqo5oCB6Zm35rOiIC8gUlBNIEZpbHRlcuOAgUQg6aG55Y2V54us5ruk5rOi44CB5oiq5q2i6aKR546H5o2i5p2l55qE55u45L2N5LiO576k5bu26L+f5Luj5Lu3IHwKfCAwNiB8IFvlvIDmupDpo57mjqfmoYbmnrZdKCNmcmFtZXdvcmtzKSB8IFBYNOOAgUFyZHVQaWxvdOOAgUJldGFmbGlnaHTjgIFpTkFWIOeahOaetuaehOW3ruW8guS4juW3peeoi+WPluiIjSB8CnwgMDcgfCBb5Zyw6Z2i56uZ5LiO6LCD6K+VXSgjZ2NzKSB8IFFHcm91bmRDb250cm9s44CBTWlzc2lvbiBQbGFubmVy44CBQmV0YWZsaWdodCBDb25maWd1cmF0b3LjgIFpTkFWIENvbmZpZ3VyYXRvcu+8jOaXpeW/l+agvOW8j+WvueeFp+OAgeiwg+WPgumhuuW6j+S4juW4uOingeaVhemanOaOkuafpeihqCB8CnwgMDggfCBb6LW36aOe5qOA5p+l5riF5Y2VXSgjY2hlY2tsaXN0KSB8IDEyIOmhuemihOmjnuajgOafpe+8jOWLvumAieeKtuaAgeS/neWtmOWcqOa1j+iniOWZqOacrOWcsO+8jOWPr+mAkOmhueehruiupOWQjuWGjeino+mUgSB8CgojIyDkuqTkupLmvJTnpLoKCi0gKipQSUQg6Zi26LeD5ZON5bqU5qih5ouf5ZmoKirvvJrosIMgS3AgLyBLaSAvIEtk77yM6KeC5a+f5LiK5Y2H5pe26Ze044CB6LaF6LCD6YeP44CB6LCD6IqC5pe26Ze05LiO56iz5oCB6K+v5beu77yM5Y+v5Y+g5Yqg6aOO5omw55yL56ev5YiG6aG555qE5L2c55So44CCCi0gKipRdWFkIFgg55S15py65re35o6nKirvvJrmi5bliqggUm9sbCAvIFBpdGNoIC8gWWF3IC8gVGhyb3R0bGXvvIznnIvlm5vkuKrnlLXmnLrmsrnpl6jlpoLkvZXlt67liqjvvIzku6Xlj4rmjqXov5EgMCUg5oiWIDEwMCUg5pe255qE5re35o6n6aWx5ZKM44CCCi0gKirkuIDnu7TljaHlsJTmm7zpq5jluqbono3lkIgqKu+8muawlOWOi+iuoSAyMCBIeiDkuI7mv4DlhYkgMSBIeiDono3lkIjvvIzosIMgUSAvIFIg55yL5Lyw6K6h6L2o6L+55LiOIMKxMs+DIOS4jeehruWumuW6puWmguS9leWPmOWMluOAggotICoq5qyn5ouJ6KeSIOKGkiDml4vovaznn6npmLUgLyDlm5vlhYPmlbAqKu+8muS4iei9tOinkuW6puiBlOWKqOefqemYteaVsOWAvOOAgeWNleS9jeWbm+WFg+aVsOS4juacuuS9k+WdkOagh+i9tOeahOaKleW9seOAggotICoq5LiA6Zi25L2O6YCa77ya5oiq5q2i6aKR546H55qE5Luj5Lu3KirvvJrluYXpopHkuI7nm7jpopHmm7Lnur/vvIzor7vlh7ogMTAwIEh6IOWkhOeahOWinuebiuOAgeebuOS9jeOAgeetieaViOe+pOW7tui/n+WSjCAzMDAgSHog55qE6KGw5YeP6YeP44CCCgojIyDmlofku7bnu5PmnoQKCmBgYHRleHQKaW5kZXguaHRtbCAgICAgICAgICDpobXpnaLnu5PmnoTkuI7lhajpg6jmraPmlocKYXNzZXRzL2Nzcy9tYWluLmNzcyDmt7HoibIgSFVEIOmjjuagvOagt+W8j+OAgeWTjeW6lOW8j+W4g+WxgOS4juiuvuiuoeWPmOmHjwphc3NldHMvanMvbWFpbi5qcyAgIOS+p+i+ueWvvOiIquWumuS9jeOAgemYheivu+i/m+W6puOAgeajgOafpea4heWNleacrOWcsOWtmOWCqAphc3NldHMvanMvZGVtb3MuanMgIOS6lOS4qiBDYW52YXMgLyBTVkcg5Lqk5LqS5ryU56S6CmBgYAoK5qC35byP57uf5LiA55SxIGAtLXNpdGUtKmAg6K6+6K6h5Y+Y6YeP6amx5Yqo77yI6YWN6Imy44CB5a2X5L2T44CB5ZyG6KeS44CB6Ze06Led44CB5a2X5Y+344CB5Yqo5pWI77yJ77yM5pS55LiA5aSE5Y2z5Y+v5pW05L2T6LCD5pW077yb5Yqo55S76YG15b6q57O757uf55qEIGBwcmVmZXJzLXJlZHVjZWQtbW90aW9uYCDorr7nva7jgIIKCiMjIOacrOWcsOaJk+W8gAoKYGBgYmFzaAojIOaWueW8j+S4gO+8muebtOaOpeeUqOa1j+iniOWZqOaJk+W8gOS7k+W6k+mHjOeahCBpbmRleC5odG1s77yI6LWE5rqQ5Z2H5Li655u45a+56Lev5b6E77yJCgojIOaWueW8j+S6jO+8mui1t+S4gOS4quacrOWcsOmdmeaAgeacjeWKoeWZqApweXRob24zIC1tIGh0dHAuc2VydmVyIDQxNzMgLS1iaW5kIDEyNy4wLjAuMQojIOeEtuWQjuiuv+mXriBodHRwOi8vMTI3LjAuMC4xOjQxNzMvCmBgYAoKIyMg6YOo572y5YiwIEdpdEh1YiBQYWdlcwoK5Zyo5LuT5bqT6aG16Z2i5L6d5qyh6YCJ5oupICoqU2V0dGluZ3Mg4oaSIFBhZ2VzKirvvIxTb3VyY2Ug6YCJIGBEZXBsb3kgZnJvbSBhIGJyYW5jaGDvvIxCcmFuY2gg6YCJIGBtYWluYCDkuI4gYC8gKHJvb3QpYCDlkI7kv53lrZjjgILnqI3lkI7nq5nngrnljbPlj6/pgJrov4cKCmBgYHRleHQKaHR0cHM6Ly8855So5oi35ZCNPi5naXRodWIuaW8vRnVuZGFtZW50YWxzLW9mLVVBVi1GbGlnaHQtQ29udHJvbC1UZWNobm9sb2d5LwpgYGAKCuebtOaOpeiuv+mXru+8jOaJi+acuua1j+iniOWZqOWQjOagt+WPr+aJk+W8gO+8jOaXoOmcgOeZu+W9leOAggoKIyMg5Y+C6ICD6LWE5paZCgotIFtQWDQg55So5oi35oyH5Y2XXShodHRwczovL2RvY3MucHg0LmlvLykgwrcgW+S4reaWh+aWh+aho10oaHR0cHM6Ly9kb2NzLnB4NC5pby9tYWluL3poLykgwrcgW0ZsaWdodCBSZXZpZXcg5pel5b+X5YiG5p6QXShodHRwczovL3Jldmlldy5weDQuaW8vKQotIFtBcmR1UGlsb3RdKGh0dHBzOi8vYXJkdXBpbG90Lm9yZy8pIMK3IFtDb3B0ZXJdKGh0dHBzOi8vYXJkdXBpbG90Lm9yZy9hcmR1cGlsb3QvKSDCtyBbTWlzc2lvbiBQbGFubmVyXShodHRwczovL2FyZHVwaWxvdC5vcmcvcGxhbm5lci8pCi0gW0JldGFmbGlnaHRdKGh0dHBzOi8vYmV0YWZsaWdodC5jb20vKSDCtyBb5a6Y5pa55paH5qGjXShodHRwczovL2JldGFmbGlnaHQuY29tL2RvY3MpCi0gW2lOQVYg5Zu65Lu2XShodHRwczovL2dpdGh1Yi5jb20vaU5hdkZsaWdodC9pbmF2KQotIFtNQVZMaW5rIOWNj+iurl0oaHR0cHM6Ly9tYXZsaW5rLmlvLykgwrcgW+S4reaWh10oaHR0cHM6Ly9tYXZsaW5rLmlvL3poLykgwrcgW1FHcm91bmRDb250cm9sXShodHRwOi8vcWdyb3VuZGNvbnRyb2wuY29tLykKCj4g5YaF5a655Z+65LqO5YWs5byA5oqA5pyv6LWE5paZ5pW055CG77yM5Y+C5pWw5LiO5pON5L2c5Lul5ZCE6aG555uu5a6Y5pa55paH5qGj5Li65YeG44CC6aOe6KGM5YmN6K+36YG15a6I5b2T5Zyw56m65Z+f5rOV6KeE77yM6L+c56a75Lq6576k5LiO5pWP5oSf6K6+5pa944CCCg==
+# 飞控实验室 · Fundamentals of UAV Flight Control Technology
+
+无人机飞控技术与地面站调试知识库：把一架多旋翼，从桨叶气流讲到地面站日志。
+
+从桨叶剖面的迎角，到 EKF 的协方差；从 8 kHz 的陀螺环，到 Blackbox 里的一条振动频谱。这里把无人机飞控拆成可以理解、可以调、可以复现的知识。
+
+纯静态单页站点，无框架、无构建步骤，直接打开 `index.html` 即可浏览。
+
+## 内容目录
+
+| 编号 | 章节 | 主要内容 |
+| --- | --- | --- |
+| 00 | [系统总览](#overview) | 传感器阵列 → 状态估计 → 串级控制 → 控制分配 → 执行与反馈的完整链路，以及实时性、可靠性与可观测性 |
+| 01 | [空气动力学](#aero) | 桨叶剖面与迎角、直径是第一杠杆、KV 决定响应、反扭矩即偏航、地面效应与涡环、桨盘载荷与悬停效率 |
+| 02 | [无人机控制](#control) | 位置 / 速度 / 姿态 / 角速率串级回路、PID 在各回路的角色、前馈、控制分配与输出限幅下的积分抗饱和 |
+| 03 | [多源数据融合](#fusion) | 互补滤波、Mahony 与 Madgwick、EKF 的预测—更新与协方差传播、各传感器的噪声特性与失效模式 |
+| 04 | [线性代数](#math) | 坐标系约定与 ZYX 欧拉角、旋转矩阵与四元数归一化、协方差传播、混控矩阵与伪逆 |
+| 05 | [信号与系统](#signals) | 采样与混叠、PT1 / Biquad / 动态陷波 / RPM Filter、D 项单独滤波、截止频率换来的相位与群延迟代价 |
+| 06 | [开源飞控框架](#frameworks) | PX4、ArduPilot、Betaflight、iNAV 的架构差异与工程取舍 |
+| 07 | [地面站与调试](#gcs) | QGroundControl、Mission Planner、Betaflight Configurator、iNAV Configurator，日志格式对照、调参顺序与常见故障排查表 |
+| 08 | [起飞检查清单](#checklist) | 12 项预飞检查，勾选状态保存在浏览器本地，可逐项确认后再解锁 |
+
+## 交互演示
+
+- **PID 阶跃响应模拟器**：调 Kp / Ki / Kd，观察上升时间、超调量、调节时间与稳态误差，可叠加风扰看积分项的作用。
+- **Quad X 电机混控**：拖动 Roll / Pitch / Yaw / Throttle，看四个电机油门如何差动，以及接近 0% 或 100% 时的混控饱和。
+- **一维卡尔曼高度融合**：气压计 20 Hz 与激光 1 Hz 融合，调 Q / R 看估计轨迹与 ±2σ 不确定度如何变化。
+- **欧拉角 → 旋转矩阵 / 四元数**：三轴角度联动矩阵数值、单位四元数与机体坐标轴的投影。
+- **一阶低通：截止频率的代价**：幅频与相频曲线，读出 100 Hz 处的增益、相位、等效群延迟和 300 Hz 的衰减量。
+
+## 文件结构
+
+```text
+index.html          页面结构与全部正文
+assets/css/main.css 深色 HUD 风格样式、响应式布局与设计变量
+assets/js/main.js   侧边导航定位、阅读进度、检查清单本地存储
+assets/js/demos.js  五个 Canvas / SVG 交互演示
+```
+
+样式统一由 `--site-*` 设计变量驱动（配色、字体、圆角、间距、字号、动效），改一处即可整体调整；动画遵循系统的 `prefers-reduced-motion` 设置。
+
+## 本地打开
+
+```bash
+# 方式一：直接用浏览器打开仓库里的 index.html（资源均为相对路径）
+
+# 方式二：起一个本地静态服务器
+python3 -m http.server 4173 --bind 127.0.0.1
+# 然后访问 http://127.0.0.1:4173/
+```
+
+## 部署到 GitHub Pages
+
+在仓库页面依次选择 **Settings → Pages**，Source 选 `Deploy from a branch`，Branch 选 `main` 与 `/ (root)` 后保存。稍后站点即可通过
+
+```text
+https://<用户名>.github.io/Fundamentals-of-UAV-Flight-Control-Technology/
+```
+
+直接访问，手机浏览器同样可打开，无需登录。
+
+## 参考资料
+
+- [PX4 用户指南](https://docs.px4.io/) · [中文文档](https://docs.px4.io/main/zh/) · [Flight Review 日志分析](https://review.px4.io/)
+- [ArduPilot](https://ardupilot.org/) · [Copter](https://ardupilot.org/ardupilot/) · [Mission Planner](https://ardupilot.org/planner/)
+- [Betaflight](https://betaflight.com/) · [官方文档](https://betaflight.com/docs)
+- [iNAV 固件](https://github.com/iNavFlight/inav)
+- [MAVLink 协议](https://mavlink.io/) · [中文](https://mavlink.io/zh/) · [QGroundControl](http://qgroundcontrol.com/)
+
+> 内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。
