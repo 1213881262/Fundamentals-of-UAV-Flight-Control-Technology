@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>地面站与调试 · 飞控实验室</title>
+  <meta name="description" content="地面站是飞控的可视化外壳：参数、校准、日志、失效保护都在这里完成。会不会读飞控给出的那条文本，决定你是带着依据排障，还是靠猜。" />
+  <meta name="theme-color" content="#0a0f15" />
+  <meta property="og:title" content="地面站与调试 · 飞控实验室" />
+  <meta property="og:description" content="地面站是飞控的可视化外壳：参数、校准、日志、失效保护都在这里完成。会不会读飞控给出的那条文本，决定你是带着依据排障，还是靠猜。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="飞控实验室，回到首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+            <circle cx="14" cy="14" r="5.5" />
+            <circle cx="34" cy="14" r="5.5" />
+            <circle cx="14" cy="34" r="5.5" />
+            <circle cx="34" cy="34" r="5.5" />
+            <circle cx="24" cy="24" r="3" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>飞控实验室</strong>
+          <small>FLIGHTCORE LAB</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页头导航">
+        <div class="nav-item has-menu">
+          <button class="nav-menu-btn" id="foundationsBtn" type="button" aria-expanded="false" aria-controls="foundationsMenu" aria-haspopup="true">
+            学科基础
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="foundationsMenu" hidden>
+            <a class="nav-menu-link" href="foundations.html">学科基础 · 总览</a>
+            <a class="nav-menu-link" href="aero.html"><span>01</span>空气动力学</a>
+            <a class="nav-menu-link" href="control.html"><span>02</span>无人机控制</a>
+            <a class="nav-menu-link" href="fusion.html"><span>03</span>多源数据融合</a>
+            <a class="nav-menu-link" href="math.html"><span>04</span>线性代数</a>
+            <a class="nav-menu-link" href="signals.html"><span>05</span>信号与系统</a>
+          </div>
+        </div>
+        <a href="frameworks.html">开源飞控框架</a>
+        <a href="gcs.html" class="is-current" aria-current="page">地面站与调试</a>
+        <a class="top-nav-cta" href="checklist.html">起飞检查</a>
+      </nav>
+      <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="siteSearch" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="search-open-text">搜索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
+        目录
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端目录" hidden>
+      <p class="mobile-nav-label">总览</p>
+      <a href="index.html#overview"><span>00</span>系统总览</a>
+      <p class="mobile-nav-label">学科基础</p>
+      <a href="foundations.html"><span>1–5</span>学科基础 · 总览</a>
+      <a href="aero.html"><span>01</span>空气动力学</a>
+      <a href="control.html"><span>02</span>无人机控制</a>
+      <a href="fusion.html"><span>03</span>多源数据融合</a>
+      <a href="math.html"><span>04</span>线性代数</a>
+      <a href="signals.html"><span>05</span>信号与系统</a>
+      <p class="mobile-nav-label">其他页面</p>
+      <a href="frameworks.html"><span>06</span>开源飞控框架</a>
+      <a href="gcs.html" class="is-current" aria-current="page"><span>07</span>地面站与调试</a>
+      <a href="checklist.html"><span>08</span>起飞检查清单</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="side-nav" aria-label="章节目录">
+      <div class="side-nav-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span aria-hidden="true">/</span><span aria-current="page">地面站与调试</span>
+          </nav>
+        <p class="side-label">ON THIS PAGE / 本页</p>
+        <div class="side-group">
+          <p class="side-group-label">本章目录</p>
+          <a class="side-link side-sub" href="#gcs-s2"><span class="side-num">01</span>QGroundControl</a>
+          <a class="side-link side-sub" href="#gcs-s3"><span class="side-num">02</span>Mission Planner</a>
+          <a class="side-link side-sub" href="#gcs-s4"><span class="side-num">03</span>Betaflight Configurator</a>
+          <a class="side-link side-sub" href="#gcs-s5"><span class="side-num">04</span>iNAV Configurator</a>
+          <a class="side-link side-sub" href="#gcs-s6"><span class="side-num">05</span>标准调试流程</a>
+          <a class="side-link side-sub" href="#gcs-s15"><span class="side-num">06</span>PID 调参方法</a>
+          <a class="side-link side-sub" href="#gcs-s16"><span class="side-num">07</span>手动迭代</a>
+          <a class="side-link side-sub" href="#gcs-s17"><span class="side-num">08</span>Autotune</a>
+          <a class="side-link side-sub" href="#gcs-s18"><span class="side-num">09</span>日志驱动</a>
+          <a class="side-link side-sub" href="#gcs-s19"><span class="side-num">10</span>日志分析：每种固件看什么</a>
+          <a class="side-link side-sub" href="#gcs-s20"><span class="side-num">11</span>HUD 报错速查：PreArm / Arm 在说什么</a>
+          <a class="side-link side-sub" href="#gcs-s21"><span class="side-num">12</span>飞行中也会出现的地面站文本</a>
+          <a class="side-link side-sub" href="#gcs-s22"><span class="side-num">13</span>看不到报错怎么办</a>
+          <a class="side-link side-sub" href="#gcs-s29"><span class="side-num">14</span>常见故障排查</a>
+        </div>
+        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <div class="side-group">
+          <p class="side-group-label">总览</p>
+          <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">学科基础</p>
+          <a class="side-link" href="foundations.html"><span class="side-num">1–5</span>学科基础 · 总览</a>
+          <a class="side-link" href="aero.html"><span class="side-num">01</span>空气动力学</a>
+          <a class="side-link" href="control.html"><span class="side-num">02</span>无人机控制</a>
+          <a class="side-link" href="fusion.html"><span class="side-num">03</span>多源数据融合</a>
+          <a class="side-link" href="math.html"><span class="side-num">04</span>线性代数</a>
+          <a class="side-link" href="signals.html"><span class="side-num">05</span>信号与系统</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">其他页面</p>
+          <a class="side-link" href="frameworks.html"><span class="side-num">06</span>开源飞控框架</a>
+          <a class="side-link is-current" href="gcs.html" aria-current="page"><span class="side-num">07</span>地面站与调试</a>
+          <a class="side-link" href="checklist.html"><span class="side-num">08</span>起飞检查清单</a>
+        </div>
+        <div class="side-foot">
+          <p>5 学科 · 4 固件 · 5 交互实验</p>
+          <p class="side-version">KNOWLEDGE BASE · 2026.12</p>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="content-section" id="gcs">
+        <header class="section-head reveal">
+          <p class="section-index">07 / GCS &amp; DEBUGGING</p>
+          <h1 id="gcs-s1">地面站与调试：把日志变成判断</h1>
+          <p class="section-lead" id="gcs-b1">地面站是飞控的可视化外壳：参数、校准、日志、失效保护都在这里完成。会不会读飞控给出的那条文本，决定你是带着依据排障，还是靠猜。</p>
+        </header>
+
+        <div class="grid-2 reveal">
+          <article class="card gcs-card">
+            <div class="gcs-head"><h3 id="gcs-s2">QGroundControl</h3><span class="meta-chip">MAVLink</span></div>
+            <p id="gcs-b2">跨平台（Windows / macOS / Linux / Android / iOS），同时支持 PX4 与 ArduPilot。航点规划、参数编辑、固件烧录、遥测与视频一体化。PX4 的默认地面站，也是 ArduPilot 的常用备选。</p>
+          </article>
+          <article class="card gcs-card">
+            <div class="gcs-head"><h3 id="gcs-s3">Mission Planner</h3><span class="meta-chip">ArduPilot</span></div>
+            <p id="gcs-b3">Windows .NET 应用，对 ArduPilot 深度集成：完整参数树、日志分析、Autotune、地形数据与脚本。ArduPilot 用户的主力工具，复杂任务规划效率很高。</p>
+          </article>
+          <article class="card gcs-card">
+            <div class="gcs-head"><h3 id="gcs-s4">Betaflight Configurator</h3><span class="meta-chip">Web Serial</span></div>
+            <p id="gcs-b4">Chrome / Edge 通过 Web Serial 连接飞控。图形化 PID 与滤波、OSD、模式、Blackbox 下载，改完即试飞。反馈直接，是 FPV 调参的标准入口。</p>
+          </article>
+          <article class="card gcs-card">
+            <div class="gcs-head"><h3 id="gcs-s5">iNAV Configurator</h3><span class="meta-chip">Navigation</span></div>
+            <p id="gcs-b5">延续 Betaflight 的调参体验，增加航点、返航、导航与固定翼设置页。远航用户从 BF 过渡到自主飞行时，学习成本最低。</p>
+          </article>
+        </div>
+
+        <p class="tool-line reveal" id="gcs-b6"><span>辅助工具</span> MAVProxy · Flight Review（PX4 ULog）· Blackbox Log Viewer · u-center（u-blox GPS）· BLHeli Configurator · UAV Log Viewer</p>
+
+        <h3 class="sub-head reveal" id="gcs-s6">标准调试流程</h3>
+        <ol class="step-list reveal">
+          <li id="gcs-b7"><span class="step-num">1</span><div><h4 id="gcs-s7">硬件与固件</h4><p id="gcs-b8">确认板型与固件匹配，检查供电与焊接。首次刷写后恢复默认参数，避免继承上一台机器的配置。</p></div></li>
+          <li id="gcs-b9"><span class="step-num">2</span><div><h4 id="gcs-s8">传感器校准</h4><p id="gcs-b10">加速度计六面校准；指南针远离电源线与磁铁；陀螺静止校准，桌面不能有振动。</p></div></li>
+          <li id="gcs-b11"><span class="step-num">3</span><div><h4 id="gcs-s9">机架与电机</h4><p id="gcs-b12">选择机架类型，核对电机序号、转向与桨向。不装桨先做电机测试，确认每个位置和方向都正确。</p></div></li>
+          <li id="gcs-b13"><span class="step-num">4</span><div><h4 id="gcs-s10">遥控与模式</h4><p id="gcs-b14">通道映射、行程、失控保护、解锁开关与飞行模式。用地面站逐项验证，不要只看遥控器屏幕。</p></div></li>
+          <li id="gcs-b15"><span class="step-num">5</span><div><h4 id="gcs-s11">GPS 与罗盘</h4><p id="gcs-b16">室外等星，检查卫星数与 HDOP；罗盘偏移量过大先排查干扰源，再考虑重新校准。</p></div></li>
+          <li id="gcs-b17"><span class="step-num">6</span><div><h4 id="gcs-s12">悬停与自稳</h4><p id="gcs-b18">空旷场地低空悬停，确认无高频抖动、无持续漂移；记录电压、电流与温度基线。</p></div></li>
+          <li id="gcs-b19"><span class="step-num">7</span><div><h4 id="gcs-s13">PID 与滤波</h4><p id="gcs-b20">先看振动频谱，再调滤波，最后 PID。每次只动一组参数并保存日志，逐步逼近而不是一次到位。</p></div></li>
+          <li id="gcs-b21"><span class="step-num">8</span><div><h4 id="gcs-s14">日志复盘</h4><p id="gcs-b22">检查姿态跟踪、电机饱和、EKF 新息、电压跌落与 GPS 跳变，确认没有隐藏问题再进入下一轮。</p></div></li>
+        </ol>
+
+        <h3 class="sub-head reveal" id="gcs-s15">PID 调参方法</h3>
+        <div class="grid-3 reveal">
+          <article class="card">
+            <span class="card-tag">BETAFLIGHT</span>
+            <h3 id="gcs-s16">手动迭代</h3>
+            <p id="gcs-b23">从默认值开始：先调 P 让响应跟手，再用 D 压超调，I 处理慢漂与风，FF 提升摇杆跟随。RPM / 动态陷波到位后再动 D。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">ARDUPILOT</span>
+            <h3 id="gcs-s17">Autotune</h3>
+            <p id="gcs-b24">官方流程是在 <strong>AltHold</strong> 里做：飞机先要在定高下「基本能飞」，因为整定靠的是三个轴的反复 twitch。它自动整定 Stabilize P、Rate 的 P/D 与最大角加速度，输出到 <code>ATC_RAT_*</code> 等参数。做之前先按官方建议把动态陷波（Harmonic Notch）配好，必要时先跑 QuikTune，否则自动整定会放大噪声甚至炸机。注意 Autotune 开关在 Stabilize 下也会生效——没准备好别拨。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">PX4</span>
+            <h3 id="gcs-s18">日志驱动</h3>
+            <p id="gcs-b25">用 Flight Review 看角速率跟踪误差与电机输出。先确认估计与滤波正常，再微调 MC_ROLLRATE_P 等参数，用日志验证每一步。</p>
+          </article>
+        </div>
+        <div class="heuristic-row reveal">
+          <span class="heuristic-label">经验判断 / 非源码结论</span>
+          <span>高频振 → 先滤波或降 D</span>
+          <span>低频摆 → 降 I 或查重心</span>
+          <span>上升慢 → P 偏小或电压不足</span>
+          <span>刹车软 → FF / D 不足</span>
+        </div>
+
+        <div class="refs reveal">
+          <span class="refs-label">依据 / SOURCES</span>
+          ArduPilot 侧的整定流程、AltHold 前置条件、陷波先行与 <code>ATC_RAT_*</code> / <code>AUTOTUNE_AGGR</code> / <code>ATC_INPUT_TC</code> 的作用，取自官方 <a href="https://ardupilot.org/copter/docs/autotune.html" target="_blank" rel="noopener">AutoTune</a> 与 <a href="https://ardupilot.org/copter/docs/ac_rollpitchtuning.html" target="_blank" rel="noopener">Manual tuning of Roll and Pitch</a>、<a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html" target="_blank" rel="noopener">Managing Gyro Noise</a>（CC BY-SA）。HUD 上的进度与结果文本核对自 <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AC_AutoTune/AC_AutoTune_Multi.cpp" target="_blank" rel="noopener">AC_AutoTune_Multi.cpp:119, 490-492</a>。
+          PX4 的日志复盘入口是 <a href="https://review.px4.io/" target="_blank" rel="noopener">Flight Review</a>，参数名如 <code>MC_ROLLRATE_P</code> 属其姿态/角速率控制器一组。Betaflight 的 PID 与 FF 结构可回源码看 <a href="https://github.com/betaflight/betaflight/blob/master/src/main/flight/pid.c" target="_blank" rel="noopener">src/main/flight/pid.c</a>。
+          上面四格「现象 → 先动哪个量」是<strong>经验判断</strong>：它是排查顺序的提示，不是因果结论；同一现象的真实成因请用日志确认（振动频谱、电机饱和度、姿态跟踪误差）。
+        </div>
+
+        <h3 class="sub-head reveal" id="gcs-s19">日志分析：每种固件看什么</h3>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">不同固件的日志格式与关注指标</caption>
+            <thead>
+              <tr id="gcs-b26"><th scope="col">固件</th><th scope="col">日志格式 / 工具</th><th scope="col">优先关注</th><th scope="col">典型判据</th></tr>
+            </thead>
+            <tbody>
+              <tr id="gcs-b27"><td>Betaflight</td><td>Blackbox (.bbl) · Blackbox Log Viewer</td><td>振动频谱、陀螺/设定值跟踪、电机输出、D-term 噪声</td><td>电机输出长时间贴顶 = 饱和；高频尖峰 = 机械共振或滤波不足</td></tr>
+              <tr id="gcs-b28"><td>PX4</td><td>ULog (.ulg) · Flight Review</td><td>振动、姿态跟踪、执行器饱和、EKF 新息、电池</td><td>角速率跟踪误差持续偏大 = 增益或延迟问题；新息超限 = 观测被拒绝</td></tr>
+              <tr id="gcs-b29"><td>ArduPilot</td><td>DataFlash (.bin) · Mission Planner</td><td>VIBE、RATE、IMU、GPS、EKF3</td><td>振动长期高于 30 m/s² 需处理；EKF 新息频繁超限先查 GPS/磁</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="refs reveal">
+          <span class="refs-label">依据 / SOURCES</span>
+          日志扩展名与工具为各项目的公开格式：Betaflight <code>.bbl</code>、PX4 <code>.ulg</code>（Flight Review）、ArduPilot DataFlash <code>.bin</code>。
+          ArduPilot 的振动判据（低于 30 m/s/s 通常可接受、超过 60 几乎一定影响定高 / 定点，<code>Clip</code> 对应 16 G 削顶）取自 <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>；该页同时说明 <code>LOG_BITMASK</code> 建议直接设为 65535、用 <code>LOG_FILE_RATEMAX</code> 控制体积——想复盘就先别省日志。
+          表中「典型判据」列给的是解读方向；具体阈值（贴顶比例、新息上限）请按你自己机型的基线判定，本页不虚构通用门限。
+        </div>
+
+        <h3 class="sub-head reveal" id="gcs-s20">HUD 报错速查：PreArm / Arm 在说什么</h3>
+        <p class="reveal" id="gcs-b30">HUD 上那行红字不是随机文案。ArduPilot 的解锁检查失败文本由 <code>check_failed()</code> 统一生成：先在原文前套上 <code>PreArm: %s</code> 或 <code>Arm: %s</code> 前缀，再按 MAVLink 的 <code>MAV_SEVERITY</code> 发给地面站（<code>libraries/AP_Arming/AP_Arming.cpp:217-262</code>，Copter-4.4.4）。前缀说明是哪一类检查拦住了你，等级说明该不该立刻管，文本才说明去查什么。下面每一条都按源码行号与官方文档逐条核对过。</p>
+
+        <div class="callout reveal">
+          <span class="callout-label">读法三原则 / HOW TO READ</span>
+          <p id="gcs-b31"><strong>① 先看等级再看字。</strong>拦住解锁的文本默认就是 CRITICAL，飞行中的失效保护同级别；INFO 与 NOTICE 多是进度和结果，DEBUG 是降级后的噪声。<br><strong>② <code>PreArm:</code> 是「不让你解锁」，不是飞控坏了。</strong>官方流程是连上地面站、打开遥控器、试着解锁，HUD 会以红色显示<strong>第一条</strong>失败原因，逐条解决而不是同时抓。<br><strong>③ 报错消失不等于问题解决。</strong>关掉某个检查位后该检查根本不再执行；仍会上报的分支会被降级成 DEBUG，多数地面站默认不显示（<code>AP_Arming.cpp:233-237</code>）。</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">MAV_SEVERITY 等级、来源与处置优先级</caption>
+            <thead>
+              <tr id="gcs-b32"><th scope="col">值 / 等级</th><th scope="col">MAVLink 官方定义（摘要）</th><th scope="col">ArduPilot 中的典型来源</th><th scope="col">该不该管</th></tr>
+            </thead>
+            <tbody>
+              <tr id="gcs-b33"><td><span class="sev sev-panic">0 EMERGENCY</span></td><td>系统已不可用，属于 panic 级</td><td>飞控极少用 statustext 发这一级</td><td>立即处置，已起飞就降落</td></tr>
+              <tr id="gcs-b34"><td><span class="sev sev-panic">1 ALERT</span></td><td>需要立即采取行动；非关键系统出错</td><td>同上</td><td>立即处置</td></tr>
+              <tr id="gcs-b35"><td><span class="sev sev-crit">2 CRITICAL</span></td><td>必须立即采取行动；主系统失效</td><td>解锁检查失败的默认等级（<code>AP_Arming.cpp:233</code>）；EKF 新息超限、振动补偿启动</td><td>必须先解决，否则别起飞</td></tr>
+              <tr id="gcs-b36"><td><span class="sev sev-crit">3 ERROR</span></td><td>次级 / 冗余系统出错</td><td>冗余传感器相关告警</td><td>当天处理</td></tr>
+              <tr id="gcs-b37"><td><span class="sev sev-warn">4 WARNING</span></td><td>不解决将来会出错；官方举例为低电量告警</td><td>提前量告警（如 EKF 主核切换 <code>ekf_check.cpp:243</code>）</td><td>记进检查项，落地查</td></tr>
+              <tr id="gcs-b38"><td><span class="sev sev-info">5 NOTICE</span></td><td>发生了不寻常的事，但不是错误，应查根因</td><td>AutoTune 单轴完成与结果（<code>AC_AutoTune_Multi.cpp:490-492</code>）</td><td>事后复盘时看</td></tr>
+              <tr id="gcs-b39"><td><span class="sev sev-info">6 INFO</span></td><td>正常运行信息，无需动作</td><td>Arming motors（<code>ArduCopter/AP_Arming.cpp:717</code>）、AutoTune 进度</td><td>可忽略</td></tr>
+              <tr id="gcs-b40"><td><span class="sev sev-debug">7 DEBUG</span></td><td>调试信息，正常运行不应出现</td><td>被关掉的检查位仍然上报时的降级等级（<code>AP_Arming.cpp:233-237</code>）</td><td>排障时把地面站过滤等级放到最低</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hud-tools reveal">
+          <label for="hudFilter">FILTER / 过滤报错</label>
+          <input id="hudFilter" type="search" placeholder="输入关键字，例如 compass、HDOP、frame class、vibration" autocomplete="off">
+          <output id="hudCount" aria-live="polite"></output>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="hud-table compare-table">
+            <caption class="sr-only">ArduPilot Copter 常见 PreArm / Arm 报错、触发条件与出处</caption>
+            <thead>
+              <tr id="gcs-b41"><th scope="col">HUD 原文（源码字面量）</th><th scope="col">中文与触发条件</th><th scope="col">先查什么</th></tr>
+            </thead>
+            <tbody data-hud-rows>
+              <tr id="gcs-b42"><td>PreArm: 3D Accel calibration needed<span class="src">AP_Arming.cpp:440</span></td><td>还没做加速度计（3D）校准</td><td>地面站完成加速度计校准；官方要求重做后让飞控预热再重启</td></tr>
+              <tr id="gcs-b43"><td>PreArm: Accels inconsistent<span class="src">AP_Arming.cpp:452</span></td><td>两颗加速度计差异超过阈值（文档举例 0.75 m/s/s，阈值即 ARMING_ACCTHRESH）</td><td>重校 + 预热重启；持续失败按官方建议换飞控。内燃机动力机型可查 ARMING_OPTIONS bit 2</td></tr>
+              <tr id="gcs-b44"><td>PreArm: Gyros inconsistent<span class="src">AP_Arming.cpp:458</span></td><td>两颗陀螺一致性差（文档举例 ≥5 deg/s）</td><td>上电后保持静止等校准完成；桌面有振动就换个地方</td></tr>
+              <tr id="gcs-b45"><td>PreArm: Compass not healthy<span class="src">AP_Arming.cpp:523</span></td><td>罗盘没有给出有效数据</td><td>查接线、罗盘是否启用、外参配置</td></tr>
+              <tr id="gcs-b46"><td>PreArm: Compass offsets too high<span class="src">AP_Arming.cpp:543</span></td><td>罗盘偏置超出 COMPASS_OFS_MAX</td><td>远离机架金属与电源线重校；必要时按官方建议禁用内置罗盘</td></tr>
+              <tr id="gcs-b47"><td>PreArm: Check mag field: …, max …, min …<span class="src">AP_Arming.cpp:550</span></td><td>实测磁场强度超出允许区间</td><td>换场地（远离钢筋、扬声器、大块金属）后重校；阈值见 ARMING_MAGTHRESH</td></tr>
+              <tr id="gcs-b48"><td>PreArm: Compasses inconsistent<span class="src">AP_Arming.cpp:556</span></td><td>多罗盘之间方向或场强对不上</td><td>核对 COMPASS_ORIENT，重校，必要时禁用内置</td></tr>
+              <tr id="gcs-b49"><td>PreArm: GPS 1: Bad fix<span class="src">AP_Arming.cpp:594</span></td><td>该 GPS 没有可靠定位</td><td>到开阔地等星；排查图传 / 电源的射频干扰</td></tr>
+              <tr id="gcs-b50"><td>PreArm: AHRS: waiting for home<span class="src">AP_Arming.cpp:606</span></td><td>还没有定位，无法设定 HOME 点</td><td>同上；室内基本无解，搬出去</td></tr>
+              <tr id="gcs-b51"><td>PreArm: GPS positions differ by XX.Xm<span class="src">AP_Arming.cpp:613</span></td><td>双 GPS 报告位置差过大（文档举例 ≥50 m）</td><td>查两台 GPS 的安装朝向、接线与干扰源</td></tr>
+              <tr id="gcs-b52"><td>PreArm: GPS and AHRS differ by X.Xm<span class="src">AP_Arming.cpp:629</span></td><td>GPS 与 EKF 位置差过大（文档举例 ≥10 m）</td><td>等收敛或挪到天空开阔处再试</td></tr>
+              <tr id="gcs-b53"><td>PreArm: High GPS HDOP<span class="src">ArduCopter/AP_Arming.cpp:388</span></td><td>HDOP 劣于 GPS_HDOP_GOOD；单独报这一条是为了避免和「完全没锁星」混淆</td><td>等星或换位置。官方明确：调大 GPS_HDOP_GOOD「很少是个好主意」</td></tr>
+              <tr id="gcs-b54"><td>PreArm: Logging failed · No SD card · Logging not started<span class="src">AP_Arming.cpp:317 / 321 / 1532</span></td><td>日志写不下去（卡坏、没插卡、写失败）</td><td>格式化或换卡；确认 LOG_BITMASK。只是排障台架时，可以只关 LOGGING 这一个检查位</td></tr>
+              <tr id="gcs-b55"><td>PreArm: Downloading logs<span class="src">AP_Arming.cpp:325</span></td><td>正在下载日志，禁止解锁</td><td>等下载完成或重启飞控，别硬推油门</td></tr>
+              <tr id="gcs-b56"><td>PreArm: Hardware safety switch<span class="src">AP_Arming.cpp:672</span></td><td>硬件安全开关未按下（多在三脚架 / GPS 上）</td><td>按一下开关；确无开关的板子按官方做法设 BRD_SAFETY_DEFLT=0 并重启（<code>AP_BoardConfig.cpp:167</code>）</td></tr>
+              <tr id="gcs-b57"><td>PreArm: Duplicate Aux Switch Options<span class="src">AP_Arming.cpp:697</span></td><td>两个 RCx_OPTION 配了同一个辅助功能</td><td>用辅助功能表逐项对齐，删掉重复项</td></tr>
+              <tr id="gcs-b58"><td>PreArm: Mode channel and RCn_OPTION conflict<span class="src">AP_Arming.cpp:701</span></td><td>飞行模式通道同时被用作辅助功能</td><td>改 FLTMODE_CH 或该通道的 RCx_OPTION</td></tr>
+              <tr id="gcs-b59"><td>PreArm: Roll (RC1) is not neutral<span class="src">AP_Arming.cpp:716</span></td><td>副翼 / 升降摇杆没回中（解锁要求中位）</td><td>摇杆回中；反复出现就重做遥控器校准</td></tr>
+              <tr id="gcs-b60"><td>PreArm: RC1_MIN is greater than RC1_TRIM<span class="src">AP_Arming.cpp:760</span></td><td>通道行程配置自相矛盾（MIN / TRIM / MAX 关系错）</td><td>重做遥控器校准，而不是手改单个 TRIM</td></tr>
+              <tr id="gcs-b61"><td>PreArm: Roll radio min too high<span class="src">AP_Arming.cpp:1683</span></td><td>该通道 RCx_MIN 高于 1300，官方判定为校准不足</td><td>完整走一遍遥控器校准流程</td></tr>
+              <tr id="gcs-b62"><td>PreArm: Radio failsafe on<span class="src">AP_Arming.cpp:786</span></td><td>接收机已处于失控保护状态</td><td>打开遥控器、确认接收机链路；核对 FS_THR_VALUE / FS_OPTIONS</td></tr>
+              <tr id="gcs-b63"><td>PreArm: Motors: Check frame class and type<span class="src">ArduCopter/AP_Arming.cpp:49 → AP_Motors_Class.cpp:290</span></td><td>电机初始化失败，通常是机架类型无效。Copter 看的是 FRAME_CLASS / FRAME_TYPE</td><td>选对机架类型后再解锁。跨机型时注意参数名不同，别把 Copter 的结论直接套到 Plane 垂起上</td></tr>
+              <tr id="gcs-b64"><td>PreArm: Invalid MultiCopter FRAME_CLASS<span class="src">ArduCopter/AP_Arming.cpp:257</span></td><td>多旋翼固件配了直升机机架（或反之）</td><td>改 FRAME_CLASS 或刷对应载具的固件</td></tr>
+              <tr id="gcs-b65"><td>PreArm: Interlock/E-Stop Conflict<span class="src">ArduCopter/AP_Arming.cpp:24</span></td><td>电机互锁与急停 / 紧急停车同时被配置</td><td>去掉其中一个辅助功能，两者不允许并存</td></tr>
+              <tr id="gcs-b66"><td>PreArm: Battery failsafe<span class="src">ArduCopter/AP_Arming.cpp:157</span></td><td>电池已进入失控保护状态</td><td>查实际电压 / 容量与 BATT_LOW_VOLT、BATT_LOW_MAH 设置是否合理</td></tr>
+              <tr id="gcs-b67"><td>PreArm: GCS failsafe on<span class="src">ArduCopter/AP_Arming.cpp:530</span></td><td>遥测链路失控保护已触发</td><td>确认链路连接；核对 FS_GCS_ENABLE 与 FS_OPTIONS</td></tr>
+              <tr id="gcs-b68"><td>PreArm: Altitude disparity<span class="src">ArduCopter/AP_Arming.cpp:124</span></td><td>气压计高度与 EKF 高度差过大（文档举例 ≥1 m）</td><td>等 EKF 收敛、预热；持续不一致按官方建议重启飞控</td></tr>
+              <tr id="gcs-b69"><td>PreArm: Need Position Estimate<span class="src">ArduCopter/AP_Arming.cpp:462</span></td><td>EKF 还没有位置估计（当前模式需要定位）</td><td>到室外等星，确认罗盘与加速度计已校准，查 EK3_SRC 配置</td></tr>
+              <tr id="gcs-b70"><td>PreArm: Need Alt Estimate<span class="src">ArduCopter/AP_Arming.cpp:563</span></td><td>EKF 还没有高度估计</td><td>预热、完成加速度计校准后再试</td></tr>
+              <tr id="gcs-b71"><td>PreArm: EKF height variance<span class="src">ArduCopter/AP_Arming.cpp:505</span></td><td>高度方向新息方差超限，官方归因于气压不稳或振动过大</td><td>按 Measuring Vibration 查 VIBE 与 Clip，再考虑减振 / 调滤波</td></tr>
+              <tr id="gcs-b72"><td>PreArm: EKF compass variance<span class="src">ArduCopter/AP_Arming.cpp:493</span></td><td>磁航向新息方差超限</td><td>远离金属与干扰，重校罗盘，必要时禁用内置罗盘</td></tr>
+              <tr id="gcs-b73"><td>PreArm: Main loop slow (xxxHz &lt; xxxHz)<span class="src">AP_Arming.cpp:998</span></td><td>实测主循环低于<em>设定值</em>的 90%（判定式 <code>loop_rate_pct &lt; 0.90</code>，不是固定 400 Hz）。Copter / Helicopter / Sub 的 <code>SCHED_LOOP_RATE</code> 默认 400，其余载具默认 50（<code>AP_Scheduler.cpp:37-38</code>）</td><td>属 ARMING_CHECK_SYSTEM 位：等它恢复、关掉不用的功能、降低 SCHED_LOOP_RATE 或换更强的飞控（官方顺序）</td></tr>
+              <tr id="gcs-b74"><td>PreArm: Board (X.Xv) out of range 4.3-5.8v<span class="src">AP_Arming.cpp:940</span></td><td>飞控供电轨电压超范围</td><td>查供电与 USB 线；官方提示仅用 USB 供电时插电池或换线</td></tr>
+              <tr id="gcs-b75"><td>PreArm: Missing mission item: takeoff<span class="src">AP_Arming.cpp:822</span></td><td>ARMING_MIS_ITEMS 要求的任务项没出现在航点里</td><td>补上 TAKEOFF / LAND / RTL，或改 ARMING_MIS_ITEMS 的要求</td></tr>
+              <tr id="gcs-b76"><td>PreArm: terrain disabled · waiting for terrain data<span class="src">AP_Arming.cpp:1096 / 官方文档</span></td><td>航点用了地形高度但地形功能未启用 / 数据未到</td><td>设 TERRAIN_ENABLE=1 或改用绝对 / 相对高度；同时核对 RTL_ALT_TYPE</td></tr>
+              <tr id="gcs-b77"><td>Arm: Throttle too high<span class="src">ArduCopter/AP_Arming.cpp:635</span></td><td>注意前缀变成 <code>Arm:</code>：这是解锁瞬间的检查（手动油门类模式要求油门零位）</td><td>油门收到底再解锁；不要靠关 RC 检查位绕过</td></tr>
+              <tr id="gcs-b78"><td>Arm: Leaning<span class="src">ArduCopter/AP_Arming.cpp:609</span></td><td>机体倾斜角大于 ATC_ANGLE_MAX</td><td>把飞机放平</td></tr>
+              <tr id="gcs-b79"><td>Arm: AUTO mode not armable<span class="src">ArduCopter/AP_Arming.cpp:597</span></td><td>当前模式不允许解锁（文本里的模式名是运行时填入的）</td><td>先切到可解锁模式（如 Loiter / Stabilize），或按要求设置 RTL_OPTIONS</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-head reveal" id="gcs-s21">飞行中也会出现的地面站文本</h3>
+        <div class="table-wrap reveal">
+          <table class="hud-table compare-table">
+            <caption class="sr-only">飞行中 HUD 文本、等级与含义</caption>
+            <thead>
+              <tr id="gcs-b80"><th scope="col">HUD 原文</th><th scope="col">等级</th><th scope="col">触发条件（源码核对）</th><th scope="col">含义与动作</th></tr>
+            </thead>
+            <tbody data-hud-rows>
+              <tr id="gcs-b81"><td>EKF variance<span class="src">ArduCopter/ekf_check.cpp:86</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>方差超限累计 10 次（10 Hz 判定，约 1 秒）后触发 EKF 失控保护；同一告警最快每 30 秒发一次（<code>EKF_CHECK_WARNING_TIME</code>）</td><td>估计已不可信。动作由 <code>FS_EKF_ACTION</code> 决定：1 降落 / 2 定高 / 3 连 Stabilize 也降落；阈值由 <code>FS_EKF_THRESH</code> 设定（0.6 严格、0.8 默认、1.0 宽松），见 <code>ArduCopter/Parameters.cpp:385-397</code>。落地查振动、GPS 与磁干扰</td></tr>
+              <tr id="gcs-b82"><td>EKF Failsafe: changed to RTL Mode<span class="src">ekf_check.cpp:194</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>EKF 失控保护动作已切换飞行模式</td><td>知道发生了什么，别当成遥控器失灵</td></tr>
+              <tr id="gcs-b83"><td>EKF Failsafe Cleared<span class="src">ekf_check.cpp:208</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>方差重新回到阈值内</td><td>已恢复，但事件已记入日志，仍要复盘</td></tr>
+              <tr id="gcs-b84"><td>Vibration compensation ON<span class="src">ekf_check.cpp:289</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>FS_VIBE_ENABLE=1、已解锁、处于非手动油门模式，且垂直速度新息为正 + 方差 &gt; 1.0（或 EKF 判定受振动影响）持续 1 秒以上</td><td>位置环已切到抗振增益：这不代表修好了振动，只是暂时不让它污染高度 / 位置。落地做减振与滤波</td></tr>
+              <tr id="gcs-b85"><td>Vibration compensation OFF<span class="src">ekf_check.cpp:304</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>条件消失约 15 秒后自动恢复</td><td>同上，属事件通知</td></tr>
+              <tr id="gcs-b86"><td>EKF primary changed:n<span class="src">ekf_check.cpp:243</span></td><td><span class="sev sev-warn">WARNING</span></td><td>EKF3 主核（lane）发生切换</td><td>切换本身是保护机制；频繁切换说明某核被持续判坏</td></tr>
+              <tr id="gcs-b87"><td>AutoTune: Roll R 25%<span class="src">AC_AutoTune_Multi.cpp:119</span></td><td><span class="sev sev-info">INFO</span></td><td>单轴整定进度（按 AUTOTUNE 成功计数推进）</td><td>正常进行中</td></tr>
+              <tr id="gcs-b88"><td>AutoTune: Roll complete + 结果行<span class="src">AC_AutoTune_Multi.cpp:490-492</span></td><td><span class="sev sev-info">NOTICE</span></td><td>单轴完成，随后两行给出 Rate 的 P/I/D 与 Angle P、最大加速度</td><td>官方要求把结果读一遍再保存；不认就退回原参数</td></tr>
+              <tr id="gcs-b89"><td>Arming motors<span class="src">ArduCopter/AP_Arming.cpp:717</span></td><td><span class="sev sev-info">INFO</span></td><td>解锁成功</td><td>正常操作信息</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-head reveal" id="gcs-s22">看不到报错怎么办</h3>
+        <ol class="step-list reveal">
+          <li id="gcs-b90"><span class="step-num">1</span><div><h4 id="gcs-s23">确认「第一条」</h4><p id="gcs-b91">官方说明：HUD 只显示<strong>第一个</strong>失败原因（红色）。解决一条后可能立刻冒出下一条，这是正常流程，不是报错乱跳。</p></div></li>
+          <li id="gcs-b92"><span class="step-num">2</span><div><h4 id="gcs-s24">检查位是否被关</h4><p id="gcs-b93"><code>check_failed()</code> 里有一条容易踩空的规则：如果对应检查位没在 ARMING_CHECK 中开启，同一条文本会以 DEBUG 级别发出（<code>AP_Arming.cpp:233-237</code>），默认就被地面站过滤掉。把显示等级调到最低，或把检查位打开。</p></div></li>
+          <li id="gcs-b94"><span class="step-num">3</span><div><h4 id="gcs-s25">它在等你解锁</h4><p id="gcs-b95">未解锁时失败的 PreArm 项约每 30 秒重发一次；只想在解锁失败瞬间看到，就设 ARMING_OPTIONS bit 1（官方文档）。</p></div></li>
+          <li id="gcs-b96"><span class="step-num">4</span><div><h4 id="gcs-s26">全关也解不了</h4><p id="gcs-b97">ARMING_CHECK=0 只是「只做强制检查」：遥控器是否在校准中、串口协议冲突，加上 Copter 的强制 GPS 与高度估计检查仍会执行（<code>AP_Arming.cpp:1539-1548</code>、<code>ArduCopter/AP_Arming.cpp:660-674</code>）。所以「检查全关还解不了锁」是设计如此。</p></div></li>
+          <li id="gcs-b98"><span class="step-num">5</span><div><h4 id="gcs-s27">日志侧一起看</h4><p id="gcs-b99">报错是瞬间的，日志是连续的。官方建议 LOG_BITMASK 直接开成 65535（要压体积用 LOG_FILE_RATEMAX，而不是逐项关掉），否则复盘时会缺 VIBE、EKF3、GPS 这些关键消息。</p></div></li>
+          <li id="gcs-b100"><span class="step-num">6</span><div><h4 id="gcs-s28">查不到就回源码</h4><p id="gcs-b101">地面站的中文翻译与社区表格都可能滞后。按上表的英文原文回到对应固件 tag 的源码里搜字面量，是唯一不会骗人的确认方式。</p></div></li>
+        </ol>
+
+        <div class="callout reveal">
+          <span class="callout-label">版本与机型 / 别把口诀跨版本套</span>
+          <p id="gcs-b102">本节的参数名按 <strong>Copter-4.4.4</strong> 源码核对。<code>ARMING_CHECK</code>（位掩码＝<em>要执行</em>哪些检查，默认 1＝All）在 4.4.4（<code>AP_Arming.cpp:141</code>）与 4.6.3（<code>:164</code>）都存在；到 <strong>4.7.0</strong> 该项已被 <code>ARMING_SKIPCHK</code>（位掩码＝<em>要跳过</em>哪些，默认 0，-1 跳过全部非强制项）取代（<code>AP_Arming.cpp:201</code>），官方 Pre-Arm 文档与参数表现在描述的都是后者。语义相反，拿旧口诀改新固件会把检查关反。机型侧：PreArm 检查走的是共用库 <code>libraries/AP_Arming</code>（Plane-4.4.4 与 Copter-4.4.4 的该文件字节完全一致，MD5 <code>00089b4f…</code>），所以文本可以共用；但 <strong>参数名与行为不能跨机型套用</strong>，机架 / 电机类检查在 Copter 上对应 FRAME_CLASS，Plane 的垂直起降另有一套参数。官方也明确：除台架测试外不要禁用解锁检查。</p>
+        </div>
+
+        <div class="refs reveal">
+          <span class="refs-label">依据 / SOURCES</span>
+          源码逐行核对自 ArduPilot 官方仓库对应 tag：<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Arming/AP_Arming.cpp" target="_blank" rel="noopener">libraries/AP_Arming/AP_Arming.cpp</a> · <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/AP_Arming.cpp" target="_blank" rel="noopener">ArduCopter/AP_Arming.cpp</a> · <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/ekf_check.cpp" target="_blank" rel="noopener">ArduCopter/ekf_check.cpp</a> · <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Motors/AP_Motors_Class.cpp" target="_blank" rel="noopener">AP_Motors_Class.cpp</a> · <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AC_AutoTune/AC_AutoTune_Multi.cpp" target="_blank" rel="noopener">AC_AutoTune_Multi.cpp</a>。
+          中文释义与处置取自官方 <a href="https://ardupilot.org/copter/docs/common-prearm-safety-checks.html" target="_blank" rel="noopener">Pre-Arm Safety Checks</a>（CC BY-SA，含 Message / Cause / Solution 全表）与 <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>；参数含义见 <a href="https://ardupilot.org/copter/docs/parameters.html" target="_blank" rel="noopener">Copter 参数表</a>（LOG_BITMASK、ARMING_SKIPCHK）。
+          等级定义取自 MAVLink <a href="https://mavlink.io/en/messages/common.html#MAV_SEVERITY" target="_blank" rel="noopener">common.xml · MAV_SEVERITY</a>。
+          <strong>线索与勘误：</strong>条目范围参考社区整理《史上最全｜ArduPilot 地面站 HUD 报错速查》（低空主理人 · 虎总宝宝，2026-11-24，按正则统计 <code>GCS_SEND_TEXT()</code> 与 <code>check_failed()</code> 得 353 条）；本文未直接采用其结论，全部回源码复核。其中「等级取自 <code>GCS.h:1444</code>」在 Copter-4.4.4 不成立——该文件只有 1326 行，<code>GCS_SEND_TEXT</code> 宏定义在 <code>GCS.h:1305-1323</code>，而 <code>MAV_SEVERITY</code> 枚举本身来自 MAVLink 的 <code>common.xml</code>。
+        </div>
+
+        <h3 class="sub-head reveal" id="gcs-s29">常见故障排查</h3>
+        <p class="reveal" id="gcs-b103">下表是<strong>现场经验归纳</strong>，不是源码结论：同一现象往往有多条成因，顺序只表示「先查便宜的、再查麻烦的」。凡涉及 ArduPilot 的具体判据（新息方差、HDOP、振动阈值、日志开关），以上一节带行号的条目为准。</p>
+        <div class="table-wrap reveal">
+          <table class="fault-table">
+            <caption class="sr-only">无人机常见故障与排查路径</caption>
+            <thead>
+              <tr id="gcs-b104"><th scope="col">现象</th><th scope="col">常见原因</th><th scope="col">排查顺序</th></tr>
+            </thead>
+            <tbody>
+              <tr id="gcs-b105"><td>无法解锁</td><td>ArduPilot：见上表逐条 <code>PreArm:</code> 原文（校准、罗盘 / GPS、安全开关、日志、油门与模式冲突等）。Betaflight：看 Configurator 顶部的 arming disable 提示，以界面实际给出的条目为准</td><td>先读地面站给出的那条原因，再按提示逐项通过 arming check；不要靠关检查位绕过</td></tr>
+              <tr id="gcs-b106"><td>起飞即侧翻</td><td>电机序号 / 转向 / 桨向错误、飞控安装方向未设、混控选错</td><td>拆桨电机测试 → 核对机架类型与板载朝向 → 检查桨的旋转方向</td></tr>
+              <tr id="gcs-b107"><td>悬停漂移</td><td>罗盘干扰、加速度计未校平、重心偏移、光流 / GPS 未就绪</td><td>室外重校罗盘 → 检查电流线走向 → 校平与配重</td></tr>
+              <tr id="gcs-b108"><td>高频振荡</td><td>D 过大、滤波过开、机架共振、桨叶损伤</td><td>看 FFT 找频率 → 检查桨与软安装 → 再收滤波或降 D</td></tr>
+              <tr id="gcs-b109"><td>低频摆动</td><td>I 过大 / 积分饱和、重心偏、持续风扰</td><td>降 I → 检查重心 → 看姿态跟踪日志</td></tr>
+              <tr id="gcs-b110"><td>电机过热</td><td>时序 / 进角不当、轴承磨损、桨过大、D 项长期高负载</td><td>摸温度 → 换桨 / 电机 → 检查 ESC 设置与 D 值</td></tr>
+              <tr id="gcs-b111"><td>GPS 丢星 / 漂移</td><td>天线被遮挡、图传或电源干扰、多径</td><td>换天线位置 → 远离干扰源 → 查看 HDOP 与新息</td></tr>
+              <tr id="gcs-b112"><td>返航异常</td><td>返航高度 / 速度设置、航向错误、强风</td><td>检查 RTL 参数 → 验证航向一致性 → 先用定高悬停确认</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout reveal">
+          <span class="callout-label">合规与安全 / SAFETY</span>
+          <p id="gcs-b113">在允许的空域飞行，远离人群、机场与敏感设施；超视距飞行前确认当地法规与链路冗余。技术再熟，也不要用起飞去验证一个本可以在地面检查的问题。</p>
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="章节翻页">
+          <a class="pager-link pager-prev" href="frameworks.html"><span>← 上一页</span><strong>06 · 开源飞控框架</strong></a>
+          <a class="pager-link pager-next" href="checklist.html"><span>下一页 →</span><strong>08 · 起飞检查清单</strong></a>
+        </nav>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+                <circle cx="14" cy="14" r="5.5" />
+                <circle cx="34" cy="14" r="5.5" />
+                <circle cx="14" cy="34" r="5.5" />
+                <circle cx="34" cy="34" r="5.5" />
+                <circle cx="24" cy="24" r="3" />
+              </g>
+            </svg>
+            <div>
+              <strong>飞控实验室 · FLIGHTCORE LAB</strong>
+              <p>面向开发者与飞手的无人机飞控知识库。</p>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="官方资料链接">
+            <div>
+              <p>固件与文档</p>
+              <a href="https://docs.px4.io/" target="_blank" rel="noopener">PX4</a>
+              <a href="https://ardupilot.org/" target="_blank" rel="noopener">ArduPilot</a>
+              <a href="https://betaflight.com/" target="_blank" rel="noopener">Betaflight</a>
+              <a href="https://github.com/iNavFlight/inav" target="_blank" rel="noopener">iNAV</a>
+            </div>
+            <div>
+              <p>工具与协议</p>
+              <a href="http://qgroundcontrol.com/" target="_blank" rel="noopener">QGroundControl</a>
+              <a href="https://ardupilot.org/planner/" target="_blank" rel="noopener">Mission Planner</a>
+              <a href="https://review.px4.io/" target="_blank" rel="noopener">Flight Review</a>
+              <a href="https://mavlink.io/" target="_blank" rel="noopener">MAVLink</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-note">内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。</p>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> FLIGHTCORE LAB</span>
+          <span>BUILT FOR MAKERS · FLY RESPONSIBLY</span>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <div class="search-layer" id="siteSearch" role="dialog" aria-modal="true" aria-label="站内关键字搜索" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel">
+      <div class="search-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索全站：EKF variance、ARMING_CHECK、振动、PID…"
+               role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list"
+               aria-label="搜索关键字" />
+        <button class="search-close" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+      </div>
+      <p class="search-meta" id="searchMeta">输入关键字；多个词用空格分隔，全部命中才显示。</p>
+      <div class="search-suggest" id="searchSuggest" hidden></div>
+      <ul class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></ul>
+    </div>
+  </div>
+
+  <script src="assets/js/search-index.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

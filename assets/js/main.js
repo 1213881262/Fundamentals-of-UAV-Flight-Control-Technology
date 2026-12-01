@@ -29,6 +29,78 @@
     });
   }
 
+
+  /* ---------- Foundations dropdown ---------- */
+  const menuWrap = document.querySelector('.nav-item.has-menu');
+  if (menuWrap) {
+    const menuBtn = menuWrap.querySelector('.nav-menu-btn');
+    const menu = menuWrap.querySelector('.nav-menu');
+    if (menuBtn && menu) {
+      const hoverable = () => window.matchMedia('(hover: hover)').matches && window.innerWidth > 960;
+      const setOpen = (open) => {
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
+      };
+      let hoverTimer = 0;
+      menuBtn.addEventListener('click', () => setOpen(menu.hidden));
+      menuBtn.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          setOpen(true);
+          const first = menu.querySelector('a');
+          if (first) first.focus();
+        }
+      });
+      menuWrap.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !menu.hidden) {
+          event.preventDefault();
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+      menuWrap.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !menuWrap.contains(event.relatedTarget)) setOpen(false);
+      });
+      menuWrap.addEventListener('mouseenter', () => {
+        if (!hoverable()) return;
+        window.clearTimeout(hoverTimer);
+        setOpen(true);
+      });
+      menuWrap.addEventListener('mouseleave', () => {
+        if (!hoverable()) return;
+        hoverTimer = window.setTimeout(() => {
+          if (!menuWrap.contains(document.activeElement)) setOpen(false);
+        }, 160);
+      });
+      document.addEventListener('click', (event) => {
+        if (!menuWrap.contains(event.target)) setOpen(false);
+      });
+    }
+  }
+
+  /* ---------- Deep-link highlight ---------- */
+  const flash = (el) => {
+    if (el.matches && el.matches('.content-section')) {
+      el = el.querySelector('h1') || el;
+    }
+    let node = el;
+    while (node && node !== body) {
+      if (node.classList && node.classList.contains('reveal')) node.classList.add('in');
+      node = node.parentElement;
+    }
+    el.classList.add('search-hit');
+    window.setTimeout(() => el.classList.remove('search-hit'), 2600);
+  };
+  const highlightHash = () => {
+    const raw = location.hash.replace(/^#/, '');
+    if (!raw) return;
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(raw)); } catch (error) { el = null; }
+    if (el && el.closest('#main')) flash(el);
+  };
+  window.addEventListener('hashchange', highlightHash);
+  if (location.hash) window.addEventListener('load', highlightHash);
+
   /* ---------- Scroll progress ---------- */
   const scrollBar = document.getElementById('scrollBar');
   const updateProgress = () => {
@@ -41,7 +113,7 @@
   updateProgress();
 
   /* ---------- Sidebar scrollspy ---------- */
-  const sideLinks = Array.from(document.querySelectorAll('.side-link'));
+  const sideLinks = Array.from(document.querySelectorAll('.side-link[href^="#"]'));
   if (sideLinks.length && 'IntersectionObserver' in window) {
     const targets = sideLinks
       .map((link) => document.querySelector(link.getAttribute('href')))

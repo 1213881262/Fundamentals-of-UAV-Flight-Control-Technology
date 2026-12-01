@@ -1156,78 +1156,22 @@
     const results = $('searchResults');
     const meta = $('searchMeta');
     const suggest = $('searchSuggest');
+    const source = window.SITE_SEARCH_INDEX;
     if (!layer || !openBtn || !input || !results || !meta || !suggest) return;
+    if (!Array.isArray(source) || !source.length) return;
 
-    const sections = Array.from(document.querySelectorAll('#main .content-section'));
-    if (!sections.length) return;
-
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
     const norm = (value) => value.replace(/\s+/g, ' ').trim();
-    const entries = [];
-
-    // Join text nodes while keeping a separator between glued tokens
-    // (e.g. <code>EKF variance</code><span>ArduCopter/…</span> inside a table cell).
-    const readText = (el) => {
-      const WORD = /[A-Za-z0-9]/;
-      const CJK = /[\u4e00-\u9fff]/;
-      let out = '';
-      const append = (segment) => {
-        if (!segment) return;
-        const tail = out.replace(/\s+$/, '');
-        const head = segment.replace(/^\s+/, '');
-        if (tail && head) {
-          const before = tail.slice(-1);
-          const after = head.charAt(0);
-          if ((WORD.test(before) && (WORD.test(after) || CJK.test(after)))
-            || (CJK.test(before) && WORD.test(after))) {
-            out += ' ';
-          }
-        }
-        out += segment;
-      };
-      const walk = (node) => {
-        Array.from(node.childNodes).forEach((child) => {
-          if (child.nodeType === 3) append(child.nodeValue);
-          else if (child.nodeType === 1) {
-            if (child.tagName === 'BR') { append(' '); return; }
-            walk(child);
-          }
-        });
-      };
-      walk(el);
-      return norm(out);
-    };
-
-    sections.forEach((section) => {
-      const h2 = section.querySelector('h2');
-      const index = section.querySelector('.section-index');
-      const title = h2 ? norm(h2.textContent) : section.id;
-      const number = index ? norm(index.textContent).split(' / ')[0] : '';
-      const navLink = document.querySelector('.side-nav a[href="#' + section.id + '"]');
-      const navText = navLink ? norm(navLink.textContent) : '';
-      const shortName = navText ? navText.replace(/^(\d{2})(?=\S)/, '$1 · ') : '';
-      const label = shortName || (number ? number + ' · ' : '') + title;
-      let heading = title;
-
-      Array.from(section.querySelectorAll('h2, h3, h4, p, li, tr, figcaption')).forEach((el) => {
-        if (el.closest('.refs')) return;
-        if (el.classList.contains('section-index')) return;
-        if (el.classList.contains('hud-empty')) return;
-        if (el.tagName === 'TR' && el.closest('thead')) return;
-        if (el.closest('.hud-tools')) return;
-        const text = readText(el);
-        if (text.length < 2) return;
-        if (el.tagName === 'H2' || el.tagName === 'H3' || el.tagName === 'H4') heading = text;
-        entries.push({
-          el,
-          text,
-          lower: text.toLowerCase(),
-          heading,
-          label,
-          sectionTitle: title,
-          order: entries.length,
-        });
-      });
-    });
+    const entries = source.map((raw, order) => ({
+      page: raw.p,
+      category: raw.c || '',
+      subject: raw.s || '',
+      heading: raw.h || '',
+      anchor: raw.a || '',
+      text: raw.t || '',
+      lower: (raw.t || '').toLowerCase(),
+      order,
+    })).filter((entry) => entry.page && entry.anchor && entry.text);
 
     const parseTerms = (query) => query.toLowerCase().split(/\s+/).filter(Boolean);
     const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1235,6 +1179,7 @@
     const macKey = openBtn.querySelector('kbd');
     if (isMac && macKey) macKey.textContent = '⌘ K';
 
+    const MAX_RESULTS = 24;
     let hits = [];
     let active = -1;
     let lastFocus = null;
@@ -1251,6 +1196,13 @@
       return count;
     }
 
+    function labelOf(entry) {
+      const head = entry.subject ? entry.category + ' · ' + entry.subject : entry.category;
+      const heading = entry.heading;
+      if (!heading || heading === entry.subject || heading === entry.category) return head;
+      return head + ' / ' + heading;
+    }
+
     function search(query) {
       const terms = parseTerms(query);
       if (!terms.length) return [];
@@ -1263,7 +1215,8 @@
           if (!count) return;
           score += Math.min(count, 4) * 2;
           if (entry.heading.toLowerCase().indexOf(term) >= 0) score += 5;
-          if (entry.label.toLowerCase().indexOf(term) >= 0) score += 3;
+          if (entry.subject.toLowerCase().indexOf(term) >= 0) score += 3;
+          if (entry.category.toLowerCase().indexOf(term) >= 0) score += 2;
         }
         found.push({ entry, score });
       });
@@ -1316,7 +1269,7 @@
     }
 
     function setActive(next, scroll) {
-      const options = Array.from(results.querySelectorAll('[role="option"]'));
+      const options = Array.from(results.querySelectorAll('a[role="option"]'));
       if (!options.length) return;
       active = Math.max(0, Math.min(next, options.length - 1));
       options.forEach((option, idx) => {
@@ -1327,6 +1280,44 @@
       const current = options[active];
       input.setAttribute('aria-activedescendant', current.id);
       if (scroll) current.scrollIntoView({ block: 'nearest' });
+    }
+
+    function clearHudFilter(target) {
+      const hiddenBox = target.closest('[hidden]');
+      const hudFilter = document.getElementById('hudFilter');
+      if (hiddenBox && hudFilter && hiddenBox.closest('#gcs')) {
+        hudFilter.value = '';
+        hudFilter.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+
+    function revealChain(target) {
+      let node = target;
+      while (node && node !== document.body) {
+        if (node.classList && node.classList.contains('reveal')) node.classList.add('in');
+        node = node.parentElement;
+      }
+    }
+
+    function follow(link) {
+      const entry = hits[Number(link.dataset.idx)];
+      close();
+      if (!entry) return;
+      if (entry.page !== currentPage) {
+        location.href = entry.page + '#' + entry.anchor;
+        return;
+      }
+      const target = document.getElementById(entry.anchor);
+      if (!target) {
+        location.href = entry.page + '#' + entry.anchor;
+        return;
+      }
+      clearHudFilter(target);
+      revealChain(target);
+      target.scrollIntoView({ behavior: PREFERS_REDUCED ? 'auto' : 'smooth', block: 'center' });
+      history.replaceState(null, '', '#' + entry.anchor);
+      target.classList.add('search-hit');
+      window.setTimeout(() => target.classList.remove('search-hit'), 2600);
     }
 
     function render() {
@@ -1368,71 +1359,35 @@
       }
 
       meta.textContent = '共 ' + hits.length + ' 条'
-        + (hits.length > 20 ? '，显示前 20 条' : '')
+        + (hits.length > MAX_RESULTS ? '，显示前 ' + MAX_RESULTS + ' 条' : '')
         + ' · ↑↓ 选择，Enter 跳转';
 
-      hits.slice(0, 20).forEach((entry, idx) => {
+      hits.slice(0, MAX_RESULTS).forEach((entry, idx) => {
         const item = document.createElement('li');
-        item.className = 'search-item';
-        item.id = 'search-opt-' + idx;
-        item.setAttribute('role', 'option');
-        item.setAttribute('aria-selected', 'false');
-        item.dataset.idx = String(idx);
+        item.setAttribute('role', 'none');
+
+        const link = document.createElement('a');
+        link.className = 'search-item';
+        link.id = 'search-opt-' + idx;
+        link.setAttribute('role', 'option');
+        link.setAttribute('aria-selected', 'false');
+        link.dataset.idx = String(idx);
+        link.href = entry.page + '#' + entry.anchor;
 
         const where = document.createElement('span');
         where.className = 'search-item-where';
-        const sub = entry.heading && entry.heading !== entry.sectionTitle ? ' / ' + entry.heading : '';
-        where.textContent = entry.label + sub;
+        where.textContent = labelOf(entry);
 
         const body = document.createElement('span');
         body.className = 'search-item-text';
         appendMarked(body, makeSnippet(entry, terms), terms);
 
-        item.appendChild(where);
-        item.appendChild(body);
+        link.appendChild(where);
+        link.appendChild(body);
+        item.appendChild(link);
         results.appendChild(item);
       });
       setActive(0, false);
-    }
-
-    function ensureVisible(el) {
-      const hiddenBox = el.closest('[hidden]');
-      if (!hiddenBox) return;
-      const hudFilter = document.getElementById('hudFilter');
-      if (hudFilter && hiddenBox.closest('#gcs')) {
-        hudFilter.value = '';
-        hudFilter.dispatchEvent(new Event('input', { bubbles: true }));
-      } else {
-        hiddenBox.hidden = false;
-      }
-    }
-
-    function forceReveal(el) {
-      let node = el;
-      while (node && node !== document.body) {
-        if (node.classList && node.classList.contains('reveal')) node.classList.add('in');
-        node = node.parentElement;
-      }
-    }
-
-    function jump(entry) {
-      if (!entry) return;
-      close();
-      const target = entry.el;
-      ensureVisible(target);
-      forceReveal(target);
-      window.setTimeout(() => {
-        target.scrollIntoView({ behavior: PREFERS_REDUCED ? 'auto' : 'smooth', block: 'center' });
-        target.classList.add('search-hit');
-        const previousTab = target.getAttribute('tabindex');
-        target.setAttribute('tabindex', '-1');
-        try { target.focus({ preventScroll: true }); } catch (error) { /* focus is optional */ }
-        window.setTimeout(() => {
-          target.classList.remove('search-hit');
-          if (previousTab === null) target.removeAttribute('tabindex');
-          else target.setAttribute('tabindex', previousTab);
-        }, 2600);
-      }, 60);
     }
 
     function open() {
@@ -1463,8 +1418,10 @@
     input.addEventListener('search', render);
 
     results.addEventListener('click', (event) => {
-      const option = event.target.closest('[role="option"]');
-      if (option) jump(hits[Number(option.dataset.idx)]);
+      const option = event.target.closest('a[role="option"]');
+      if (!option) return;
+      event.preventDefault();
+      follow(option);
     });
 
     layer.addEventListener('keydown', (event) => {
@@ -1479,10 +1436,10 @@
         return;
       }
       if (event.key === 'Enter' && active >= 0) {
-        const option = results.querySelectorAll('[role="option"]')[active];
+        const option = results.querySelectorAll('a[role="option"]')[active];
         if (option) {
           event.preventDefault();
-          jump(hits[Number(option.dataset.idx)]);
+          follow(option);
         }
         return;
       }

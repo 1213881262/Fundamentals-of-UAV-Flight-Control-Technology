@@ -3,11 +3,12 @@
 [![纯静态](https://img.shields.io/badge/%E7%BA%AF%E9%9D%99%E6%80%81-HTML%20%2B%20JS-4fe3c1?style=flat-square)](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/)
 [![无框架](https://img.shields.io/badge/%E6%97%A0%E6%A1%86%E6%9E%B6-zero%20dependency-8ab4f8?style=flat-square)](#%E7%AB%99%E7%82%B9%E5%BD%A2%E6%80%81%E4%B8%8E%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84)
 [![9 个章节](https://img.shields.io/badge/9%20%E4%B8%AA%E7%AB%A0%E8%8A%82-00%20%E2%86%92%2008-dfb06a?style=flat-square)](#%E7%9B%AE%E5%BD%95)
+[![10 个页面](https://img.shields.io/badge/10%20%E4%B8%AA%E9%A1%B5%E9%9D%A2-%E4%B8%A4%E7%BA%A7%E7%9B%AE%E5%BD%95-4fe3c1?style=flat-square)](#%E7%AB%99%E7%82%B9%E5%BD%A2%E6%80%81%E4%B8%8E%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84)
 [![5 个交互演示](https://img.shields.io/badge/5%20%E4%B8%AA%E4%BA%A4%E4%BA%92%E6%BC%94%E7%A4%BA-canvas%20%2F%20svg-ef7f7a?style=flat-square)](#%E4%BA%A4%E4%BA%92%E6%BC%94%E7%A4%BA%E7%B4%A2%E5%BC%95)
 
 无人机飞控技术与地面站调试知识库：把一架多旋翼，从桨叶气流讲到地面站日志。
 
-**本 README 是站点正文的完整文字版**：`index.html` 里的每一个章节、表格、公式与提示框都逐条转录在下面。GitHub 会对 README 的 HTML 做净化（sanitize），因此页面里的五个交互演示、深色 HUD 主题与侧边导航在这里无法运行，只能以文字、图片与公式的形式呈现。**可交互的完整版本请见 GitHub Pages 部署：<https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/>**。
+**本 README 是站点正文的完整文字版**：站点按两级目录拆成 10 个页面（首页、学科基础总览与 8 个章节页），每一页的章节、表格、公式与提示框都逐条转录在下面。GitHub 会对 README 的 HTML 做净化（sanitize），因此站点里的五个交互演示、深色 HUD 主题、分级导航与页内目录在这里无法运行，只能以文字、图片与公式的形式呈现。**可交互的完整版本请见 GitHub Pages 部署：<https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/>**。
 
 ![飞控实验室站点首屏：深色 HUD 风格的姿态仪面板与章节导航](assets/img/site-hero.png)
 
@@ -25,17 +26,19 @@
 
 ## 目录
 
-| 章节 | 标题 | 核心内容 |
-| --- | --- | --- |
-| [00](#00--系统总览) | 系统总览 · 先看清整条链路 | 五段闭环链路、实时性 / 可靠性 / 可观测性 |
-| [01](#01--空气动力学) | 空气动力学 · 推力、扭矩与效率 | 桨叶剖面与迎角、四个桨叶系数、直径与 KV、地面效应与涡环、固定翼升力与失速 |
-| [02](#02--无人机控制) | 无人机控制 · 串级回路与 PID | 位置 / 速度 / 姿态 / 角速率串级、PID 各项作用与代价、前馈、控制分配与抗饱和 |
-| [03](#03--多源数据融合) | 多源数据融合 · 把噪声变成状态 | 传感器特性表、互补滤波、Mahony 伪代码、EKF 预测—更新、χ² 门限与一致性 |
-| [04](#04--线性代数) | 线性代数 · 旋转、协方差与混控矩阵 | NED / FRD / ENU 约定、ZYX 欧拉角、四元数归一化与 slerp、矩阵在飞控中的四类用途 |
-| [05](#05--信号与系统) | 信号与系统 · 采样、滤波与相位代价 | 采样与混叠、PT1 / Biquad / 动态陷波 / RPM Filter、D 项单独滤波、延迟预算 |
-| [06](#06--开源飞控框架) | 开源飞控框架 · 四种工程取舍 | PX4、ArduPilot、Betaflight、iNAV 逐个拆解 + 八维度对照表 |
-| [07](#07--地面站与调试) | 地面站与调试 · 把日志变成判断 | 四大地面站、八步标准流程、PID 调参方法、日志格式对照、**HUD 报错速查（PreArm / Arm 38 条 + 飞行中 9 条，逐条带源码行号）**、故障排查表 |
-| [08](#08--起飞检查清单) | 起飞检查清单 · 起飞前 12 项 | 12 项预飞检查（本地存储）、后续学习路线 |
+| 章节 | 标题 | 核心内容 | 在线页面 |
+| --- | --- | --- | --- |
+| [00](#00--系统总览) | 系统总览 · 先看清整条链路 | 五段闭环链路、实时性 / 可靠性 / 可观测性 | [index.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/index.html) |
+| [01](#01--空气动力学) | 空气动力学 · 推力、扭矩与效率 | 桨叶剖面与迎角、四个桨叶系数、直径与 KV、地面效应与涡环、固定翼升力与失速 | [aero.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/aero.html) |
+| [02](#02--无人机控制) | 无人机控制 · 串级回路与 PID | 位置 / 速度 / 姿态 / 角速率串级、PID 各项作用与代价、前馈、控制分配与抗饱和 | [control.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/control.html) |
+| [03](#03--多源数据融合) | 多源数据融合 · 把噪声变成状态 | 传感器特性表、互补滤波、Mahony 伪代码、EKF 预测—更新、χ² 门限与一致性 | [fusion.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/fusion.html) |
+| [04](#04--线性代数) | 线性代数 · 旋转、协方差与混控矩阵 | NED / FRD / ENU 约定、ZYX 欧拉角、四元数归一化与 slerp、矩阵在飞控中的四类用途 | [math.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/math.html) |
+| [05](#05--信号与系统) | 信号与系统 · 采样、滤波与相位代价 | 采样与混叠、PT1 / Biquad / 动态陷波 / RPM Filter、D 项单独滤波、延迟预算 | [signals.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/signals.html) |
+| [06](#06--开源飞控框架) | 开源飞控框架 · 四种工程取舍 | PX4、ArduPilot、Betaflight、iNAV 逐个拆解 + 八维度对照表 | [frameworks.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/frameworks.html) |
+| [07](#07--地面站与调试) | 地面站与调试 · 把日志变成判断 | 四大地面站、八步标准流程、PID 调参方法、日志格式对照、**HUD 报错速查（PreArm / Arm 38 条 + 飞行中 9 条，逐条带源码行号）**、故障排查表 | [gcs.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/gcs.html) |
+| [08](#08--起飞检查清单) | 起飞检查清单 · 起飞前 12 项 | 12 项预飞检查（本地存储）、后续学习路线 | [checklist.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/checklist.html) |
+
+01–05 五个学科章节归在「学科基础」一级目录下，另有总览页 [foundations.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/foundations.html)：先给出读法建议，再以卡片列出五章的核心问题与入口。
 
 ### 交互演示索引
 
@@ -49,7 +52,9 @@
 
 除这五个仿真演示外，[07 · 地面站与调试](#07--地面站与调试) 的 HUD 报错表上还有一个关键字过滤框：输入 `compass`、`HDOP`、`frame class`、`vibration` 等任意片段即实时隐藏不匹配的行，并显示「命中 / 总数」，按 Esc 清空。README 里的表格是其完整静态版本，不含过滤交互。
 
-站点另有一个**全站关键字搜索**：点页头右侧的「搜索」按钮，或按 `Ctrl+K`（macOS `⌘K`）或 `/` 唤起。输入即搜，多个词用空格分隔且需全部命中；每条结果标注所在章节与最近的小标题，↑↓ 选择、Enter 跳转到目标并短暂高亮，Esc 关闭，命中词在上下文片段中高亮。索引在浏览器端由页面正文即时构建，不依赖后端或外部服务；README 无法呈现该交互。
+站点的导航按两级目录组织：一级是**学科基础**（下拉展开 01–05 五个章节页与总览）、**开源飞控框架**、**地面站与调试**，右侧是**起飞检查**；每个页面顶部有面包屑、页内目录（本页有两个以上小标题时）与上一页 / 下一页，移动端换成折叠菜单。旧版单页地址（如 `index.html#gcs`）会自动跳转到对应的新页面锚点。
+
+站点另有一个**全站关键字搜索**：点页头右侧的「搜索」按钮，或按 `Ctrl+K`（macOS `⌘K`）或 `/` 唤起。输入即搜，多个词用空格分隔且需全部命中；索引覆盖全部正文页面（首页与学科基础总览由目录卡片与导航进入），每条结果标注「分类 · 主题 / 小标题」，同页结果平滑滚动到目标，跨页结果直接打开对应页面并高亮，↑↓ 选择、Enter 跳转、Esc 关闭，命中词在上下文片段中高亮。索引由 `tools/build_search_index.py` 从页面正文生成、随站点静态加载，不依赖后端或外部服务；README 无法呈现该交互。
 
 ---
 
@@ -819,24 +824,42 @@ HUD 上那行红字不是随机文案。ArduPilot 的解锁检查失败文本由
 
 ## 站点形态与文件结构
 
-纯静态单页站点，无框架、无构建步骤，直接打开 `index.html` 即可浏览；本 README 即其正文的完整文字版。
+纯静态多页站点：10 个 HTML 页面共用一套样式与脚本，无框架、无构建步骤，直接打开 `index.html` 即可浏览；本 README 即其正文的完整文字版。
 
 ```text
-index.html          页面结构与全部正文
+index.html          首页：Hero、系统总览、目录卡片
+foundations.html    学科基础总览：五章导读与学科地图
+aero.html           01 · 空气动力学
+control.html        02 · 无人机控制
+fusion.html         03 · 多源数据融合
+math.html           04 · 线性代数
+signals.html        05 · 信号与系统
+frameworks.html     06 · 开源飞控框架
+gcs.html            07 · 地面站与调试（含 HUD 报错速查）
+checklist.html      08 · 起飞检查清单
 assets/css/main.css 深色 HUD 风格样式、响应式布局与设计变量
-assets/js/main.js   侧边导航定位、阅读进度、检查清单本地存储
+assets/js/main.js   下拉目录、侧边导航定位、阅读进度、锚点高亮、检查清单本地存储
 assets/js/demos.js  五个 Canvas / SVG 交互演示、HUD 报错表过滤与全站关键字搜索
+assets/js/search-index.js 构建脚本生成的搜索索引（276 条片段）
 assets/img/         本 README 使用的站点与演示截图
+tools/build_search_index.py 搜索索引构建脚本
 ```
 
 样式统一由 `--site-*` 设计变量驱动（配色、字体、圆角、间距、字号、动效），改一处即可整体调整；动画遵循系统的 `prefers-reduced-motion` 设置。
 
-页面本身的组成：页头（品牌、章节导航、移动端目录）、左侧固定章节导航（00 – 08，按「系统 / 学科基础 / 工程实践」三组划分，底部标注 5 学科 · 4 固件 · 5 交互实验）、顶部阅读进度条、正文九个章节，以及页脚。
+页面本身的组成：页头（品牌、两级导航、搜索入口、移动端折叠菜单）、左侧边栏（面包屑 + 页内目录 + 全书页面列表，底部标注 5 学科 · 4 固件 · 5 交互实验）、顶部阅读进度条、正文、上一页 / 下一页与页脚。页面间跳转全部使用相对路径，既可部署在域名根目录，也可部署在仓库子路径下。
+
+搜索索引在正文或页面结构变更后重新生成（脚本会打印每页条目数）：
+
+```bash
+python3 tools/build_search_index.py      # 源工程：读取 dist/ 下的页面
+python3 tools/build_search_index.py .    # 本仓库：页面就在根目录时
+```
 
 ## 本地打开
 
 ```bash
-# 方式一：直接用浏览器打开仓库里的 index.html（资源均为相对路径）
+# 方式一：直接用浏览器打开仓库里的 index.html，从首页进入全部页面（资源均为相对路径）
 
 # 方式二：起一个本地静态服务器
 python3 -m http.server 4173 --bind 127.0.0.1

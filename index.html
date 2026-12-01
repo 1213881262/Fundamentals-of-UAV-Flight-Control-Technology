@@ -1,16 +1,18 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>飞控实验室 · 无人机飞控技术与地面站调试知识库</title>
   <meta name="description" content="飞控实验室：无人机飞控技术知识库。覆盖空气动力学、无人机控制、多源数据融合、线性代数、信号与系统，解析 PX4、ArduPilot、Betaflight、iNAV 框架与地面站调试技巧。" />
   <meta name="theme-color" content="#0a0f15" />
   <meta property="og:title" content="飞控实验室 · 无人机飞控技术与地面站调试知识库" />
-  <meta property="og:description" content="从桨叶气流到 EKF 协方差，从 8kHz 陀螺环到地面站日志的无人机飞控系统知识库。" />
+  <meta property="og:description" content="飞控实验室：无人机飞控技术知识库。覆盖空气动力学、无人机控制、多源数据融合、线性代数、信号与系统，解析 PX4、ArduPilot、Betaflight、iNAV 框架与地面站调试技巧。" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/css/main.css" />
+
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -18,7 +20,7 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="飞控实验室，回到顶部">
+      <a class="brand" href="#top" aria-label="飞控实验室，回到首页">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="2">
             <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
@@ -35,10 +37,23 @@
         </span>
       </a>
       <nav class="top-nav" aria-label="页头导航">
-        <a href="#aero">学科基础</a>
-        <a href="#frameworks">开源框架</a>
-        <a href="#gcs">地面调试</a>
-        <a class="top-nav-cta" href="#checklist">起飞检查</a>
+        <div class="nav-item has-menu">
+          <button class="nav-menu-btn" id="foundationsBtn" type="button" aria-expanded="false" aria-controls="foundationsMenu" aria-haspopup="true">
+            学科基础
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="foundationsMenu" hidden>
+            <a class="nav-menu-link" href="foundations.html">学科基础 · 总览</a>
+            <a class="nav-menu-link" href="aero.html"><span>01</span>空气动力学</a>
+            <a class="nav-menu-link" href="control.html"><span>02</span>无人机控制</a>
+            <a class="nav-menu-link" href="fusion.html"><span>03</span>多源数据融合</a>
+            <a class="nav-menu-link" href="math.html"><span>04</span>线性代数</a>
+            <a class="nav-menu-link" href="signals.html"><span>05</span>信号与系统</a>
+          </div>
+        </div>
+        <a href="frameworks.html">开源飞控框架</a>
+        <a href="gcs.html">地面站与调试</a>
+        <a class="top-nav-cta" href="checklist.html">起飞检查</a>
       </nav>
       <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="siteSearch" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
         <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -54,15 +69,19 @@
       </button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="移动端目录" hidden>
-      <a href="#overview"><span>00</span>系统总览</a>
-      <a href="#aero"><span>01</span>空气动力学</a>
-      <a href="#control"><span>02</span>无人机控制</a>
-      <a href="#fusion"><span>03</span>多源数据融合</a>
-      <a href="#math"><span>04</span>线性代数</a>
-      <a href="#signals"><span>05</span>信号与系统</a>
-      <a href="#frameworks"><span>06</span>开源飞控框架</a>
-      <a href="#gcs"><span>07</span>地面站与调试</a>
-      <a href="#checklist"><span>08</span>起飞检查清单</a>
+      <p class="mobile-nav-label">总览</p>
+      <a href="#overview" class="is-current" aria-current="page"><span>00</span>系统总览</a>
+      <p class="mobile-nav-label">学科基础</p>
+      <a href="foundations.html"><span>1–5</span>学科基础 · 总览</a>
+      <a href="aero.html"><span>01</span>空气动力学</a>
+      <a href="control.html"><span>02</span>无人机控制</a>
+      <a href="fusion.html"><span>03</span>多源数据融合</a>
+      <a href="math.html"><span>04</span>线性代数</a>
+      <a href="signals.html"><span>05</span>信号与系统</a>
+      <p class="mobile-nav-label">其他页面</p>
+      <a href="frameworks.html"><span>06</span>开源飞控框架</a>
+      <a href="gcs.html"><span>07</span>地面站与调试</a>
+      <a href="checklist.html"><span>08</span>起飞检查清单</a>
     </nav>
   </header>
 
@@ -71,22 +90,23 @@
       <div class="side-nav-inner">
         <p class="side-label">INDEX / 目录</p>
         <div class="side-group">
-          <p class="side-group-label">系统</p>
-          <a class="side-link" href="#overview"><span class="side-num">00</span>系统总览</a>
+          <p class="side-group-label">总览</p>
+          <a class="side-link is-current" href="#overview" aria-current="page"><span class="side-num">00</span>系统总览</a>
         </div>
         <div class="side-group">
           <p class="side-group-label">学科基础</p>
-          <a class="side-link" href="#aero"><span class="side-num">01</span>空气动力学</a>
-          <a class="side-link" href="#control"><span class="side-num">02</span>无人机控制</a>
-          <a class="side-link" href="#fusion"><span class="side-num">03</span>多源数据融合</a>
-          <a class="side-link" href="#math"><span class="side-num">04</span>线性代数</a>
-          <a class="side-link" href="#signals"><span class="side-num">05</span>信号与系统</a>
+          <a class="side-link" href="foundations.html"><span class="side-num">1–5</span>学科基础 · 总览</a>
+          <a class="side-link" href="aero.html"><span class="side-num">01</span>空气动力学</a>
+          <a class="side-link" href="control.html"><span class="side-num">02</span>无人机控制</a>
+          <a class="side-link" href="fusion.html"><span class="side-num">03</span>多源数据融合</a>
+          <a class="side-link" href="math.html"><span class="side-num">04</span>线性代数</a>
+          <a class="side-link" href="signals.html"><span class="side-num">05</span>信号与系统</a>
         </div>
         <div class="side-group">
-          <p class="side-group-label">工程实践</p>
-          <a class="side-link" href="#frameworks"><span class="side-num">06</span>开源飞控框架</a>
-          <a class="side-link" href="#gcs"><span class="side-num">07</span>地面站与调试</a>
-          <a class="side-link" href="#checklist"><span class="side-num">08</span>起飞检查清单</a>
+          <p class="side-group-label">其他页面</p>
+          <a class="side-link" href="frameworks.html"><span class="side-num">06</span>开源飞控框架</a>
+          <a class="side-link" href="gcs.html"><span class="side-num">07</span>地面站与调试</a>
+          <a class="side-link" href="checklist.html"><span class="side-num">08</span>起飞检查清单</a>
         </div>
         <div class="side-foot">
           <p>5 学科 · 4 固件 · 5 交互实验</p>
@@ -105,7 +125,7 @@
             <a class="btn btn-primary" href="#overview">进入知识库
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
-            <a class="btn btn-ghost" href="#checklist">起飞前检查清单</a>
+            <a class="btn btn-ghost" href="checklist.html#checklist">起飞前检查清单</a>
           </div>
           <dl class="hero-stats">
             <div><dt>5</dt><dd>学科支柱</dd></div>
@@ -191,1056 +211,124 @@
       <section class="content-section" id="overview">
         <header class="section-head reveal">
           <p class="section-index">00 / SYSTEM OVERVIEW</p>
-          <h2>先看清整条链路</h2>
-          <p class="section-lead">一架多旋翼的飞行可以压缩成一条闭环：传感器给出观测，状态估计还原姿态与位置，控制器算出力矩，混控器把力矩分给每个电机，螺旋桨再把力还给空气。</p>
+          <h2 id="overview-s1">先看清整条链路</h2>
+          <p class="section-lead" id="overview-b1">一架多旋翼的飞行可以压缩成一条闭环：传感器给出观测，状态估计还原姿态与位置，控制器算出力矩，混控器把力矩分给每个电机，螺旋桨再把力还给空气。</p>
         </header>
 
         <div class="pipeline reveal" role="list" aria-label="飞控系统数据链路">
           <div class="pipe-step" role="listitem">
             <span class="pipe-num">01</span>
-            <h3>传感器阵列</h3>
-            <p>IMU、GNSS、气压计、磁力计、光流与测距。高频观测，带噪声、零偏与延迟。</p>
+            <h3 id="overview-s2">传感器阵列</h3>
+            <p id="overview-b2">IMU、GNSS、气压计、磁力计、光流与测距。高频观测，带噪声、零偏与延迟。</p>
             <span class="pipe-tag">IMU · GNSS · BARO</span>
           </div>
           <div class="pipe-arrow" aria-hidden="true"></div>
           <div class="pipe-step" role="listitem">
             <span class="pipe-num">02</span>
-            <h3>状态估计</h3>
-            <p>EKF2 / EKF3 或互补滤波，输出姿态、速度、位置与置信度。</p>
+            <h3 id="overview-s3">状态估计</h3>
+            <p id="overview-b3">EKF2 / EKF3 或互补滤波，输出姿态、速度、位置与置信度。</p>
             <span class="pipe-tag">EKF · MAHONY</span>
           </div>
           <div class="pipe-arrow" aria-hidden="true"></div>
           <div class="pipe-step" role="listitem">
             <span class="pipe-num">03</span>
-            <h3>串级控制</h3>
-            <p>位置 → 速度 → 姿态 → 角速率，外环决定去哪，内环决定稳不稳。</p>
+            <h3 id="overview-s4">串级控制</h3>
+            <p id="overview-b4">位置 → 速度 → 姿态 → 角速率，外环决定去哪，内环决定稳不稳。</p>
             <span class="pipe-tag">CASCADE PID</span>
           </div>
           <div class="pipe-arrow" aria-hidden="true"></div>
           <div class="pipe-step" role="listitem">
             <span class="pipe-num">04</span>
-            <h3>控制分配</h3>
-            <p>Mixer 把三个轴力矩与总推力映射为各电机油门，处理饱和与死区。</p>
+            <h3 id="overview-s5">控制分配</h3>
+            <p id="overview-b5">Mixer 把三个轴力矩与总推力映射为各电机油门，处理饱和与死区。</p>
             <span class="pipe-tag">MIXER · ESC</span>
           </div>
           <div class="pipe-arrow" aria-hidden="true"></div>
           <div class="pipe-step" role="listitem">
             <span class="pipe-num">05</span>
-            <h3>执行与反馈</h3>
-            <p>螺旋桨产生推力与反扭矩，机体动力学回到传感器，闭环继续。</p>
+            <h3 id="overview-s6">执行与反馈</h3>
+            <p id="overview-b6">螺旋桨产生推力与反扭矩，机体动力学回到传感器，闭环继续。</p>
             <span class="pipe-tag">MOTOR · PROP</span>
           </div>
         </div>
-        <p class="pipe-feedback"><span>FEEDBACK</span> 姿态 / 位置反馈持续回灌到状态估计与控制器</p>
+        <p class="pipe-feedback" id="overview-b7"><span>FEEDBACK</span> 姿态 / 位置反馈持续回灌到状态估计与控制器</p>
 
         <div class="grid-3 reveal">
           <article class="card">
             <span class="card-tag">REAL-TIME</span>
-            <h3>实时性</h3>
-            <p>陀螺环从 250 Hz 到 8 kHz（典型量级，依固件与目标板），每个周期都要完成采样、滤波、估计、控制与输出。错过一个周期，姿态就会在下一毫秒变成误差。</p>
+            <h3 id="overview-s7">实时性</h3>
+            <p id="overview-b8">陀螺环从 250 Hz 到 8 kHz（典型量级，依固件与目标板），每个周期都要完成采样、滤波、估计、控制与输出。错过一个周期，姿态就会在下一毫秒变成误差。</p>
           </article>
           <article class="card">
             <span class="card-tag">RELIABILITY</span>
-            <h3>可靠性</h3>
-            <p>失控保护、低电压保护、地理围栏、EKF 故障检测与冗余设计，决定了异常时飞行器是「自己回家」还是「自由落体」。</p>
+            <h3 id="overview-s8">可靠性</h3>
+            <p id="overview-b9">失控保护、低电压保护、地理围栏、EKF 故障检测与冗余设计，决定了异常时飞行器是「自己回家」还是「自由落体」。</p>
           </article>
           <article class="card">
             <span class="card-tag">OBSERVABILITY</span>
-            <h3>可观测性</h3>
-            <p>日志与遥测让控制回路变得可分析：振动频谱、姿态跟踪误差、电机饱和、电压跌落，都能在地面站里复盘。</p>
+            <h3 id="overview-s9">可观测性</h3>
+            <p id="overview-b10">日志与遥测让控制回路变得可分析：振动频谱、姿态跟踪误差、电机饱和、电压跌落，都能在地面站里复盘。</p>
           </article>
         </div>
 
         <blockquote class="pull-quote reveal">
-          <p>外环决定去哪，内环决定稳不稳；融合决定信不信，滤波决定跟不跟。</p>
+          <p id="overview-b11">外环决定去哪，内环决定稳不稳；融合决定信不信，滤波决定跟不跟。</p>
           <cite>FLIGHTCORE LAB · 飞控笔记</cite>
         </blockquote>
       </section>
 
-      <section class="content-section" id="aero">
+      <section class="content-section" id="directory">
         <header class="section-head reveal">
-          <p class="section-index">01 / AERODYNAMICS</p>
-          <h2>空气动力学：推力、扭矩与效率</h2>
-          <p class="section-lead">多旋翼没有机翼，升力全部来自桨盘。理解桨叶如何把转速变成推力与反扭矩，才能理解 PID 输出为什么总是「油门 + 三个力矩」。</p>
+          <p class="section-index">SITE MAP / 页面目录</p>
+          <h2>从目录进入各章节</h2>
+          <p class="section-lead">全书按主题分页：学科基础回答「为什么」，开源飞控框架与地面站调试回答「怎么选、怎么调」，起飞检查作为最后一道闸门。每个章节独立成页，页内目录与上一页 / 下一页保持连续。</p>
         </header>
 
-        <h3 class="sub-head reveal">桨叶剖面：迎角、升力与阻力</h3>
-        <p class="reveal">桨叶本质上是一段旋转的机翼。每个剖面相对气流的速度由旋转速度 <code>ωr</code> 与前飞来流叠加；迎角 <code>α</code> 决定升力系数与阻力系数。升力沿桨盘轴向的分量贡献推力，阻力沿旋转切向的分量贡献反扭矩——这正是偏航控制的来源。</p>
-
-        <figure class="figure reveal">
-          <svg viewBox="0 0 560 250" role="img" aria-label="桨叶剖面示意：来流、迎角、升力、阻力与合成力">
-            <defs>
-              <marker id="arrHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 10 5 0 10z" fill="var(--site-accent)" />
-              </marker>
-            </defs>
-            <g fill="none" stroke="var(--site-border)">
-              <path d="M0 30h560M0 70h560M0 110h560M0 150h560M0 190h560M0 230h560" opacity=".35" />
-            </g>
-            <g transform="translate(40 120)">
-              <path d="M20 42c26-26 82-30 132-18 22 5 38 12 46 18-8 8-26 16-52 20-50 8-100 4-126-20z" fill="var(--site-surface)" stroke="var(--site-muted)" stroke-width="1.4" />
-              <line x1="-10" y1="62" x2="212" y2="18" stroke="var(--site-muted)" stroke-dasharray="4 4" stroke-width="1" />
-              <line x1="-10" y1="62" x2="220" y2="62" stroke="var(--site-fg)" stroke-dasharray="2 5" stroke-width="1" opacity=".55" />
-              <path d="M46 62a54 54 0 0 0 12-18" fill="none" stroke="var(--site-accent)" stroke-width="1.2" />
-              <text x="62" y="66" fill="var(--site-accent)" font-size="12" font-family="ui-monospace, monospace">α</text>
-              <g stroke="var(--site-accent)" stroke-width="1.6" marker-end="url(#arrHead)">
-                <line x1="-30" y1="62" x2="34" y2="62" />
-                <line x1="150" y1="30" x2="150" y2="-46" />
-                <line x1="150" y1="30" x2="214" y2="58" />
-                <line x1="150" y1="30" x2="176" y2="-34" />
-              </g>
-              <text x="-32" y="52" fill="var(--site-muted)" font-size="11" font-family="ui-monospace, monospace">V∞</text>
-              <text x="158" y="-44" fill="var(--site-accent)" font-size="11" font-family="ui-monospace, monospace">升力 L</text>
-              <text x="218" y="66" fill="var(--site-muted)" font-size="11" font-family="ui-monospace, monospace">阻力 D</text>
-              <text x="184" y="-32" fill="var(--site-fg)" font-size="11" font-family="ui-monospace, monospace">合成力 R</text>
-              <text x="58" y="106" fill="var(--site-muted)" font-size="11" font-family="ui-monospace, monospace">弦线 · 桨距角</text>
-            </g>
-            <g transform="translate(330 60)" font-family="ui-monospace, monospace">
-              <text x="0" y="0" fill="var(--site-fg)" font-size="13">每个剖面的贡献</text>
-              <text x="0" y="30" fill="var(--site-muted)" font-size="11">dT = ½ ρ V² c · C_l · dr</text>
-              <text x="0" y="52" fill="var(--site-muted)" font-size="11">dQ = r · dD</text>
-              <text x="0" y="88" fill="var(--site-accent)" font-size="11">整支桨 = 沿半径积分</text>
-              <text x="0" y="110" fill="var(--site-muted)" font-size="11">再叠加叶尖损失与诱导速度</text>
-            </g>
-          </svg>
-          <figcaption>桨叶剖面的升力与阻力；旋转方向决定反扭矩方向，两侧的升力差与转速差决定滚转、俯仰力矩。</figcaption>
-        </figure>
-
-        <div class="formula-stack reveal">
-          <div class="formula"><strong>T = C<sub>T</sub> · ρ · n² · D⁴</strong><span>推力：约与转速平方、桨径四次方成正比</span></div>
-          <div class="formula"><strong>Q = C<sub>Q</sub> · ρ · n² · D⁵</strong><span>反扭矩：偏航控制力矩的来源</span></div>
-          <div class="formula"><strong>P = C<sub>P</sub> · ρ · n³ · D⁵</strong><span>轴功率：悬停时间与电池容量的直接约束</span></div>
-          <div class="formula"><strong>FM = P<sub>ideal</sub> / P<sub>actual</sub></strong><span>悬停效率：理想诱导功率与真实轴功率之比</span></div>
-        </div>
-
-        <div class="grid-3 reveal">
-          <article class="card">
-            <span class="card-tag">DIAMETER</span>
-            <h3>直径是第一杠杆</h3>
-            <p>推力随 D⁴ 增长、功率随 D⁵ 增长。换大一寸桨的收益，往往大于把电芯从 4S 换到 6S，但会同时放大扭矩与调参难度。</p>
+        <div class="dir-grid reveal">
+          <article class="dir-card">
+            <p class="dir-kicker">FOUNDATIONS · 5 章</p>
+            <h3><a href="foundations.html">学科基础</a></h3>
+            <p class="dir-desc">空气动力学、无人机控制、多源数据融合、线性代数、信号与系统，五章按依赖顺序排列。</p>
+            <ol class="dir-list">
+              <li><a href="aero.html"><span>01</span>空气动力学</a></li>
+              <li><a href="control.html"><span>02</span>无人机控制</a></li>
+              <li><a href="fusion.html"><span>03</span>多源数据融合</a></li>
+              <li><a href="math.html"><span>04</span>线性代数</a></li>
+              <li><a href="signals.html"><span>05</span>信号与系统</a></li>
+            </ol>
+            <a class="dir-enter" href="foundations.html">查看学科总览 <span aria-hidden="true">→</span></a>
           </article>
-          <article class="card">
-            <span class="card-tag">KV RATING</span>
-            <h3>KV 决定响应</h3>
-            <p>高 KV 小桨转速爬升快，适合竞速与花飞；低 KV 大桨单位功率产生更大推力，适合远航与航拍。</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">YAW TORQUE</span>
-            <h3>反扭矩即偏航</h3>
-            <p>四旋翼用两正两反桨的转速差产生偏航力矩；悬停时四桨反扭矩相互抵消，一旦桨装反，机体将在起飞瞬间自旋。</p>
-          </article>
-        </div>
 
-        <h3 class="sub-head reveal">悬停、前飞与地面效应</h3>
-        <div class="grid-2 reveal">
-          <article class="card">
-            <h3>桨盘载荷与悬停效率</h3>
-            <p>桨盘载荷 <code>W/A</code> 越大，诱导速度越高，悬停效率越低。大直径低转速的桨盘能用更小的诱导功率托起同样的重量，这是长航时机型的第一性原理。</p>
+          <article class="dir-card">
+            <p class="dir-kicker">FRAMEWORKS · 1 章</p>
+            <h3><a href="frameworks.html">开源飞控框架</a></h3>
+            <p class="dir-desc">PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV 的导航折中。选型不是站队，而是看任务：你要的是科研集成、任务飞行，还是手动飞行的手感。</p>
+            <p class="subject-tags dir-tags"><span>PX4</span><span>ArduPilot</span><span>Betaflight</span><span>iNAV</span></p>
+            <a class="dir-enter" href="frameworks.html">进入本章 <span aria-hidden="true">→</span></a>
           </article>
-          <article class="card">
-            <h3>前飞与平移升力</h3>
-            <p>前飞时桨盘获得来流（前进比 μ 增大），诱导功率下降；继续加速后机体寄生阻力占主导，总功率重新上升，因此存在一个效率峰值空速。拐点位置随风量、桨距、桨盘载荷与机体阻力变化很大——以自己机型的「电流—空速」曲线实测为准，不要套用别人的数值区间。</p>
-          </article>
-          <article class="card">
-            <h3>地面效应</h3>
-            <p>离地一个桨径以内，下洗被地面压缩，诱导速度降低，相同转速产生更大推力。起降阶段的手感变化，部分来自这里。</p>
-          </article>
-          <article class="card">
-            <h3>涡环与快速下降</h3>
-            <p>垂直下降速度过大时，桨盘可能吸入自身下洗气流形成涡环，出现抖动与掉高。规范做法是带一点前飞分量，或限制下降率。</p>
-          </article>
-        </div>
 
-        <h3 class="sub-head reveal">固定翼的补充：升力公式与失速</h3>
-        <p class="reveal">ArduPlane 与 PX4 固定翼机型的核心参数是空速。升力 <code>L = ½ρV²SC<sub>L</sub></code> 中，升力系数随迎角先增后减，超过临界迎角即失速。没有空速管时，顺风转弯与迎风爬升会得到不同的失速边界，这是固定翼调试必须重点关注的差异。</p>
+          <article class="dir-card">
+            <p class="dir-kicker">GCS · 1 章</p>
+            <h3><a href="gcs.html">地面站与调试</a></h3>
+            <p class="dir-desc">地面站是飞控的可视化外壳：参数、校准、日志、失效保护都在这里完成。会不会读飞控给出的那条文本，决定你是带着依据排障，还是靠猜。</p>
+            <p class="subject-tags dir-tags"><span>四款地面站</span><span>标准调试流程</span><span>PID 与 Autotune</span><span>HUD 报错速查</span></p>
+            <a class="dir-enter" href="gcs.html">进入本章 <span aria-hidden="true">→</span></a>
+          </article>
 
-        <div class="callout reveal">
-          <span class="callout-label">调参经验 / PROP</span>
-          <p>竞速机用 5 寸三叶、高 KV 换取响应；远航机用 7–10 寸低 KV 换取效率。换桨后必须重新检查电流、电调温度与 PID——气动特性变了，控制回路也跟着变。</p>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          升力公式 <code>L = ½ρV²SC<sub>L</sub></code> 与失速由迎角决定，属标准空气动力学，可对照 NASA 的入门条目 <a href="https://www.grc.nasa.gov/www/k-12/airplane/lifteq.html" target="_blank" rel="noopener">Lift Equation</a>。桨盘载荷—诱导功率、前飞来流降低诱导功率、地面效应与涡环状态为动量理论与叶剖面理论的定性结论（方向可靠，具体数值随机架而异）。
-          <strong>本页刻意不给数值：</strong>效率峰值空速、涡环出现的下降率、地面效应影响高度区间——这些都与桨径、桨距、重量和机体外形强相关，任何跨机型的「通用数字」都不可信，请以自己机型的电流 / 振动实测为准。桨径与 KV 的搭配属于社区共识型经验，标注在本卡片内。
+          <article class="dir-card">
+            <p class="dir-kicker">CHECKLIST · 1 章</p>
+            <h3><a href="checklist.html">起飞检查清单</a></h3>
+            <p class="dir-desc">把检查清单变成肌肉记忆。勾选状态保存在本机浏览器，出发前逐项确认，未通过的项目不要靠起飞去碰运气。</p>
+            <p class="subject-tags dir-tags"><span>12 项检查</span><span>勾选进度本地保存</span></p>
+            <a class="dir-enter" href="checklist.html">进入本章 <span aria-hidden="true">→</span></a>
+          </article>
         </div>
       </section>
 
-      <section class="content-section" id="control">
-        <header class="section-head reveal">
-          <p class="section-index">02 / CONTROL</p>
-          <h2>无人机控制：串级回路与 PID</h2>
-          <p class="section-lead">飞控的控制律并不神秘：外环决定「去哪里」，内环决定「稳不稳」。所有调参，本质上是在响应速度、超调、噪声放大和执行器寿命之间做取舍。</p>
-        </header>
 
-        <figure class="figure reveal">
-          <div class="cascade">
-            <div class="cascade-step"><span>位置环</span><b>P</b><small>GPS / 光流</small></div>
-            <div class="cascade-arrow" aria-hidden="true">→</div>
-            <div class="cascade-step"><span>速度环</span><b>PID</b><small>速度误差</small></div>
-            <div class="cascade-arrow" aria-hidden="true">→</div>
-            <div class="cascade-step"><span>姿态环</span><b>P</b><small>四元数 / 欧拉角</small></div>
-            <div class="cascade-arrow" aria-hidden="true">→</div>
-            <div class="cascade-step"><span>角速率环</span><b>PID</b><small>陀螺仪</small></div>
-            <div class="cascade-arrow" aria-hidden="true">→</div>
-            <div class="cascade-step"><span>混控</span><b>M</b><small>电机 / 舵机</small></div>
-          </div>
-          <div class="cascade-meta">
-            <span class="meta-chip">外环 10–50 Hz（典型）</span>
-            <span class="meta-chip">内环 250 Hz – 8 kHz（典型）</span>
-            <span class="meta-chip">反馈：EKF / 互补滤波</span>
-          </div>
-          <figcaption>典型串级结构。内环必须显著快于外环，否则两环会互相「打架」，表现为越调越振。</figcaption>
-        </figure>
-
-        <p class="reveal">多旋翼没有舵面，姿态就是推力的方向。姿态环输出角速率目标，角速率环输出三个轴力矩，混控器再把力矩翻译成四个电机的油门。ArduPilot 与 PX4 默认采用这种串级结构；Betaflight 主要暴露角速率环，姿态由飞行模式在内部处理。</p>
-
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">PID 各项的作用与代价</caption>
-            <thead>
-              <tr><th scope="col">项</th><th scope="col">作用</th><th scope="col">调大的效果</th><th scope="col">典型问题</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><b>P</b> 比例</td><td>响应当前误差</td><td>跟随更快、更「跟手」</td><td>过大引起高频振荡，电机发热</td></tr>
-              <tr><td><b>I</b> 积分</td><td>累积历史误差</td><td>消除风阻、重心带来的静差</td><td>过大导致低频摆动、积分饱和</td></tr>
-              <tr><td><b>D</b> 微分</td><td>抑制误差变化率</td><td>提供阻尼、压制超调</td><td>放大噪声，D-term 抖动发热</td></tr>
-              <tr><td><b>FF</b> 前馈</td><td>直接响应参考变化</td><td>降低跟随滞后，提升手感</td><td>过大导致过冲与摇杆「过灵敏」</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="formula-stack reveal">
-          <div class="formula"><strong>u = K<sub>p</sub>·e + K<sub>i</sub>∫e dt + K<sub>d</sub>·de/dt &nbsp;(+ FF·dr/dt)</strong><span>e = r − y，r 为姿态 / 角速率目标，y 为估计输出</span></div>
-          <div class="formula"><strong>u<sub>sat</sub> = clamp(u, −u<sub>max</sub>, +u<sub>max</sub>)</strong><span>输出限幅与积分抗饱和是同一件事的两面</span></div>
-        </div>
-
-        <div class="demo reveal" id="pidDemo">
-          <div class="demo-head">
-            <div>
-              <span class="demo-badge">交互实验 01</span>
-              <h3>PID 阶跃响应模拟器</h3>
-              <p>调整增益，观察姿态角对 30° 阶跃目标的响应。开启风扰，查看积分项如何消除稳态误差。</p>
-            </div>
-            <button class="btn btn-ghost btn-sm" id="pidReset" type="button">恢复默认</button>
-          </div>
-          <div class="demo-controls">
-            <label class="control">
-              <span>Kp <output id="pidKpOut">10.0</output></span>
-              <input id="pidKp" type="range" min="0" max="20" step="0.1" value="10" />
-            </label>
-            <label class="control">
-              <span>Ki <output id="pidKiOut">0.6</output></span>
-              <input id="pidKi" type="range" min="0" max="10" step="0.1" value="0.6" />
-            </label>
-            <label class="control">
-              <span>Kd <output id="pidKdOut">3.0</output></span>
-              <input id="pidKd" type="range" min="0" max="6" step="0.1" value="3" />
-            </label>
-            <label class="control control-inline">
-              <span>风扰 <output id="pidDisturbOut">关</output></span>
-              <input id="pidDisturb" type="checkbox" />
-            </label>
-          </div>
-          <div class="preset-row">
-            <span class="preset-label">预设</span>
-            <button type="button" class="chip-btn" data-kp="10" data-ki="0.6" data-kd="3" data-disturb="0">均衡</button>
-            <button type="button" class="chip-btn" data-kp="3" data-ki="0.6" data-kd="0.5" data-disturb="0">低增益</button>
-            <button type="button" class="chip-btn" data-kp="16" data-ki="6" data-kd="0.3" data-disturb="0">欠阻尼振荡</button>
-            <button type="button" class="chip-btn" data-kp="6" data-ki="2" data-kd="5.5" data-disturb="0">过阻尼</button>
-          </div>
-          <div class="canvas-wrap">
-            <canvas id="pidCanvas" height="300" role="img" aria-label="PID 阶跃响应曲线：横轴时间，纵轴姿态角"></canvas>
-          </div>
-          <div class="metrics" id="pidMetrics">
-            <div class="metric"><span>上升时间</span><strong data-metric="rise">–</strong></div>
-            <div class="metric"><span>超调量</span><strong data-metric="overshoot">–</strong></div>
-            <div class="metric"><span>调节时间 ±2%</span><strong data-metric="settle">–</strong></div>
-            <div class="metric"><span>稳态误差</span><strong data-metric="sse">–</strong></div>
-          </div>
-          <p class="demo-note">简化模型：二阶姿态动力学 + 一阶执行器滞后。真实的姿态环还受电机饱和、滤波延迟与结构共振影响。</p>
-        </div>
-
-        <h3 class="sub-head reveal">控制分配：从力矩到四个油门</h3>
-        <p class="reveal">对四旋翼，混控可以写成 <code>τ = M · ω²</code>。矩阵 M 由机臂长度、桨的推力与反扭矩系数、旋转方向决定。多于四个电机时 M 不再方阵，通常用伪逆求解，并把结果投影到 <code>[0, 1]</code> 的可行域内。</p>
-        <div class="formula-stack reveal">
-          <div class="formula"><strong>[τ<sub>roll</sub>, τ<sub>pitch</sub>, τ<sub>yaw</sub>, T]ᵀ = M<sub>4×4</sub> · [ω₁², ω₂², ω₃², ω₄²]ᵀ</strong><span>M 随几何与桨型变化；换机架、换桨后必须重新确认混控</span></div>
-        </div>
-        <p class="reveal">饱和处理同样重要：当一个电机到达上限，其他电机需要整体降额（thrust boost / airmode），否则实际力矩方向会偏离期望，表现为大油门下姿态被「推歪」。</p>
-
-        <div class="demo reveal" id="mixerDemo">
-          <div class="demo-head">
-            <div>
-              <span class="demo-badge">交互实验 02</span>
-              <h3>Quad X 电机混控</h3>
-              <p>以 PX4 Quad X 为例，拖动三轴指令，观察四个电机油门的差动关系。右滚转降低右侧电机，前俯仰提高后侧电机。</p>
-            </div>
-          </div>
-          <div class="mixer-layout">
-            <div class="mixer-visual">
-              <svg id="mixerSvg" viewBox="0 0 280 280" role="img" aria-label="四旋翼电机混控示意">
-                <circle cx="140" cy="140" r="118" fill="none" stroke="var(--site-border)" stroke-dasharray="2 7" opacity=".55" />
-                <line x1="140" y1="22" x2="140" y2="258" stroke="var(--site-border)" stroke-dasharray="3 8" opacity=".3" />
-                <line x1="22" y1="140" x2="258" y2="140" stroke="var(--site-border)" stroke-dasharray="3 8" opacity=".3" />
-                <g class="mixer-airframe">
-                  <line x1="140" y1="140" x2="72" y2="72" stroke="var(--site-border)" stroke-width="4" />
-                  <line x1="140" y1="140" x2="208" y2="72" stroke="var(--site-border)" stroke-width="4" />
-                  <line x1="140" y1="140" x2="72" y2="208" stroke="var(--site-border)" stroke-width="4" />
-                  <line x1="140" y1="140" x2="208" y2="208" stroke="var(--site-border)" stroke-width="4" />
-                  <rect x="122" y="122" width="36" height="36" rx="7" fill="var(--site-surface)" stroke="var(--site-muted)" />
-                  <path d="M140 26l-6-10h12z" fill="var(--site-muted)" />
-                  <text x="140" y="18" text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" fill="var(--site-muted)">NOSE</text>
-                </g>
-                <g id="mixerRotors"></g>
-              </svg>
-            </div>
-            <div class="mixer-controls">
-              <div class="demo-controls mixer-controls-grid">
-                <label class="control">
-                  <span>Roll 右滚 <output id="mixRollOut">0</output></span>
-                  <input id="mixRoll" type="range" min="-100" max="100" step="1" value="0" />
-                </label>
-                <label class="control">
-                  <span>Pitch 前俯 <output id="mixPitchOut">0</output></span>
-                  <input id="mixPitch" type="range" min="-100" max="100" step="1" value="0" />
-                </label>
-                <label class="control">
-                  <span>Yaw 右偏 <output id="mixYawOut">0</output></span>
-                  <input id="mixYaw" type="range" min="-100" max="100" step="1" value="0" />
-                </label>
-                <label class="control">
-                  <span>Throttle 油门 <output id="mixThrOut">50</output></span>
-                  <input id="mixThr" type="range" min="0" max="100" step="1" value="50" />
-                </label>
-              </div>
-              <div class="motor-bars" id="motorBars" aria-live="polite"></div>
-              <p class="mixer-formula">M1 = T − roll − pitch + yaw &nbsp;·&nbsp; M2 = T + roll + pitch + yaw<br />M3 = T + roll − pitch − yaw &nbsp;·&nbsp; M4 = T − roll + pitch − yaw</p>
-            </div>
-          </div>
-          <p class="demo-note">FRD 机体系约定：roll 右为正、pitch 前俯为正、yaw 右偏为正。M1 FR / M2 RL 逆时针，M3 FL / M4 RR 顺时针。输出接近 0 或 100% 时即为混控饱和。</p>
-        </div>
-
-        <div class="callout reveal">
-          <span class="callout-label">调参顺序 / TUNING ORDER</span>
-          <p>先机械（桨、螺丝、软安装），再滤波，最后 PID。每次只改一个量，用日志验证，而不是凭一次悬停的手感。失控保护与解锁检查必须在第一次推油门前完成。</p>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          混控演示的电机编号与转向取自 ArduPilot 的 Quad X 定义：<code>MOTOR_FRAME_TYPE_X</code> 中 1 号位 45°/CCW、2 号 −135°/CCW、3 号 −45°/CW、4 号 135°/CW（<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Motors/AP_MotorsMatrix.cpp" target="_blank" rel="noopener">libraries/AP_Motors/AP_MotorsMatrix.cpp:589-597</a>，Copter-4.4.4），与官方 <a href="https://ardupilot.org/plane/docs/common-rcoutput-mapping.html" target="_blank" rel="noopener">Autopilot Output Functions</a> 里「motor1 = 前右、motor2 = 后左、motor3 = 前左、motor4 = 后右」的说明一致。同一份源码里还有 <code>MOTOR_FRAME_TYPE_BF_X</code>（<code>:624-636</code>）：1 号后右、2 号前右、3 号后左、4 号前左，正是 Betaflight 的序号——从 FPV 机架迁到 ArduPilot 时不必重排线，选对 FRAME_TYPE 即可。
-          串级结构、PID 公式、限幅与抗饱和为经典控制理论的标准内容；「内环显著快于外环」是带宽分离原则的通俗表述。本页演示是线性简化模型，不含电机一阶滞后、饱和恢复与延迟，不能当作真实性能预测。
-        </div>
-      </section>
-
-      <section class="content-section" id="fusion">
-        <header class="section-head reveal">
-          <p class="section-index">03 / SENSOR FUSION</p>
-          <h2>多源数据融合：把噪声变成状态</h2>
-          <p class="section-lead">陀螺仪快但会漂，气压计稳但怕风，GPS 准但慢。多源融合要做的，是把不同频率、不同噪声、不同延迟的观测，变成一个连续可信的状态估计。</p>
-        </header>
-
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">常见机载传感器特性对比</caption>
-            <thead>
-              <tr><th scope="col">传感器</th><th scope="col">测量</th><th scope="col">典型频率</th><th scope="col">优势</th><th scope="col">弱点</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>陀螺仪</td><td>角速度</td><td>1–8 kHz</td><td>高频动态好，短时精确</td><td>零偏积分漂移</td></tr>
-              <tr><td>加速度计</td><td>比力</td><td>1–1 kHz</td><td>提供重力与运动加速度参考</td><td>振动、线性加速度污染</td></tr>
-              <tr><td>磁力计</td><td>航向</td><td>50–200 Hz</td><td>绝对航向，无累积误差</td><td>电机、电流、铁磁干扰</td></tr>
-              <tr><td>气压计</td><td>高度</td><td>25–50 Hz</td><td>低频高度稳定</td><td>气流、温度漂移、鼓风</td></tr>
-              <tr><td>GNSS</td><td>位置 / 速度</td><td>5–20 Hz</td><td>长期无漂移</td><td>多径、遮挡、延迟大</td></tr>
-              <tr><td>测距 / 光流</td><td>高度 / 速度</td><td>10–100 Hz</td><td>室内定点与低空精度</td><td>距离、纹理、光照限制</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="demo-note reveal">表中「典型频率」是市面常见 MEMS 器件与开源固件里的量级范围，用来建立直觉，不是任何器件的规格承诺，也不是固件的强制上限。实际速率由传感器型号、总线带宽与固件配置共同决定。</p>
-        <h3 class="sub-head reveal">互补滤波：用重力拉住陀螺</h3>
-
-        <p class="reveal">陀螺积分提供高频姿态，加速度计在低频提供重力方向。互补滤波用系数 α 把两者加权：α 越接近 1 越信陀螺，响应快、但零偏与积分漂移会一路累积；α 越接近 0 越信加速度计，长期不漂，却会被振动与线性加速度带偏。Mahony 与 Madgwick 在此基础上用 PI 修正或梯度下降，把误差反馈到陀螺零偏上。</p>
-        <div class="formula-stack reveal">
-          <div class="formula"><strong>θ̂<sub>k+1</sub> = α · (θ̂<sub>k</sub> + ω·dt) + (1 − α) · θ<sub>acc</sub></strong><span>一维互补滤波：α 必须跟采样率一起定——每秒实际保留的陀螺权重是 α<sup>f<sub>s</sub>·1s</sup>，同样的 α 在 1 kHz 与 8 kHz 下含义完全不同，不存在通用数值</span></div>
-        </div>
-        <pre class="code-block reveal"><code>// Mahony（简化伪代码）
-err       = cross(acc_normalized, R * [0, 0, 1])   // 实测重力 vs 估计重力
-gyro_corr = gyro + Kp * err + Ki * integral(err)   // 比例 + 积分修正
-q         = integrate(q, gyro_corr, dt)            // 四元数积分
-q         = normalize(q)                           // 每步归一化
-</code></pre>
-
-        <h3 class="sub-head reveal">EKF：把不确定性也算进去</h3>
-        <p class="reveal">卡尔曼滤波维护状态均值与协方差：预测步用运动模型传播不确定性，更新步用观测把方差收紧。EKF 对非线性模型做一阶线性化。PX4 的 EKF2 与 ArduPilot 的 EKF3 都是 <strong>24 维</strong>状态估计器：前者源码写明 <code>_k_num_states{24}</code>（<code>src/modules/ekf2/EKF/ekf.h:62</code>，v1.14.0），后者状态向量按 <code>Vector24</code> 排布（<code>libraries/AP_NavEKF3/AP_NavEKF3_core.h</code> 的 <code>state_elements</code>，Copter-4.4.4）。两边编号几乎一致：姿态四元数 0–3、速度 4–6、位置 7–9、陀螺零偏 10–12、加计零偏 13–15、地磁 16–18、水平风 22–23；只有 19–21 语义不同——ArduPilot 放机体磁场，PX4 放磁力计零偏（<code>ekf.h:907-940</code>）。所以「24 维」不能当成两者等价的说法。</p>
-        <div class="formula-stack reveal">
-          <div class="formula"><strong>x̂⁻ = F x̂ + B u&nbsp;&nbsp;·&nbsp;&nbsp;P⁻ = F P Fᵀ + Q</strong><span>预测：模型与过程噪声把不确定性「撑大」</span></div>
-          <div class="formula"><strong>K = P⁻ Hᵀ (H P⁻ Hᵀ + R)⁻¹</strong><span>卡尔曼增益：谁的噪声小，就更相信谁</span></div>
-          <div class="formula"><strong>x̂ = x̂⁻ + K (z − H x̂⁻)&nbsp;&nbsp;·&nbsp;&nbsp;P = (I − K H) P⁻</strong><span>更新：用新息修正状态，并收紧协方差</span></div>
-        </div>
-        <p class="reveal">工程上更重要的是门限与一致性：新息 <code>z − Hx̂</code> 超过 χ² 门限就拒绝该观测（GPS 跳变、磁干扰）；每一步都要检查协方差是否收敛；时间戳对齐决定融合是否「错位」。融合质量的三条底线是：时间同步、坐标系一致、噪声模型可信。</p>
-
-        <div class="demo reveal" id="kfDemo">
-          <div class="demo-head">
-            <div>
-              <span class="demo-badge">交互实验 03</span>
-              <h3>一维卡尔曼高度融合</h3>
-              <p>气压计连续但噪声大，激光测距稀疏但更准。调节过程噪声 Q 与量测噪声 R，观察融合曲线与不确定度包络如何权衡。</p>
-            </div>
-            <div class="demo-actions">
-              <button class="btn btn-ghost btn-sm" id="kfToggle" type="button" aria-pressed="true">暂停</button>
-              <button class="btn btn-ghost btn-sm" id="kfReset" type="button">重置</button>
-            </div>
-          </div>
-          <div class="demo-controls">
-            <label class="control">
-              <span>过程噪声 Q <output id="kfQOut">0.060</output></span>
-              <input id="kfQ" type="range" min="0.005" max="0.5" step="0.005" value="0.06" />
-            </label>
-            <label class="control">
-              <span>量测噪声 R × <output id="kfROut">1.0</output></span>
-              <input id="kfR" type="range" min="0.2" max="5" step="0.1" value="1" />
-            </label>
-          </div>
-          <div class="legend">
-            <span><i class="sw sw-est"></i>EKF 估计</span>
-            <span><i class="sw sw-true"></i>真实高度</span>
-            <span><i class="sw sw-baro"></i>气压计 20 Hz</span>
-            <span><i class="sw sw-lidar"></i>激光 1 Hz</span>
-          </div>
-          <div class="canvas-wrap">
-            <canvas id="kfCanvas" height="300" role="img" aria-label="高度融合曲线：气压计、激光测距与卡尔曼估计"></canvas>
-          </div>
-          <div class="metrics" id="kfMetrics">
-            <div class="metric"><span>高度估计</span><strong id="kfAlt">–</strong></div>
-            <div class="metric"><span>垂直速度</span><strong id="kfVel">–</strong></div>
-            <div class="metric"><span>±2σ 不确定度</span><strong id="kfSigma">–</strong></div>
-            <div class="metric"><span>更新频率</span><strong>20 Hz</strong></div>
-          </div>
-          <p class="demo-note">二维状态 (高度, 垂直速度) 的简化演示。真实 EKF 还会融合 IMU、磁力计与 GPS，并做全状态一致性检验。</p>
-        </div>
-
-        <div class="callout reveal">
-          <span class="callout-label">振动与估计 / VIBRATION</span>
-          <p>桨叶不平衡带来的中高频振动会直接污染加速度计，让融合把「振动」当成「重力」。先解决机械振动，再谈估计器参数；否则你会不断用更重的滤波去掩盖一个结构问题。ArduPilot 的判定是可查的：日志 <code>VIBE</code> 各轴低于 30 m/s/s 通常可接受，超过 30 可能有问题，超过 60 几乎一定会影响位置 / 高度保持；<code>Clip0/1/2</code> 记录加速度计触到 16 G 上限的次数，理想为 0、低于 100 一般可接受。该数值本身由「5 Hz 高通去除机体运动 + 差方在 2 Hz 滤波后开方」算出（<code>AP_InertialSensor.cpp</code> 的 <code>calc_vibration_and_clipping()</code>）。EKF 端另有自动补偿：垂直速度新息为正且方差 &gt; 1.0 时启动抗振增益（<code>ArduCopter/ekf_check.cpp:247-282</code>）。</p>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          24 维状态与编号：<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_NavEKF3/AP_NavEKF3_core.h" target="_blank" rel="noopener">ArduPilot · AP_NavEKF3_core.h（<code>state_elements</code> / <code>Vector24</code>）</a>、<a href="https://github.com/PX4/PX4-Autopilot/blob/v1.14.0/src/modules/ekf2/EKF/ekf.h" target="_blank" rel="noopener">PX4 · ekf.h:62, 907-940</a>。
-          振动阈值与 <code>Clip</code> 判据、以及「5 Hz 高通 + 2 Hz 低通」的日志滤波算法：ArduPilot <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>（CC BY-SA）。抗振补偿的触发条件：<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/ekf_check.cpp" target="_blank" rel="noopener">ArduCopter/ekf_check.cpp:247-304</a>。
-          预测 / 更新公式与互补滤波的加权关系为标准估计理论与教科书内容；本页的演示曲线是二维简化模型（高度 + 垂直速度），只用于建立直觉，不代表真实 EKF 的量测集合。
-        </div>
-      </section>
-
-      <section class="content-section" id="math">
-        <header class="section-head reveal">
-          <p class="section-index">04 / LINEAR ALGEBRA</p>
-          <h2>线性代数：旋转、协方差与混控矩阵</h2>
-          <p class="section-lead">飞控里没有抽象的线性代数，只有每毫秒一次的乘法：旋转矩阵把机体观测搬到世界系，协方差在预测与更新之间传播，混控矩阵把力矩分配到电机。</p>
-        </header>
-
-        <h3 class="sub-head reveal">坐标系与旋转</h3>
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">飞行控制中的常用坐标系</caption>
-            <thead>
-              <tr><th scope="col">约定</th><th scope="col">轴向</th><th scope="col">常见于</th><th scope="col">注意</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>NED 世界系</td><td>北 / 东 / 地</td><td>PX4、ArduPilot</td><td>Z 轴向下，高度取负</td></tr>
-              <tr><td>FRD 机体系</td><td>前 / 右 / 下</td><td>PX4、ArduPilot</td><td>与航空惯例一致</td></tr>
-              <tr><td>ENU / FLU</td><td>东 / 北 / 上</td><td>ROS、部分视觉算法</td><td>与 NED 的符号完全相反</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="reveal">同一个向量在不同约定下符号可能完全相反。跨系统对接时，先对齐约定，再谈算法。旋转矩阵满足 <code>RᵀR = I</code>、<code>det R = 1</code>，属于三维特殊正交群 SO(3)。以 ZYX 欧拉角为例：</p>
-        <div class="formula-stack reveal">
-          <div class="formula"><strong>R = R<sub>z</sub>(ψ) · R<sub>y</sub>(θ) · R<sub>x</sub>(φ)</strong><span>同一个乘积的两种读法：绕机体轴「先滚转、再俯仰、最后偏航」，或绕固定轴从 Z 到 X 依次外旋。顺序换了结果就不同</span></div>
-          <div class="formula"><strong>RᵀR = I&nbsp;&nbsp;·&nbsp;&nbsp;det R = 1</strong><span>正交性保证长度与夹角不变，是姿态矩阵的基本约束</span></div>
-        </div>
-        <p class="reveal">欧拉角直观，但在俯仰 ±90° 附近存在万向锁；旋转矩阵无奇异，却要维护 9 个数；四元数用 4 个数、无奇异、可插值，是飞控内部与 EKF 的主流状态表示。PX4 与 ArduPilot 都用四元数描述姿态。</p>
-
-        <h3 class="sub-head reveal">四元数：四个数与一次归一化</h3>
-        <p class="reveal">单位四元数 <code>q = w + xi + yj + zk</code> 表示旋转，向量旋转写成 <code>v′ = q v q*</code>。在 EKF 中通常采用误差状态法：估计一个小旋转 <code>δq</code>，再乘回名义四元数并归一化，避免四个分量自由漂移。</p>
-        <div class="formula-stack reveal">
-          <div class="formula"><strong>q ← normalize(q ⊗ δq)</strong><span>每步归一化，保持 |q| = 1</span></div>
-          <div class="formula"><strong>slerp(q₀, q₁, t) = q₀ (q₀⁻¹ q₁)<sup>t</sup></strong><span>姿态目标插值，避免欧拉角插值的不均匀</span></div>
-        </div>
-
-        <h3 class="sub-head reveal">矩阵出现在飞控的哪些地方</h3>
-        <div class="grid-2 reveal">
-          <article class="card">
-            <span class="card-tag">STATE SPACE</span>
-            <h3>状态空间</h3>
-            <p><code>ẋ = Ax + Bu</code>，<code>z = Hx + v</code>。EKF 的 F 描述状态如何演化，H 描述传感器如何观测状态；协方差 P 定量表达「有多确定」。</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">ALLOCATION</span>
-            <h3>控制分配</h3>
-            <p><code>τ = M·ω²</code>。几何一变 M 就变；四旋翼求 M⁻¹，冗余构型求伪逆，并把解投影到执行器可行域。</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">CALIBRATION</span>
-            <h3>传感器校准</h3>
-            <p>加速度计与磁力计的椭球拟合可以写成最小二乘 <code>A·x = b</code>，解出尺度、零偏与轴间不正交误差。</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">TRANSFORM</span>
-            <h3>坐标变换</h3>
-            <p><code>p<sub>world</sub> = R·p<sub>body</sub> + t</code>。链式相乘时顺序不能交换；外参标定错一个符号，融合就会发散。</p>
-          </article>
-        </div>
-
-        <div class="demo reveal" id="rotDemo">
-          <div class="demo-head">
-            <div>
-              <span class="demo-badge">交互实验 04</span>
-              <h3>欧拉角 → 旋转矩阵 / 四元数</h3>
-              <p>拖动三轴角度，观察机体坐标轴与旋转矩阵的数值变化。矩阵第三列就是机体 Z 轴在世界系中的方向。</p>
-            </div>
-          </div>
-          <div class="rot-layout">
-            <div class="rot-visual">
-              <div class="canvas-wrap">
-                <canvas id="rotCanvas" height="280" role="img" aria-label="三维机体坐标轴随欧拉角旋转"></canvas>
-              </div>
-            </div>
-            <div class="rot-data">
-              <div class="demo-controls rot-controls">
-                <label class="control">
-                  <span>Roll φ <output id="rotRollOut">12°</output></span>
-                  <input id="rotRoll" type="range" min="-180" max="180" step="1" value="12" />
-                </label>
-                <label class="control">
-                  <span>Pitch θ <output id="rotPitchOut">−8°</output></span>
-                  <input id="rotPitch" type="range" min="-180" max="180" step="1" value="-8" />
-                </label>
-                <label class="control">
-                  <span>Yaw ψ <output id="rotYawOut">35°</output></span>
-                  <input id="rotYaw" type="range" min="-180" max="180" step="1" value="35" />
-                </label>
-              </div>
-              <div class="matrix-box">
-                <p class="matrix-title">R = R<sub>z</sub>(ψ) R<sub>y</sub>(θ) R<sub>x</sub>(φ)</p>
-                <div class="matrix" id="rotMatrix" aria-live="polite"></div>
-              </div>
-              <div class="quat-box">
-                <p class="matrix-title">单位四元数</p>
-                <div class="quat" aria-live="polite">
-                  <span>w <b id="qW">1.000</b></span>
-                  <span>x <b id="qX">0.000</b></span>
-                  <span>y <b id="qY">0.000</b></span>
-                  <span>z <b id="qZ">0.000</b></span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="demo-note">演示采用上面的 ZYX 乘积（R = Rz·Ry·Rx，代码里即 <code>m00 = cy·cp</code> 那一组）。画面为轴测投影，仅用于理解方向关系，不参与任何飞控计算。</p>
-        </div>
-
-        <div class="callout reveal">
-          <span class="callout-label">数值细节 / NORMALIZE</span>
-          <p>单位四元数需要每步归一化；长时间积分后的四元数会「变长」，旋转矩阵随之缩放，表现为姿态估计慢性失真。EKF 用误差状态法避免这一问题。</p>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          「两大栈都用四元数表示姿态」可回源码确认：ArduPilot EKF3 的状态 <code>0..3</code> 即 <code>QuaternionF quat</code>（<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_NavEKF3/AP_NavEKF3_core.h" target="_blank" rel="noopener">AP_NavEKF3_core.h · state_elements</a>），PX4 EKF2 的 <code>ekf.h</code> 同样以四元数为首组状态并按 24 维协方差传播（<a href="https://github.com/PX4/PX4-Autopilot/blob/v1.14.0/src/modules/ekf2/EKF/ekf.h" target="_blank" rel="noopener">src/modules/ekf2/EKF/ekf.h:62, 907-940</a>）。
-          SO(3) 性质、ZYX 欧拉角、<code>v′ = q v q*</code>、slerp、最小二乘校准与 <code>τ = M·ω²</code> 的控制分配均为线性代数与刚体运动学的标准结论，不属于本页的原创判断。NED / FRD 与 ENU / FLU 的符号差异请把你自己的外参写成矩阵再逐轴核对，跨系统联调时这是最常见的错误来源。
-        </div>
-      </section>
-
-      <section class="content-section" id="signals">
-        <header class="section-head reveal">
-          <p class="section-index">05 / SIGNALS &amp; SYSTEMS</p>
-          <h2>信号与系统：采样、滤波与相位代价</h2>
-          <p class="section-lead">滤波不是为了把曲线变漂亮，而是为了在噪声与相位之间取舍。采样率决定哪些振动会被折叠进控制带宽，滤波器决定剩下的噪声能穿过多少；滤波越重，相位滞后越大，振荡反而越难压。</p>
-        </header>
-
-        <h3 class="sub-head reveal">采样与混叠</h3>
-        <p class="reveal">采样定理要求 <code>f<sub>s</sub> &gt; 2f<sub>max</sub></code>。陀螺以 1–8 kHz 采样，但电机振动可达数百赫兹到 1 kHz 以上。若 1 kHz 采样遇到 600 Hz 振动，它会被折叠到 400 Hz，混进姿态环——你看到的「控制振荡」，可能只是振动在采样后的别名。</p>
-        <div class="formula-stack reveal">
-          <div class="formula"><strong>f<sub>alias</sub> = |f − k·f<sub>s</sub>|</strong><span>600 Hz 振动 @ 1 kHz 采样 → 折叠到 400 Hz</span></div>
-        </div>
-        <p class="reveal">工程做法是组合拳：ADC 前模拟低通、数字滤波、合理降采样，而不是只在控制输出端做一层滤波。开源 FPV 固件的常规做法是让陀螺采样率高于 PID 环速率，在数字域先滤波再降采样交给环路；具体倍率取决于目标板与固件配置，不要记成固定数字。</p>
-
-        <h3 class="sub-head reveal">滤波器工具箱</h3>
-        <div class="grid-2 reveal">
-          <article class="card">
-            <h3>PT1 一阶低通</h3>
-            <p>实现简单，滚降约 20 dB/dec，相位滞后约 <code>arctan(f/f<sub>c</sub>)</code>。截止越低越平滑，延迟越大。适合噪声较小、对相位敏感的场景。</p>
-          </article>
-          <article class="card">
-            <h3>Biquad 双二阶</h3>
-            <p>可配置更低截止与更陡滚降，也能做陷波。ArduPilot 与 PX4 的滤波链大量使用；阶数越高，相位代价越大，必须结合带宽评估。</p>
-          </article>
-          <article class="card">
-            <h3>动态陷波 / RPM Filter</h3>
-            <p>中心频率跟随油门或电机转速移动，压掉基频与谐波。Betaflight 的 RPM Filter 按电机实时转速设置多个陷波，比固定陷波更精准。</p>
-          </article>
-          <article class="card">
-            <h3>D 项单独滤波</h3>
-            <p>微分对噪声最敏感。调 D 之前先看噪声频谱；D-term 滤波过低会引入延迟，过高又会发热，通常需要在试飞与日志之间来回平衡。</p>
-          </article>
-        </div>
-
-        <div class="demo reveal" id="filterDemo">
-          <div class="demo-head">
-            <div>
-              <span class="demo-badge">交互实验 05</span>
-              <h3>一阶低通：截止频率的代价</h3>
-              <p>拖动截止频率，观察幅频与相频曲线。绿色区域是典型动力系统振动频段；相位滞后会直接吃掉控制环路的稳定裕度。</p>
-            </div>
-          </div>
-          <div class="demo-controls">
-            <label class="control">
-              <span>截止频率 f<sub>c</sub> <output id="filtFcOut">80 Hz</output></span>
-              <input id="filtFc" type="range" min="20" max="300" step="5" value="80" />
-            </label>
-            <div class="preset-row preset-inline">
-              <span class="preset-label">预设</span>
-              <button type="button" class="chip-btn" data-fc="40">平滑优先 40</button>
-              <button type="button" class="chip-btn" data-fc="80">平衡 80</button>
-              <button type="button" class="chip-btn" data-fc="160">响应优先 160</button>
-            </div>
-          </div>
-          <div class="legend">
-            <span><i class="sw sw-est"></i>幅频 / 相频</span>
-            <span><i class="sw sw-vib"></i>典型振动频段</span>
-            <span><i class="sw sw-lidar"></i>截止频率</span>
-          </div>
-          <div class="canvas-wrap">
-            <canvas id="filtCanvas" height="340" role="img" aria-label="一阶低通滤波器的幅频与相频曲线"></canvas>
-          </div>
-          <div class="metrics" id="filtMetrics">
-            <div class="metric"><span>100 Hz 增益</span><strong id="filtGain">–</strong></div>
-            <div class="metric"><span>100 Hz 相移</span><strong id="filtPhase">–</strong></div>
-            <div class="metric"><span>等效群延迟</span><strong id="filtDelay">–</strong></div>
-            <div class="metric"><span>300 Hz 衰减</span><strong id="filtAtten">–</strong></div>
-          </div>
-          <p class="demo-note">一阶 RC 低通模型：|H| = 1/√(1+(f/f<sub>c</sub>)²)，∠H = −arctan(f/f<sub>c</sub>)，群延迟约 1/(2πf<sub>c</sub>)。</p>
-        </div>
-
-        <h3 class="sub-head reveal">延迟从哪里来</h3>
-        <p class="reveal">总延迟 = 采样保持 + 滤波群延迟 + 计算 + 输出协议 + 电机与桨的响应。PWM 输出 400 Hz 意味着约 2.5 ms 的周期；DShot 更快，但电调与电机仍有固有时间常数。相位裕度被这些延迟一点点吃掉，表现就是「推 D 就振、减 D 又飘」。</p>
-
-        <div class="callout reveal">
-          <span class="callout-label">工程顺序 / FILTER FIRST</span>
-          <p>先用日志找振动频率，再用陷波打掉它，最后才用低通收尾。盲目降低截止频率，只会用延迟换安静，最终在姿态响应上付出代价。</p>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          本节可核对的部分都是公式代入：混叠频率 <code>f<sub>alias</sub> = |f − k·f<sub>s</sub>|</code>（600 Hz 落在 1 kHz 采样上即 400 Hz）、一阶 RC 的幅频 / 相频与群延迟 <code>≈ 1/(2πf<sub>c</sub>)</code>、PWM 400 Hz 对应 2.5 ms 周期——属信号与系统教材结论，本页演示图直接由这些公式算出。
-          振动量的判据与「先看频谱再调滤波」的做法来自 ArduPilot <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>。
-          <strong>未给出数值的地方是有意为之：</strong>各陷波的中心频率、Q 值与低通截止频率都依赖具体机架、桨与电机，任何「通用值」都会误导；请用你自己机型的 FFT / Blackbox 频谱定位。
-        </div>
-      </section>
-
-      <section class="content-section" id="frameworks">
-        <header class="section-head reveal">
-          <p class="section-index">06 / OPEN SOURCE FIRMWARE</p>
-          <h2>四大开源飞控：四种工程取舍</h2>
-          <p class="section-lead">PX4 的模块化、ArduPilot 的载具广度、Betaflight 的极致率环、iNAV 的导航折中。选型不是站队，而是看任务：你要的是科研集成、任务飞行，还是手动飞行的手感。</p>
-        </header>
-
-        <div class="fw-grid reveal">
-          <article class="fw-card" data-mark="PX4">
-            <div class="fw-head">
-              <div>
-                <h3>PX4</h3>
-                <p class="fw-tag">科研与行业 · 模块化飞行栈</p>
-              </div>
-              <span class="fw-flag">AUTOPILOT</span>
-            </div>
-            <div class="chip-row">
-              <span class="meta-chip">NuttX</span><span class="meta-chip">uORB</span><span class="meta-chip">EKF2</span><span class="meta-chip">ROS 2</span>
-            </div>
-            <p>发布/订阅总线把传感器、估计、控制与导航解耦为可替换模块。EKF2 是 24 维状态估计器（<code>_k_num_states{24}</code>，<code>src/modules/ekf2/EKF/ekf.h:62</code>，v1.14.0），原生支持 MAVLink、MAVSDK、ROS 2（uXRCE-DDS）与 Gazebo SITL。适合需要二次开发、集群与载荷集成的项目。</p>
-            <p class="fw-best"><span>适合</span>科研、集群、行业应用、ROS 2 集成</p>
-            <a class="text-link" href="https://docs.px4.io/" target="_blank" rel="noopener">docs.px4.io<span aria-hidden="true"> ↗</span></a>
-          </article>
-
-          <article class="fw-card" data-mark="AP">
-            <div class="fw-head">
-              <div>
-                <h3>ArduPilot</h3>
-                <p class="fw-tag">任务飞行 · 跨载具自动驾驶仪</p>
-              </div>
-              <span class="fw-flag">AUTOPILOT</span>
-            </div>
-            <div class="chip-row">
-              <span class="meta-chip">ChibiOS</span><span class="meta-chip">EKF3</span><span class="meta-chip">Copter / Plane / Rover</span><span class="meta-chip">Lua</span>
-            </div>
-            <p>同一套代码覆盖多旋翼、固定翼、车、船与潜艇。任务规划、航点、地形跟随与 Lua 脚本成熟，Mission Planner 与 QGC 双地面站生态。固定翼与长航时任务的首选。</p>
-            <p class="fw-best"><span>适合</span>测绘任务、固定翼长航时、复杂任务脚本</p>
-            <a class="text-link" href="https://ardupilot.org/" target="_blank" rel="noopener">ardupilot.org<span aria-hidden="true"> ↗</span></a>
-          </article>
-
-          <article class="fw-card" data-mark="BF">
-            <div class="fw-head">
-              <div>
-                <h3>Betaflight</h3>
-                <p class="fw-tag">FPV 竞速 · 极致角速率环</p>
-              </div>
-              <span class="fw-flag">FPV</span>
-            </div>
-            <div class="chip-row">
-              <span class="meta-chip">STM32</span><span class="meta-chip">Gyro 8 kHz（典型）</span><span class="meta-chip">Feedforward</span><span class="meta-chip">Blackbox</span>
-            </div>
-            <p>以角速率控制为核心，feedforward、动态陷波、RPM Filter、Airmode 等特性围绕手感与响应优化；Blackbox 日志是调参标准工具。它<strong>没有任务级自主航线</strong>，但自 4.x 起内置 <em>GPS Rescue</em>：失控后按「爬升—回航—下降—上锁」兜底，默认参数即要求 <code>minSats = 8</code>、<code>allowArmingWithoutFix = false</code>、返航高度 30 m（<code>src/main/pg/gps_rescue_multirotor.c:33-50</code>）。这是应急手段，不是导航系统。</p>
-            <p class="fw-best"><span>适合</span>穿越机、竞速、花飞与自由式飞行</p>
-            <a class="text-link" href="https://betaflight.com/" target="_blank" rel="noopener">betaflight.com<span aria-hidden="true"> ↗</span></a>
-          </article>
-
-          <article class="fw-card" data-mark="iN">
-            <div class="fw-head">
-              <div>
-                <h3>iNAV</h3>
-                <p class="fw-tag">远航与入门自主 · Betaflight 血统</p>
-              </div>
-              <span class="fw-flag">NAVIGATION</span>
-            </div>
-            <div class="chip-row">
-              <span class="meta-chip">BF 分支</span><span class="meta-chip">GPS 航点</span><span class="meta-chip">返航</span><span class="meta-chip">固定翼支持</span>
-            </div>
-            <p>保留 Betaflight 的调参与 OSD 体验，加上 GPS 航点、返航、定高与固定翼混控，适合远航 FPV 与轻量自主飞行；复杂任务与行业应用仍建议 ArduPilot / PX4。</p>
-            <p class="fw-best"><span>适合</span>远航 FPV、固定翼入门、轻量航点任务</p>
-            <a class="text-link" href="https://github.com/iNavFlight/inav" target="_blank" rel="noopener">github.com/iNavFlight/inav<span aria-hidden="true"> ↗</span></a>
-          </article>
-        </div>
-
-        <div class="table-wrap reveal">
-          <table class="compare-table">
-            <caption class="sr-only">四大开源飞控框架对比</caption>
-            <thead>
-              <tr><th scope="col">维度</th><th scope="col">PX4</th><th scope="col">ArduPilot</th><th scope="col">Betaflight</th><th scope="col">iNAV</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>定位</td><td>模块化飞控栈</td><td>跨载具自驾仪</td><td>FPV 率环固件</td><td>导航分支</td></tr>
-              <tr><td>载具</td><td>多旋翼 / 固定翼 / VTOL</td><td>多旋翼 / 固定翼 / 车船潜</td><td>多旋翼为主</td><td>多旋翼 / 固定翼</td></tr>
-              <tr><td>状态估计</td><td>EKF2（24 状态，<code>ekf.h:62</code>）</td><td>EKF3（24 状态，<code>AP_NavEKF3_core.h</code>）</td><td>互补式姿态解算，无位置 EKF</td><td>导航滤波器 + 姿态解算（依版本）</td></tr>
-              <tr><td>实时系统</td><td>NuttX</td><td>ChibiOS / NuttX</td><td>裸机 + 协作调度器</td><td>裸机 + 协作调度器</td></tr>
-              <tr><td>控制循环量级</td><td>由 uORB 以 IMU 数据驱动，速率依版本与配置</td><td><code>SCHED_LOOP_RATE</code> 默认 400 Hz（可配）</td><td>PID 循环随陀螺速率，典型数 kHz</td><td>同 BF 体系，典型 1–4 kHz（依目标）</td></tr>
-              <tr><td>自主导航</td><td>完整（任务 / 航线 / 避障接口）</td><td>完整（任务 / 航线 / 地形 / Lua）</td><td>仅 GPS Rescue 应急返航</td><td>基础（航点 / 返航 / 定高）</td></tr>
-              <tr><td>常用地面站</td><td>QGroundControl</td><td>Mission Planner / QGC</td><td>BF Configurator</td><td>iNAV Configurator</td></tr>
-              <tr><td>典型用户</td><td>科研 / 行业</td><td>任务 / 固定翼</td><td>竞速 / 花飞</td><td>远航 / 入门自主</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout reveal">
-          <span class="callout-label">选型捷径 / CHOOSE</span>
-          <p>穿越机 → Betaflight；航点测绘与固定翼长航时 → ArduPilot；科研、ROS 2 与集群 → PX4；想要 BF 的调参手感再加简单返航 → iNAV。四者的共同骨架都是「传感器 → 估计 → 控制 → 混控」，差异在模块边界、调度方式与工具链。</p>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          表中可核对的数字均来自源码：<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Scheduler/AP_Scheduler.cpp" target="_blank" rel="noopener">ArduPilot · AP_Scheduler.cpp:37-40</a>（<code>SCHED_LOOP_RATE</code> 默认：Copter / Heli / Sub 为 400，其余载具 50）；<a href="https://github.com/PX4/PX4-Autopilot/blob/v1.14.0/src/modules/ekf2/EKF/ekf.h" target="_blank" rel="noopener">PX4 · ekf.h:62, 907-940</a>（EKF2 状态数 24 与各状态编号）；<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_NavEKF3/AP_NavEKF3_core.h" target="_blank" rel="noopener">ArduPilot · AP_NavEKF3_core.h</a>（EKF3 的 <code>state_elements</code> / <code>Vector24</code>）；<a href="https://github.com/betaflight/betaflight/blob/master/src/main/pg/gps_rescue_multirotor.c" target="_blank" rel="noopener">Betaflight · gps_rescue_multirotor.c:33-50</a>（GPS Rescue 及其默认参数）。
-          <strong>标注为「典型 / 依配置」的条目</strong>（Betaflight 陀螺速率、iNAV 循环量级、状态估计类型）只给量级方向，具体数值由目标板、固件版本与参数决定，本页不把它们当成结论；PX4 主循环不给单一数字，因为其速率由 uORB 订阅与调度决定而非全局常量。
-        </div>
-      </section>
-
-      <section class="content-section" id="gcs">
-        <header class="section-head reveal">
-          <p class="section-index">07 / GCS &amp; DEBUGGING</p>
-          <h2>地面站与调试：把日志变成判断</h2>
-          <p class="section-lead">地面站是飞控的可视化外壳：参数、校准、日志、失效保护都在这里完成。会不会读飞控给出的那条文本，决定你是带着依据排障，还是靠猜。</p>
-        </header>
-
-        <div class="grid-2 reveal">
-          <article class="card gcs-card">
-            <div class="gcs-head"><h3>QGroundControl</h3><span class="meta-chip">MAVLink</span></div>
-            <p>跨平台（Windows / macOS / Linux / Android / iOS），同时支持 PX4 与 ArduPilot。航点规划、参数编辑、固件烧录、遥测与视频一体化。PX4 的默认地面站，也是 ArduPilot 的常用备选。</p>
-          </article>
-          <article class="card gcs-card">
-            <div class="gcs-head"><h3>Mission Planner</h3><span class="meta-chip">ArduPilot</span></div>
-            <p>Windows .NET 应用，对 ArduPilot 深度集成：完整参数树、日志分析、Autotune、地形数据与脚本。ArduPilot 用户的主力工具，复杂任务规划效率很高。</p>
-          </article>
-          <article class="card gcs-card">
-            <div class="gcs-head"><h3>Betaflight Configurator</h3><span class="meta-chip">Web Serial</span></div>
-            <p>Chrome / Edge 通过 Web Serial 连接飞控。图形化 PID 与滤波、OSD、模式、Blackbox 下载，改完即试飞。反馈直接，是 FPV 调参的标准入口。</p>
-          </article>
-          <article class="card gcs-card">
-            <div class="gcs-head"><h3>iNAV Configurator</h3><span class="meta-chip">Navigation</span></div>
-            <p>延续 Betaflight 的调参体验，增加航点、返航、导航与固定翼设置页。远航用户从 BF 过渡到自主飞行时，学习成本最低。</p>
-          </article>
-        </div>
-
-        <p class="tool-line reveal"><span>辅助工具</span> MAVProxy · Flight Review（PX4 ULog）· Blackbox Log Viewer · u-center（u-blox GPS）· BLHeli Configurator · UAV Log Viewer</p>
-
-        <h3 class="sub-head reveal">标准调试流程</h3>
-        <ol class="step-list reveal">
-          <li><span class="step-num">1</span><div><h4>硬件与固件</h4><p>确认板型与固件匹配，检查供电与焊接。首次刷写后恢复默认参数，避免继承上一台机器的配置。</p></div></li>
-          <li><span class="step-num">2</span><div><h4>传感器校准</h4><p>加速度计六面校准；指南针远离电源线与磁铁；陀螺静止校准，桌面不能有振动。</p></div></li>
-          <li><span class="step-num">3</span><div><h4>机架与电机</h4><p>选择机架类型，核对电机序号、转向与桨向。不装桨先做电机测试，确认每个位置和方向都正确。</p></div></li>
-          <li><span class="step-num">4</span><div><h4>遥控与模式</h4><p>通道映射、行程、失控保护、解锁开关与飞行模式。用地面站逐项验证，不要只看遥控器屏幕。</p></div></li>
-          <li><span class="step-num">5</span><div><h4>GPS 与罗盘</h4><p>室外等星，检查卫星数与 HDOP；罗盘偏移量过大先排查干扰源，再考虑重新校准。</p></div></li>
-          <li><span class="step-num">6</span><div><h4>悬停与自稳</h4><p>空旷场地低空悬停，确认无高频抖动、无持续漂移；记录电压、电流与温度基线。</p></div></li>
-          <li><span class="step-num">7</span><div><h4>PID 与滤波</h4><p>先看振动频谱，再调滤波，最后 PID。每次只动一组参数并保存日志，逐步逼近而不是一次到位。</p></div></li>
-          <li><span class="step-num">8</span><div><h4>日志复盘</h4><p>检查姿态跟踪、电机饱和、EKF 新息、电压跌落与 GPS 跳变，确认没有隐藏问题再进入下一轮。</p></div></li>
-        </ol>
-
-        <h3 class="sub-head reveal">PID 调参方法</h3>
-        <div class="grid-3 reveal">
-          <article class="card">
-            <span class="card-tag">BETAFLIGHT</span>
-            <h3>手动迭代</h3>
-            <p>从默认值开始：先调 P 让响应跟手，再用 D 压超调，I 处理慢漂与风，FF 提升摇杆跟随。RPM / 动态陷波到位后再动 D。</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">ARDUPILOT</span>
-            <h3>Autotune</h3>
-            <p>官方流程是在 <strong>AltHold</strong> 里做：飞机先要在定高下「基本能飞」，因为整定靠的是三个轴的反复 twitch。它自动整定 Stabilize P、Rate 的 P/D 与最大角加速度，输出到 <code>ATC_RAT_*</code> 等参数。做之前先按官方建议把动态陷波（Harmonic Notch）配好，必要时先跑 QuikTune，否则自动整定会放大噪声甚至炸机。注意 Autotune 开关在 Stabilize 下也会生效——没准备好别拨。</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">PX4</span>
-            <h3>日志驱动</h3>
-            <p>用 Flight Review 看角速率跟踪误差与电机输出。先确认估计与滤波正常，再微调 MC_ROLLRATE_P 等参数，用日志验证每一步。</p>
-          </article>
-        </div>
-        <div class="heuristic-row reveal">
-          <span class="heuristic-label">经验判断 / 非源码结论</span>
-          <span>高频振 → 先滤波或降 D</span>
-          <span>低频摆 → 降 I 或查重心</span>
-          <span>上升慢 → P 偏小或电压不足</span>
-          <span>刹车软 → FF / D 不足</span>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          ArduPilot 侧的整定流程、AltHold 前置条件、陷波先行与 <code>ATC_RAT_*</code> / <code>AUTOTUNE_AGGR</code> / <code>ATC_INPUT_TC</code> 的作用，取自官方 <a href="https://ardupilot.org/copter/docs/autotune.html" target="_blank" rel="noopener">AutoTune</a> 与 <a href="https://ardupilot.org/copter/docs/ac_rollpitchtuning.html" target="_blank" rel="noopener">Manual tuning of Roll and Pitch</a>、<a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html" target="_blank" rel="noopener">Managing Gyro Noise</a>（CC BY-SA）。HUD 上的进度与结果文本核对自 <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AC_AutoTune/AC_AutoTune_Multi.cpp" target="_blank" rel="noopener">AC_AutoTune_Multi.cpp:119, 490-492</a>。
-          PX4 的日志复盘入口是 <a href="https://review.px4.io/" target="_blank" rel="noopener">Flight Review</a>，参数名如 <code>MC_ROLLRATE_P</code> 属其姿态/角速率控制器一组。Betaflight 的 PID 与 FF 结构可回源码看 <a href="https://github.com/betaflight/betaflight/blob/master/src/main/flight/pid.c" target="_blank" rel="noopener">src/main/flight/pid.c</a>。
-          上面四格「现象 → 先动哪个量」是<strong>经验判断</strong>：它是排查顺序的提示，不是因果结论；同一现象的真实成因请用日志确认（振动频谱、电机饱和度、姿态跟踪误差）。
-        </div>
-
-        <h3 class="sub-head reveal">日志分析：每种固件看什么</h3>
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">不同固件的日志格式与关注指标</caption>
-            <thead>
-              <tr><th scope="col">固件</th><th scope="col">日志格式 / 工具</th><th scope="col">优先关注</th><th scope="col">典型判据</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Betaflight</td><td>Blackbox (.bbl) · Blackbox Log Viewer</td><td>振动频谱、陀螺/设定值跟踪、电机输出、D-term 噪声</td><td>电机输出长时间贴顶 = 饱和；高频尖峰 = 机械共振或滤波不足</td></tr>
-              <tr><td>PX4</td><td>ULog (.ulg) · Flight Review</td><td>振动、姿态跟踪、执行器饱和、EKF 新息、电池</td><td>角速率跟踪误差持续偏大 = 增益或延迟问题；新息超限 = 观测被拒绝</td></tr>
-              <tr><td>ArduPilot</td><td>DataFlash (.bin) · Mission Planner</td><td>VIBE、RATE、IMU、GPS、EKF3</td><td>振动长期高于 30 m/s² 需处理；EKF 新息频繁超限先查 GPS/磁</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          日志扩展名与工具为各项目的公开格式：Betaflight <code>.bbl</code>、PX4 <code>.ulg</code>（Flight Review）、ArduPilot DataFlash <code>.bin</code>。
-          ArduPilot 的振动判据（低于 30 m/s/s 通常可接受、超过 60 几乎一定影响定高 / 定点，<code>Clip</code> 对应 16 G 削顶）取自 <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>；该页同时说明 <code>LOG_BITMASK</code> 建议直接设为 65535、用 <code>LOG_FILE_RATEMAX</code> 控制体积——想复盘就先别省日志。
-          表中「典型判据」列给的是解读方向；具体阈值（贴顶比例、新息上限）请按你自己机型的基线判定，本页不虚构通用门限。
-        </div>
-
-        <h3 class="sub-head reveal">HUD 报错速查：PreArm / Arm 在说什么</h3>
-        <p class="reveal">HUD 上那行红字不是随机文案。ArduPilot 的解锁检查失败文本由 <code>check_failed()</code> 统一生成：先在原文前套上 <code>PreArm: %s</code> 或 <code>Arm: %s</code> 前缀，再按 MAVLink 的 <code>MAV_SEVERITY</code> 发给地面站（<code>libraries/AP_Arming/AP_Arming.cpp:217-262</code>，Copter-4.4.4）。前缀说明是哪一类检查拦住了你，等级说明该不该立刻管，文本才说明去查什么。下面每一条都按源码行号与官方文档逐条核对过。</p>
-
-        <div class="callout reveal">
-          <span class="callout-label">读法三原则 / HOW TO READ</span>
-          <p><strong>① 先看等级再看字。</strong>拦住解锁的文本默认就是 CRITICAL，飞行中的失效保护同级别；INFO 与 NOTICE 多是进度和结果，DEBUG 是降级后的噪声。<br><strong>② <code>PreArm:</code> 是「不让你解锁」，不是飞控坏了。</strong>官方流程是连上地面站、打开遥控器、试着解锁，HUD 会以红色显示<strong>第一条</strong>失败原因，逐条解决而不是同时抓。<br><strong>③ 报错消失不等于问题解决。</strong>关掉某个检查位后该检查根本不再执行；仍会上报的分支会被降级成 DEBUG，多数地面站默认不显示（<code>AP_Arming.cpp:233-237</code>）。</p>
-        </div>
-
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">MAV_SEVERITY 等级、来源与处置优先级</caption>
-            <thead>
-              <tr><th scope="col">值 / 等级</th><th scope="col">MAVLink 官方定义（摘要）</th><th scope="col">ArduPilot 中的典型来源</th><th scope="col">该不该管</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><span class="sev sev-panic">0 EMERGENCY</span></td><td>系统已不可用，属于 panic 级</td><td>飞控极少用 statustext 发这一级</td><td>立即处置，已起飞就降落</td></tr>
-              <tr><td><span class="sev sev-panic">1 ALERT</span></td><td>需要立即采取行动；非关键系统出错</td><td>同上</td><td>立即处置</td></tr>
-              <tr><td><span class="sev sev-crit">2 CRITICAL</span></td><td>必须立即采取行动；主系统失效</td><td>解锁检查失败的默认等级（<code>AP_Arming.cpp:233</code>）；EKF 新息超限、振动补偿启动</td><td>必须先解决，否则别起飞</td></tr>
-              <tr><td><span class="sev sev-crit">3 ERROR</span></td><td>次级 / 冗余系统出错</td><td>冗余传感器相关告警</td><td>当天处理</td></tr>
-              <tr><td><span class="sev sev-warn">4 WARNING</span></td><td>不解决将来会出错；官方举例为低电量告警</td><td>提前量告警（如 EKF 主核切换 <code>ekf_check.cpp:243</code>）</td><td>记进检查项，落地查</td></tr>
-              <tr><td><span class="sev sev-info">5 NOTICE</span></td><td>发生了不寻常的事，但不是错误，应查根因</td><td>AutoTune 单轴完成与结果（<code>AC_AutoTune_Multi.cpp:490-492</code>）</td><td>事后复盘时看</td></tr>
-              <tr><td><span class="sev sev-info">6 INFO</span></td><td>正常运行信息，无需动作</td><td>Arming motors（<code>ArduCopter/AP_Arming.cpp:717</code>）、AutoTune 进度</td><td>可忽略</td></tr>
-              <tr><td><span class="sev sev-debug">7 DEBUG</span></td><td>调试信息，正常运行不应出现</td><td>被关掉的检查位仍然上报时的降级等级（<code>AP_Arming.cpp:233-237</code>）</td><td>排障时把地面站过滤等级放到最低</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="hud-tools reveal">
-          <label for="hudFilter">FILTER / 过滤报错</label>
-          <input id="hudFilter" type="search" placeholder="输入关键字，例如 compass、HDOP、frame class、vibration" autocomplete="off">
-          <output id="hudCount" aria-live="polite"></output>
-        </div>
-
-        <div class="table-wrap reveal">
-          <table class="hud-table compare-table">
-            <caption class="sr-only">ArduPilot Copter 常见 PreArm / Arm 报错、触发条件与出处</caption>
-            <thead>
-              <tr><th scope="col">HUD 原文（源码字面量）</th><th scope="col">中文与触发条件</th><th scope="col">先查什么</th></tr>
-            </thead>
-            <tbody data-hud-rows>
-              <tr><td>PreArm: 3D Accel calibration needed<span class="src">AP_Arming.cpp:440</span></td><td>还没做加速度计（3D）校准</td><td>地面站完成加速度计校准；官方要求重做后让飞控预热再重启</td></tr>
-              <tr><td>PreArm: Accels inconsistent<span class="src">AP_Arming.cpp:452</span></td><td>两颗加速度计差异超过阈值（文档举例 0.75 m/s/s，阈值即 ARMING_ACCTHRESH）</td><td>重校 + 预热重启；持续失败按官方建议换飞控。内燃机动力机型可查 ARMING_OPTIONS bit 2</td></tr>
-              <tr><td>PreArm: Gyros inconsistent<span class="src">AP_Arming.cpp:458</span></td><td>两颗陀螺一致性差（文档举例 ≥5 deg/s）</td><td>上电后保持静止等校准完成；桌面有振动就换个地方</td></tr>
-              <tr><td>PreArm: Compass not healthy<span class="src">AP_Arming.cpp:523</span></td><td>罗盘没有给出有效数据</td><td>查接线、罗盘是否启用、外参配置</td></tr>
-              <tr><td>PreArm: Compass offsets too high<span class="src">AP_Arming.cpp:543</span></td><td>罗盘偏置超出 COMPASS_OFS_MAX</td><td>远离机架金属与电源线重校；必要时按官方建议禁用内置罗盘</td></tr>
-              <tr><td>PreArm: Check mag field: …, max …, min …<span class="src">AP_Arming.cpp:550</span></td><td>实测磁场强度超出允许区间</td><td>换场地（远离钢筋、扬声器、大块金属）后重校；阈值见 ARMING_MAGTHRESH</td></tr>
-              <tr><td>PreArm: Compasses inconsistent<span class="src">AP_Arming.cpp:556</span></td><td>多罗盘之间方向或场强对不上</td><td>核对 COMPASS_ORIENT，重校，必要时禁用内置</td></tr>
-              <tr><td>PreArm: GPS 1: Bad fix<span class="src">AP_Arming.cpp:594</span></td><td>该 GPS 没有可靠定位</td><td>到开阔地等星；排查图传 / 电源的射频干扰</td></tr>
-              <tr><td>PreArm: AHRS: waiting for home<span class="src">AP_Arming.cpp:606</span></td><td>还没有定位，无法设定 HOME 点</td><td>同上；室内基本无解，搬出去</td></tr>
-              <tr><td>PreArm: GPS positions differ by XX.Xm<span class="src">AP_Arming.cpp:613</span></td><td>双 GPS 报告位置差过大（文档举例 ≥50 m）</td><td>查两台 GPS 的安装朝向、接线与干扰源</td></tr>
-              <tr><td>PreArm: GPS and AHRS differ by X.Xm<span class="src">AP_Arming.cpp:629</span></td><td>GPS 与 EKF 位置差过大（文档举例 ≥10 m）</td><td>等收敛或挪到天空开阔处再试</td></tr>
-              <tr><td>PreArm: High GPS HDOP<span class="src">ArduCopter/AP_Arming.cpp:388</span></td><td>HDOP 劣于 GPS_HDOP_GOOD；单独报这一条是为了避免和「完全没锁星」混淆</td><td>等星或换位置。官方明确：调大 GPS_HDOP_GOOD「很少是个好主意」</td></tr>
-              <tr><td>PreArm: Logging failed · No SD card · Logging not started<span class="src">AP_Arming.cpp:317 / 321 / 1532</span></td><td>日志写不下去（卡坏、没插卡、写失败）</td><td>格式化或换卡；确认 LOG_BITMASK。只是排障台架时，可以只关 LOGGING 这一个检查位</td></tr>
-              <tr><td>PreArm: Downloading logs<span class="src">AP_Arming.cpp:325</span></td><td>正在下载日志，禁止解锁</td><td>等下载完成或重启飞控，别硬推油门</td></tr>
-              <tr><td>PreArm: Hardware safety switch<span class="src">AP_Arming.cpp:672</span></td><td>硬件安全开关未按下（多在三脚架 / GPS 上）</td><td>按一下开关；确无开关的板子按官方做法设 BRD_SAFETY_DEFLT=0 并重启（<code>AP_BoardConfig.cpp:167</code>）</td></tr>
-              <tr><td>PreArm: Duplicate Aux Switch Options<span class="src">AP_Arming.cpp:697</span></td><td>两个 RCx_OPTION 配了同一个辅助功能</td><td>用辅助功能表逐项对齐，删掉重复项</td></tr>
-              <tr><td>PreArm: Mode channel and RCn_OPTION conflict<span class="src">AP_Arming.cpp:701</span></td><td>飞行模式通道同时被用作辅助功能</td><td>改 FLTMODE_CH 或该通道的 RCx_OPTION</td></tr>
-              <tr><td>PreArm: Roll (RC1) is not neutral<span class="src">AP_Arming.cpp:716</span></td><td>副翼 / 升降摇杆没回中（解锁要求中位）</td><td>摇杆回中；反复出现就重做遥控器校准</td></tr>
-              <tr><td>PreArm: RC1_MIN is greater than RC1_TRIM<span class="src">AP_Arming.cpp:760</span></td><td>通道行程配置自相矛盾（MIN / TRIM / MAX 关系错）</td><td>重做遥控器校准，而不是手改单个 TRIM</td></tr>
-              <tr><td>PreArm: Roll radio min too high<span class="src">AP_Arming.cpp:1683</span></td><td>该通道 RCx_MIN 高于 1300，官方判定为校准不足</td><td>完整走一遍遥控器校准流程</td></tr>
-              <tr><td>PreArm: Radio failsafe on<span class="src">AP_Arming.cpp:786</span></td><td>接收机已处于失控保护状态</td><td>打开遥控器、确认接收机链路；核对 FS_THR_VALUE / FS_OPTIONS</td></tr>
-              <tr><td>PreArm: Motors: Check frame class and type<span class="src">ArduCopter/AP_Arming.cpp:49 → AP_Motors_Class.cpp:290</span></td><td>电机初始化失败，通常是机架类型无效。Copter 看的是 FRAME_CLASS / FRAME_TYPE</td><td>选对机架类型后再解锁。跨机型时注意参数名不同，别把 Copter 的结论直接套到 Plane 垂起上</td></tr>
-              <tr><td>PreArm: Invalid MultiCopter FRAME_CLASS<span class="src">ArduCopter/AP_Arming.cpp:257</span></td><td>多旋翼固件配了直升机机架（或反之）</td><td>改 FRAME_CLASS 或刷对应载具的固件</td></tr>
-              <tr><td>PreArm: Interlock/E-Stop Conflict<span class="src">ArduCopter/AP_Arming.cpp:24</span></td><td>电机互锁与急停 / 紧急停车同时被配置</td><td>去掉其中一个辅助功能，两者不允许并存</td></tr>
-              <tr><td>PreArm: Battery failsafe<span class="src">ArduCopter/AP_Arming.cpp:157</span></td><td>电池已进入失控保护状态</td><td>查实际电压 / 容量与 BATT_LOW_VOLT、BATT_LOW_MAH 设置是否合理</td></tr>
-              <tr><td>PreArm: GCS failsafe on<span class="src">ArduCopter/AP_Arming.cpp:530</span></td><td>遥测链路失控保护已触发</td><td>确认链路连接；核对 FS_GCS_ENABLE 与 FS_OPTIONS</td></tr>
-              <tr><td>PreArm: Altitude disparity<span class="src">ArduCopter/AP_Arming.cpp:124</span></td><td>气压计高度与 EKF 高度差过大（文档举例 ≥1 m）</td><td>等 EKF 收敛、预热；持续不一致按官方建议重启飞控</td></tr>
-              <tr><td>PreArm: Need Position Estimate<span class="src">ArduCopter/AP_Arming.cpp:462</span></td><td>EKF 还没有位置估计（当前模式需要定位）</td><td>到室外等星，确认罗盘与加速度计已校准，查 EK3_SRC 配置</td></tr>
-              <tr><td>PreArm: Need Alt Estimate<span class="src">ArduCopter/AP_Arming.cpp:563</span></td><td>EKF 还没有高度估计</td><td>预热、完成加速度计校准后再试</td></tr>
-              <tr><td>PreArm: EKF height variance<span class="src">ArduCopter/AP_Arming.cpp:505</span></td><td>高度方向新息方差超限，官方归因于气压不稳或振动过大</td><td>按 Measuring Vibration 查 VIBE 与 Clip，再考虑减振 / 调滤波</td></tr>
-              <tr><td>PreArm: EKF compass variance<span class="src">ArduCopter/AP_Arming.cpp:493</span></td><td>磁航向新息方差超限</td><td>远离金属与干扰，重校罗盘，必要时禁用内置罗盘</td></tr>
-              <tr><td>PreArm: Main loop slow (xxxHz &lt; xxxHz)<span class="src">AP_Arming.cpp:998</span></td><td>实测主循环低于<em>设定值</em>的 90%（判定式 <code>loop_rate_pct &lt; 0.90</code>，不是固定 400 Hz）。Copter / Helicopter / Sub 的 <code>SCHED_LOOP_RATE</code> 默认 400，其余载具默认 50（<code>AP_Scheduler.cpp:37-38</code>）</td><td>属 ARMING_CHECK_SYSTEM 位：等它恢复、关掉不用的功能、降低 SCHED_LOOP_RATE 或换更强的飞控（官方顺序）</td></tr>
-              <tr><td>PreArm: Board (X.Xv) out of range 4.3-5.8v<span class="src">AP_Arming.cpp:940</span></td><td>飞控供电轨电压超范围</td><td>查供电与 USB 线；官方提示仅用 USB 供电时插电池或换线</td></tr>
-              <tr><td>PreArm: Missing mission item: takeoff<span class="src">AP_Arming.cpp:822</span></td><td>ARMING_MIS_ITEMS 要求的任务项没出现在航点里</td><td>补上 TAKEOFF / LAND / RTL，或改 ARMING_MIS_ITEMS 的要求</td></tr>
-              <tr><td>PreArm: terrain disabled · waiting for terrain data<span class="src">AP_Arming.cpp:1096 / 官方文档</span></td><td>航点用了地形高度但地形功能未启用 / 数据未到</td><td>设 TERRAIN_ENABLE=1 或改用绝对 / 相对高度；同时核对 RTL_ALT_TYPE</td></tr>
-              <tr><td>Arm: Throttle too high<span class="src">ArduCopter/AP_Arming.cpp:635</span></td><td>注意前缀变成 <code>Arm:</code>：这是解锁瞬间的检查（手动油门类模式要求油门零位）</td><td>油门收到底再解锁；不要靠关 RC 检查位绕过</td></tr>
-              <tr><td>Arm: Leaning<span class="src">ArduCopter/AP_Arming.cpp:609</span></td><td>机体倾斜角大于 ATC_ANGLE_MAX</td><td>把飞机放平</td></tr>
-              <tr><td>Arm: AUTO mode not armable<span class="src">ArduCopter/AP_Arming.cpp:597</span></td><td>当前模式不允许解锁（文本里的模式名是运行时填入的）</td><td>先切到可解锁模式（如 Loiter / Stabilize），或按要求设置 RTL_OPTIONS</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="sub-head reveal">飞行中也会出现的地面站文本</h3>
-        <div class="table-wrap reveal">
-          <table class="hud-table compare-table">
-            <caption class="sr-only">飞行中 HUD 文本、等级与含义</caption>
-            <thead>
-              <tr><th scope="col">HUD 原文</th><th scope="col">等级</th><th scope="col">触发条件（源码核对）</th><th scope="col">含义与动作</th></tr>
-            </thead>
-            <tbody data-hud-rows>
-              <tr><td>EKF variance<span class="src">ArduCopter/ekf_check.cpp:86</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>方差超限累计 10 次（10 Hz 判定，约 1 秒）后触发 EKF 失控保护；同一告警最快每 30 秒发一次（<code>EKF_CHECK_WARNING_TIME</code>）</td><td>估计已不可信。动作由 <code>FS_EKF_ACTION</code> 决定：1 降落 / 2 定高 / 3 连 Stabilize 也降落；阈值由 <code>FS_EKF_THRESH</code> 设定（0.6 严格、0.8 默认、1.0 宽松），见 <code>ArduCopter/Parameters.cpp:385-397</code>。落地查振动、GPS 与磁干扰</td></tr>
-              <tr><td>EKF Failsafe: changed to RTL Mode<span class="src">ekf_check.cpp:194</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>EKF 失控保护动作已切换飞行模式</td><td>知道发生了什么，别当成遥控器失灵</td></tr>
-              <tr><td>EKF Failsafe Cleared<span class="src">ekf_check.cpp:208</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>方差重新回到阈值内</td><td>已恢复，但事件已记入日志，仍要复盘</td></tr>
-              <tr><td>Vibration compensation ON<span class="src">ekf_check.cpp:289</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>FS_VIBE_ENABLE=1、已解锁、处于非手动油门模式，且垂直速度新息为正 + 方差 &gt; 1.0（或 EKF 判定受振动影响）持续 1 秒以上</td><td>位置环已切到抗振增益：这不代表修好了振动，只是暂时不让它污染高度 / 位置。落地做减振与滤波</td></tr>
-              <tr><td>Vibration compensation OFF<span class="src">ekf_check.cpp:304</span></td><td><span class="sev sev-crit">CRITICAL</span></td><td>条件消失约 15 秒后自动恢复</td><td>同上，属事件通知</td></tr>
-              <tr><td>EKF primary changed:n<span class="src">ekf_check.cpp:243</span></td><td><span class="sev sev-warn">WARNING</span></td><td>EKF3 主核（lane）发生切换</td><td>切换本身是保护机制；频繁切换说明某核被持续判坏</td></tr>
-              <tr><td>AutoTune: Roll R 25%<span class="src">AC_AutoTune_Multi.cpp:119</span></td><td><span class="sev sev-info">INFO</span></td><td>单轴整定进度（按 AUTOTUNE 成功计数推进）</td><td>正常进行中</td></tr>
-              <tr><td>AutoTune: Roll complete + 结果行<span class="src">AC_AutoTune_Multi.cpp:490-492</span></td><td><span class="sev sev-info">NOTICE</span></td><td>单轴完成，随后两行给出 Rate 的 P/I/D 与 Angle P、最大加速度</td><td>官方要求把结果读一遍再保存；不认就退回原参数</td></tr>
-              <tr><td>Arming motors<span class="src">ArduCopter/AP_Arming.cpp:717</span></td><td><span class="sev sev-info">INFO</span></td><td>解锁成功</td><td>正常操作信息</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="sub-head reveal">看不到报错怎么办</h3>
-        <ol class="step-list reveal">
-          <li><span class="step-num">1</span><div><h4>确认「第一条」</h4><p>官方说明：HUD 只显示<strong>第一个</strong>失败原因（红色）。解决一条后可能立刻冒出下一条，这是正常流程，不是报错乱跳。</p></div></li>
-          <li><span class="step-num">2</span><div><h4>检查位是否被关</h4><p><code>check_failed()</code> 里有一条容易踩空的规则：如果对应检查位没在 ARMING_CHECK 中开启，同一条文本会以 DEBUG 级别发出（<code>AP_Arming.cpp:233-237</code>），默认就被地面站过滤掉。把显示等级调到最低，或把检查位打开。</p></div></li>
-          <li><span class="step-num">3</span><div><h4>它在等你解锁</h4><p>未解锁时失败的 PreArm 项约每 30 秒重发一次；只想在解锁失败瞬间看到，就设 ARMING_OPTIONS bit 1（官方文档）。</p></div></li>
-          <li><span class="step-num">4</span><div><h4>全关也解不了</h4><p>ARMING_CHECK=0 只是「只做强制检查」：遥控器是否在校准中、串口协议冲突，加上 Copter 的强制 GPS 与高度估计检查仍会执行（<code>AP_Arming.cpp:1539-1548</code>、<code>ArduCopter/AP_Arming.cpp:660-674</code>）。所以「检查全关还解不了锁」是设计如此。</p></div></li>
-          <li><span class="step-num">5</span><div><h4>日志侧一起看</h4><p>报错是瞬间的，日志是连续的。官方建议 LOG_BITMASK 直接开成 65535（要压体积用 LOG_FILE_RATEMAX，而不是逐项关掉），否则复盘时会缺 VIBE、EKF3、GPS 这些关键消息。</p></div></li>
-          <li><span class="step-num">6</span><div><h4>查不到就回源码</h4><p>地面站的中文翻译与社区表格都可能滞后。按上表的英文原文回到对应固件 tag 的源码里搜字面量，是唯一不会骗人的确认方式。</p></div></li>
-        </ol>
-
-        <div class="callout reveal">
-          <span class="callout-label">版本与机型 / 别把口诀跨版本套</span>
-          <p>本节的参数名按 <strong>Copter-4.4.4</strong> 源码核对。<code>ARMING_CHECK</code>（位掩码＝<em>要执行</em>哪些检查，默认 1＝All）在 4.4.4（<code>AP_Arming.cpp:141</code>）与 4.6.3（<code>:164</code>）都存在；到 <strong>4.7.0</strong> 该项已被 <code>ARMING_SKIPCHK</code>（位掩码＝<em>要跳过</em>哪些，默认 0，-1 跳过全部非强制项）取代（<code>AP_Arming.cpp:201</code>），官方 Pre-Arm 文档与参数表现在描述的都是后者。语义相反，拿旧口诀改新固件会把检查关反。机型侧：PreArm 检查走的是共用库 <code>libraries/AP_Arming</code>（Plane-4.4.4 与 Copter-4.4.4 的该文件字节完全一致，MD5 <code>00089b4f…</code>），所以文本可以共用；但 <strong>参数名与行为不能跨机型套用</strong>，机架 / 电机类检查在 Copter 上对应 FRAME_CLASS，Plane 的垂直起降另有一套参数。官方也明确：除台架测试外不要禁用解锁检查。</p>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          源码逐行核对自 ArduPilot 官方仓库对应 tag：<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Arming/AP_Arming.cpp" target="_blank" rel="noopener">libraries/AP_Arming/AP_Arming.cpp</a> · <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/AP_Arming.cpp" target="_blank" rel="noopener">ArduCopter/AP_Arming.cpp</a> · <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/ArduCopter/ekf_check.cpp" target="_blank" rel="noopener">ArduCopter/ekf_check.cpp</a> · <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_Motors/AP_Motors_Class.cpp" target="_blank" rel="noopener">AP_Motors_Class.cpp</a> · <a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AC_AutoTune/AC_AutoTune_Multi.cpp" target="_blank" rel="noopener">AC_AutoTune_Multi.cpp</a>。
-          中文释义与处置取自官方 <a href="https://ardupilot.org/copter/docs/common-prearm-safety-checks.html" target="_blank" rel="noopener">Pre-Arm Safety Checks</a>（CC BY-SA，含 Message / Cause / Solution 全表）与 <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>；参数含义见 <a href="https://ardupilot.org/copter/docs/parameters.html" target="_blank" rel="noopener">Copter 参数表</a>（LOG_BITMASK、ARMING_SKIPCHK）。
-          等级定义取自 MAVLink <a href="https://mavlink.io/en/messages/common.html#MAV_SEVERITY" target="_blank" rel="noopener">common.xml · MAV_SEVERITY</a>。
-          <strong>线索与勘误：</strong>条目范围参考社区整理《史上最全｜ArduPilot 地面站 HUD 报错速查》（低空主理人 · 虎总宝宝，2026-11-24，按正则统计 <code>GCS_SEND_TEXT()</code> 与 <code>check_failed()</code> 得 353 条）；本文未直接采用其结论，全部回源码复核。其中「等级取自 <code>GCS.h:1444</code>」在 Copter-4.4.4 不成立——该文件只有 1326 行，<code>GCS_SEND_TEXT</code> 宏定义在 <code>GCS.h:1305-1323</code>，而 <code>MAV_SEVERITY</code> 枚举本身来自 MAVLink 的 <code>common.xml</code>。
-        </div>
-
-        <h3 class="sub-head reveal">常见故障排查</h3>
-        <p class="reveal">下表是<strong>现场经验归纳</strong>，不是源码结论：同一现象往往有多条成因，顺序只表示「先查便宜的、再查麻烦的」。凡涉及 ArduPilot 的具体判据（新息方差、HDOP、振动阈值、日志开关），以上一节带行号的条目为准。</p>
-        <div class="table-wrap reveal">
-          <table class="fault-table">
-            <caption class="sr-only">无人机常见故障与排查路径</caption>
-            <thead>
-              <tr><th scope="col">现象</th><th scope="col">常见原因</th><th scope="col">排查顺序</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>无法解锁</td><td>ArduPilot：见上表逐条 <code>PreArm:</code> 原文（校准、罗盘 / GPS、安全开关、日志、油门与模式冲突等）。Betaflight：看 Configurator 顶部的 arming disable 提示，以界面实际给出的条目为准</td><td>先读地面站给出的那条原因，再按提示逐项通过 arming check；不要靠关检查位绕过</td></tr>
-              <tr><td>起飞即侧翻</td><td>电机序号 / 转向 / 桨向错误、飞控安装方向未设、混控选错</td><td>拆桨电机测试 → 核对机架类型与板载朝向 → 检查桨的旋转方向</td></tr>
-              <tr><td>悬停漂移</td><td>罗盘干扰、加速度计未校平、重心偏移、光流 / GPS 未就绪</td><td>室外重校罗盘 → 检查电流线走向 → 校平与配重</td></tr>
-              <tr><td>高频振荡</td><td>D 过大、滤波过开、机架共振、桨叶损伤</td><td>看 FFT 找频率 → 检查桨与软安装 → 再收滤波或降 D</td></tr>
-              <tr><td>低频摆动</td><td>I 过大 / 积分饱和、重心偏、持续风扰</td><td>降 I → 检查重心 → 看姿态跟踪日志</td></tr>
-              <tr><td>电机过热</td><td>时序 / 进角不当、轴承磨损、桨过大、D 项长期高负载</td><td>摸温度 → 换桨 / 电机 → 检查 ESC 设置与 D 值</td></tr>
-              <tr><td>GPS 丢星 / 漂移</td><td>天线被遮挡、图传或电源干扰、多径</td><td>换天线位置 → 远离干扰源 → 查看 HDOP 与新息</td></tr>
-              <tr><td>返航异常</td><td>返航高度 / 速度设置、航向错误、强风</td><td>检查 RTL 参数 → 验证航向一致性 → 先用定高悬停确认</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout reveal">
-          <span class="callout-label">合规与安全 / SAFETY</span>
-          <p>在允许的空域飞行，远离人群、机场与敏感设施；超视距飞行前确认当地法规与链路冗余。技术再熟，也不要用起飞去验证一个本可以在地面检查的问题。</p>
-        </div>
-      </section>
-
-      <section class="content-section" id="checklist">
-        <header class="section-head reveal">
-          <p class="section-index">08 / PRE-FLIGHT CHECKLIST</p>
-          <h2>起飞前 12 项检查</h2>
-          <p class="section-lead">把检查清单变成肌肉记忆。勾选状态保存在本机浏览器，出发前逐项确认，未通过的项目不要靠起飞去碰运气。</p>
-        </header>
-
-        <div class="checklist reveal" id="preflight">
-          <div class="checklist-head">
-            <div>
-              <span class="checklist-label">PRE-FLIGHT · 起飞前检查</span>
-              <strong id="checkStatus">0 / 12 · 未完成</strong>
-            </div>
-            <button class="btn btn-ghost btn-sm" id="checkReset" type="button">重置清单</button>
-          </div>
-          <div class="check-progress" role="progressbar" aria-label="起飞前检查进度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="checkProgressBar">
-            <span id="checkBar"></span>
-          </div>
-          <ul class="check-list">
-            <li><label><input type="checkbox" data-check="props" /><span>桨叶方向与电机转向一致，桨叶无裂纹、螺母紧固</span></label></li>
-            <li><label><input type="checkbox" data-check="calib" /><span>飞控、加速度计、罗盘、陀螺仪校准完成</span></label></li>
-            <li><label><input type="checkbox" data-check="rc" /><span>遥控器通道、行程与飞行模式映射正确</span></label></li>
-            <li><label><input type="checkbox" data-check="failsafe" /><span>解锁开关、失控保护与低电压保护已设置</span></label></li>
-            <li><label><input type="checkbox" data-check="gps" /><span>GNSS 已 3D 定位且 HDOP 优于 <code>GPS_HDOP_GOOD</code>（ArduPilot 的 <code>PreArm: High GPS HDOP</code> 即此判据）；用 Betaflight GPS Rescue 时其默认 <code>minSats = 8</code></span></label></li>
-            <li><label><input type="checkbox" data-check="compass" /><span>罗盘无磁干扰，机头指向与实际一致</span></label></li>
-            <li><label><input type="checkbox" data-check="battery" /><span>电池电压、内阻与固定绑带检查</span></label></li>
-            <li><label><input type="checkbox" data-check="frame" /><span>重心在几何中心，机架螺丝与机臂无松动</span></label></li>
-            <li><label><input type="checkbox" data-check="rf" /><span>图传 / 遥控频点与飞场其他人不冲突</span></label></li>
-            <li><label><input type="checkbox" data-check="log" /><span>日志存储空间与遥测链路正常</span></label></li>
-            <li><label><input type="checkbox" data-check="airspace" /><span>返航高度、地理围栏与空域合规确认</span></label></li>
-            <li><label><input type="checkbox" data-check="site" /><span>起飞点空旷、无人员与障碍，风向与风速可接受</span></label></li>
-          </ul>
-        </div>
-
-        <div class="roadmap reveal">
-          <h3>接下来学什么</h3>
-          <div class="roadmap-grid">
-            <a href="https://docs.px4.io/main/zh/" target="_blank" rel="noopener"><span>01</span>PX4 中文文档：从模块结构到 SITL 仿真</a>
-            <a href="https://ardupilot.org/ardupilot/" target="_blank" rel="noopener"><span>02</span>ArduPilot 开发文档：Copter 调参与日志</a>
-            <a href="https://betaflight.com/docs" target="_blank" rel="noopener"><span>03</span>Betaflight 文档：滤波、PID 与 Blackbox</a>
-            <a href="https://mavlink.io/zh/" target="_blank" rel="noopener"><span>04</span>MAVLink 协议：地面站与飞控的通信约定</a>
-          </div>
-        </div>
-
-        <div class="refs reveal">
-          <span class="refs-label">内容核对说明 / VERIFICATION LOG</span>
-          本轮核对时间 <strong>2026-12-01</strong>，源码取自 ArduPilot <code>Copter-4.4.4</code> / <code>Plane-4.4.4</code> / <code>Copter-4.6.3</code> / <code>4.7.0</code> 标签、PX4 <code>v1.14.0</code>、Betaflight <code>master</code>。凡是能落到文件与行号的结论，正文已就地标注；给不出出处的内容按下面两种方式处理。
-          <br><strong>已删除：</strong>「多旋翼 8–15 m/s 效率改善明显」（无来源，且拐点随机型而变，改为要求自己实测的电流—空速曲线）；「互补滤波 α 常用 0.95–0.99」（不存在通用取值，改为与采样率的关系式）；「USB 连接导致 Betaflight 无法解锁」（未在其源码中找到对应的解锁阻止项）。
-          <br><strong>已降级为「典型 / 依配置」：</strong>各固件的主循环与陀螺采样速率、Betaflight 与 iNAV 的状态估计类型——这些数值由板级目标、固件版本和参数决定，不作为结论表述。
-          <br><strong>已更正：</strong>「Betaflight 无自主导航」→ 实际提供 <code>GPS Rescue</code>（<code>src/main/pg/gps_rescue_multirotor.c:33-50</code>）；「EKF 报错等级取自 <code>GCS.h:1444</code>」→ <code>GCS_SEND_TEXT</code> 宏在 <code>GCS.h:1305-1323</code>，该文件仅 1326 行，等级枚举定义在 MAVLink 的 <code>common.xml</code>；「<code>ARMING_CHECK</code> 语义」→ 4.7.0 起参数已改为取反语义的 <code>ARMING_SKIPCHK</code>。
-          <br><strong>仍是经验判断：</strong>第 07 节「常见故障排查」表、第 04 节 PID 调参顺序、气动章节的定性描述（动量理论与叶剖面理论的标准结论）。它们给出的是排查方向而非可引用数值，实际判据请以对应固件源码与官方文档为准。
-        </div>
-      </section>
-
+        <nav class="pager is-single" aria-label="章节翻页">
+          <a class="pager-link pager-next" href="aero.html"><span>下一页 →</span><strong>01 · 空气动力学</strong></a>
+        </nav>
       <footer class="site-footer">
         <div class="footer-top">
           <div class="footer-brand">
@@ -1285,7 +373,13 @@ q         = normalize(q)                           // 每步归一化
       </footer>
     </main>
   </div>
-
+  <script>
+    (() => {
+      const targets = { aero: 'aero.html', control: 'control.html', fusion: 'fusion.html', math: 'math.html', signals: 'signals.html', frameworks: 'frameworks.html', gcs: 'gcs.html', checklist: 'checklist.html' };
+      const hash = location.hash.replace(/^#/, '').split(/[?&]/)[0];
+      if (hash && Object.prototype.hasOwnProperty.call(targets, hash)) location.replace(targets[hash] + '#' + hash);
+    })();
+  </script>
   <div class="search-layer" id="siteSearch" role="dialog" aria-modal="true" aria-label="站内关键字搜索" hidden>
     <div class="search-backdrop" data-search-close></div>
     <div class="search-panel">
@@ -1306,6 +400,7 @@ q         = normalize(q)                           // 每步归一化
     </div>
   </div>
 
+  <script src="assets/js/search-index.js" defer></script>
   <script src="assets/js/demos.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>

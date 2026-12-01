@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>空气动力学 · 学科基础 · 飞控实验室</title>
+  <meta name="description" content="多旋翼没有机翼，升力全部来自桨盘。理解桨叶如何把转速变成推力与反扭矩，才能理解 PID 输出为什么总是「油门 + 三个力矩」。" />
+  <meta name="theme-color" content="#0a0f15" />
+  <meta property="og:title" content="空气动力学 · 学科基础 · 飞控实验室" />
+  <meta property="og:description" content="多旋翼没有机翼，升力全部来自桨盘。理解桨叶如何把转速变成推力与反扭矩，才能理解 PID 输出为什么总是「油门 + 三个力矩」。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="飞控实验室，回到首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+            <circle cx="14" cy="14" r="5.5" />
+            <circle cx="34" cy="14" r="5.5" />
+            <circle cx="14" cy="34" r="5.5" />
+            <circle cx="34" cy="34" r="5.5" />
+            <circle cx="24" cy="24" r="3" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>飞控实验室</strong>
+          <small>FLIGHTCORE LAB</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页头导航">
+        <div class="nav-item has-menu is-current">
+          <button class="nav-menu-btn" id="foundationsBtn" type="button" aria-expanded="false" aria-controls="foundationsMenu" aria-haspopup="true">
+            学科基础
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="foundationsMenu" hidden>
+            <a class="nav-menu-link" href="foundations.html">学科基础 · 总览</a>
+            <a class="nav-menu-link" href="aero.html" aria-current="page"><span>01</span>空气动力学</a>
+            <a class="nav-menu-link" href="control.html"><span>02</span>无人机控制</a>
+            <a class="nav-menu-link" href="fusion.html"><span>03</span>多源数据融合</a>
+            <a class="nav-menu-link" href="math.html"><span>04</span>线性代数</a>
+            <a class="nav-menu-link" href="signals.html"><span>05</span>信号与系统</a>
+          </div>
+        </div>
+        <a href="frameworks.html">开源飞控框架</a>
+        <a href="gcs.html">地面站与调试</a>
+        <a class="top-nav-cta" href="checklist.html">起飞检查</a>
+      </nav>
+      <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="siteSearch" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="search-open-text">搜索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
+        目录
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端目录" hidden>
+      <p class="mobile-nav-label">总览</p>
+      <a href="index.html#overview"><span>00</span>系统总览</a>
+      <p class="mobile-nav-label">学科基础</p>
+      <a href="foundations.html"><span>1–5</span>学科基础 · 总览</a>
+      <a href="aero.html" class="is-current" aria-current="page"><span>01</span>空气动力学</a>
+      <a href="control.html"><span>02</span>无人机控制</a>
+      <a href="fusion.html"><span>03</span>多源数据融合</a>
+      <a href="math.html"><span>04</span>线性代数</a>
+      <a href="signals.html"><span>05</span>信号与系统</a>
+      <p class="mobile-nav-label">其他页面</p>
+      <a href="frameworks.html"><span>06</span>开源飞控框架</a>
+      <a href="gcs.html"><span>07</span>地面站与调试</a>
+      <a href="checklist.html"><span>08</span>起飞检查清单</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="side-nav" aria-label="章节目录">
+      <div class="side-nav-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span aria-hidden="true">/</span><a href="foundations.html">学科基础</a>
+            <span aria-hidden="true">/</span><span aria-current="page">空气动力学</span>
+          </nav>
+        <p class="side-label">ON THIS PAGE / 本页</p>
+        <div class="side-group">
+          <p class="side-group-label">本章目录</p>
+          <a class="side-link side-sub" href="#aero-s2"><span class="side-num">01</span>桨叶剖面：迎角、升力与阻力</a>
+          <a class="side-link side-sub" href="#aero-s3"><span class="side-num">02</span>直径是第一杠杆</a>
+          <a class="side-link side-sub" href="#aero-s4"><span class="side-num">03</span>KV 决定响应</a>
+          <a class="side-link side-sub" href="#aero-s5"><span class="side-num">04</span>反扭矩即偏航</a>
+          <a class="side-link side-sub" href="#aero-s6"><span class="side-num">05</span>悬停、前飞与地面效应</a>
+          <a class="side-link side-sub" href="#aero-s7"><span class="side-num">06</span>桨盘载荷与悬停效率</a>
+          <a class="side-link side-sub" href="#aero-s8"><span class="side-num">07</span>前飞与平移升力</a>
+          <a class="side-link side-sub" href="#aero-s9"><span class="side-num">08</span>地面效应</a>
+          <a class="side-link side-sub" href="#aero-s10"><span class="side-num">09</span>涡环与快速下降</a>
+          <a class="side-link side-sub" href="#aero-s11"><span class="side-num">10</span>固定翼的补充：升力公式与失速</a>
+        </div>
+        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <div class="side-group">
+          <p class="side-group-label">总览</p>
+          <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">学科基础</p>
+          <a class="side-link" href="foundations.html"><span class="side-num">1–5</span>学科基础 · 总览</a>
+          <a class="side-link is-current" href="aero.html" aria-current="page"><span class="side-num">01</span>空气动力学</a>
+          <a class="side-link" href="control.html"><span class="side-num">02</span>无人机控制</a>
+          <a class="side-link" href="fusion.html"><span class="side-num">03</span>多源数据融合</a>
+          <a class="side-link" href="math.html"><span class="side-num">04</span>线性代数</a>
+          <a class="side-link" href="signals.html"><span class="side-num">05</span>信号与系统</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">其他页面</p>
+          <a class="side-link" href="frameworks.html"><span class="side-num">06</span>开源飞控框架</a>
+          <a class="side-link" href="gcs.html"><span class="side-num">07</span>地面站与调试</a>
+          <a class="side-link" href="checklist.html"><span class="side-num">08</span>起飞检查清单</a>
+        </div>
+        <div class="side-foot">
+          <p>5 学科 · 4 固件 · 5 交互实验</p>
+          <p class="side-version">KNOWLEDGE BASE · 2026.12</p>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="content-section" id="aero">
+        <header class="section-head reveal">
+          <p class="section-index">01 / AERODYNAMICS</p>
+          <h1 id="aero-s1">空气动力学：推力、扭矩与效率</h1>
+          <p class="section-lead" id="aero-b1">多旋翼没有机翼，升力全部来自桨盘。理解桨叶如何把转速变成推力与反扭矩，才能理解 PID 输出为什么总是「油门 + 三个力矩」。</p>
+        </header>
+
+        <h3 class="sub-head reveal" id="aero-s2">桨叶剖面：迎角、升力与阻力</h3>
+        <p class="reveal" id="aero-b2">桨叶本质上是一段旋转的机翼。每个剖面相对气流的速度由旋转速度 <code>ωr</code> 与前飞来流叠加；迎角 <code>α</code> 决定升力系数与阻力系数。升力沿桨盘轴向的分量贡献推力，阻力沿旋转切向的分量贡献反扭矩——这正是偏航控制的来源。</p>
+
+        <figure class="figure reveal">
+          <svg viewBox="0 0 560 250" role="img" aria-label="桨叶剖面示意：来流、迎角、升力、阻力与合成力">
+            <defs>
+              <marker id="arrHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10z" fill="var(--site-accent)" />
+              </marker>
+            </defs>
+            <g fill="none" stroke="var(--site-border)">
+              <path d="M0 30h560M0 70h560M0 110h560M0 150h560M0 190h560M0 230h560" opacity=".35" />
+            </g>
+            <g transform="translate(40 120)">
+              <path d="M20 42c26-26 82-30 132-18 22 5 38 12 46 18-8 8-26 16-52 20-50 8-100 4-126-20z" fill="var(--site-surface)" stroke="var(--site-muted)" stroke-width="1.4" />
+              <line x1="-10" y1="62" x2="212" y2="18" stroke="var(--site-muted)" stroke-dasharray="4 4" stroke-width="1" />
+              <line x1="-10" y1="62" x2="220" y2="62" stroke="var(--site-fg)" stroke-dasharray="2 5" stroke-width="1" opacity=".55" />
+              <path d="M46 62a54 54 0 0 0 12-18" fill="none" stroke="var(--site-accent)" stroke-width="1.2" />
+              <text x="62" y="66" fill="var(--site-accent)" font-size="12" font-family="ui-monospace, monospace">α</text>
+              <g stroke="var(--site-accent)" stroke-width="1.6" marker-end="url(#arrHead)">
+                <line x1="-30" y1="62" x2="34" y2="62" />
+                <line x1="150" y1="30" x2="150" y2="-46" />
+                <line x1="150" y1="30" x2="214" y2="58" />
+                <line x1="150" y1="30" x2="176" y2="-34" />
+              </g>
+              <text x="-32" y="52" fill="var(--site-muted)" font-size="11" font-family="ui-monospace, monospace">V∞</text>
+              <text x="158" y="-44" fill="var(--site-accent)" font-size="11" font-family="ui-monospace, monospace">升力 L</text>
+              <text x="218" y="66" fill="var(--site-muted)" font-size="11" font-family="ui-monospace, monospace">阻力 D</text>
+              <text x="184" y="-32" fill="var(--site-fg)" font-size="11" font-family="ui-monospace, monospace">合成力 R</text>
+              <text x="58" y="106" fill="var(--site-muted)" font-size="11" font-family="ui-monospace, monospace">弦线 · 桨距角</text>
+            </g>
+            <g transform="translate(330 60)" font-family="ui-monospace, monospace">
+              <text x="0" y="0" fill="var(--site-fg)" font-size="13">每个剖面的贡献</text>
+              <text x="0" y="30" fill="var(--site-muted)" font-size="11">dT = ½ ρ V² c · C_l · dr</text>
+              <text x="0" y="52" fill="var(--site-muted)" font-size="11">dQ = r · dD</text>
+              <text x="0" y="88" fill="var(--site-accent)" font-size="11">整支桨 = 沿半径积分</text>
+              <text x="0" y="110" fill="var(--site-muted)" font-size="11">再叠加叶尖损失与诱导速度</text>
+            </g>
+          </svg>
+          <figcaption id="aero-b3">桨叶剖面的升力与阻力；旋转方向决定反扭矩方向，两侧的升力差与转速差决定滚转、俯仰力矩。</figcaption>
+        </figure>
+
+        <div class="formula-stack reveal">
+          <div class="formula"><strong>T = C<sub>T</sub> · ρ · n² · D⁴</strong><span>推力：约与转速平方、桨径四次方成正比</span></div>
+          <div class="formula"><strong>Q = C<sub>Q</sub> · ρ · n² · D⁵</strong><span>反扭矩：偏航控制力矩的来源</span></div>
+          <div class="formula"><strong>P = C<sub>P</sub> · ρ · n³ · D⁵</strong><span>轴功率：悬停时间与电池容量的直接约束</span></div>
+          <div class="formula"><strong>FM = P<sub>ideal</sub> / P<sub>actual</sub></strong><span>悬停效率：理想诱导功率与真实轴功率之比</span></div>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card">
+            <span class="card-tag">DIAMETER</span>
+            <h3 id="aero-s3">直径是第一杠杆</h3>
+            <p id="aero-b4">推力随 D⁴ 增长、功率随 D⁵ 增长。换大一寸桨的收益，往往大于把电芯从 4S 换到 6S，但会同时放大扭矩与调参难度。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">KV RATING</span>
+            <h3 id="aero-s4">KV 决定响应</h3>
+            <p id="aero-b5">高 KV 小桨转速爬升快，适合竞速与花飞；低 KV 大桨单位功率产生更大推力，适合远航与航拍。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">YAW TORQUE</span>
+            <h3 id="aero-s5">反扭矩即偏航</h3>
+            <p id="aero-b6">四旋翼用两正两反桨的转速差产生偏航力矩；悬停时四桨反扭矩相互抵消，一旦桨装反，机体将在起飞瞬间自旋。</p>
+          </article>
+        </div>
+
+        <h3 class="sub-head reveal" id="aero-s6">悬停、前飞与地面效应</h3>
+        <div class="grid-2 reveal">
+          <article class="card">
+            <h3 id="aero-s7">桨盘载荷与悬停效率</h3>
+            <p id="aero-b7">桨盘载荷 <code>W/A</code> 越大，诱导速度越高，悬停效率越低。大直径低转速的桨盘能用更小的诱导功率托起同样的重量，这是长航时机型的第一性原理。</p>
+          </article>
+          <article class="card">
+            <h3 id="aero-s8">前飞与平移升力</h3>
+            <p id="aero-b8">前飞时桨盘获得来流（前进比 μ 增大），诱导功率下降；继续加速后机体寄生阻力占主导，总功率重新上升，因此存在一个效率峰值空速。拐点位置随风量、桨距、桨盘载荷与机体阻力变化很大——以自己机型的「电流—空速」曲线实测为准，不要套用别人的数值区间。</p>
+          </article>
+          <article class="card">
+            <h3 id="aero-s9">地面效应</h3>
+            <p id="aero-b9">离地一个桨径以内，下洗被地面压缩，诱导速度降低，相同转速产生更大推力。起降阶段的手感变化，部分来自这里。</p>
+          </article>
+          <article class="card">
+            <h3 id="aero-s10">涡环与快速下降</h3>
+            <p id="aero-b10">垂直下降速度过大时，桨盘可能吸入自身下洗气流形成涡环，出现抖动与掉高。规范做法是带一点前飞分量，或限制下降率。</p>
+          </article>
+        </div>
+
+        <h3 class="sub-head reveal" id="aero-s11">固定翼的补充：升力公式与失速</h3>
+        <p class="reveal" id="aero-b11">ArduPlane 与 PX4 固定翼机型的核心参数是空速。升力 <code>L = ½ρV²SC<sub>L</sub></code> 中，升力系数随迎角先增后减，超过临界迎角即失速。没有空速管时，顺风转弯与迎风爬升会得到不同的失速边界，这是固定翼调试必须重点关注的差异。</p>
+
+        <div class="callout reveal">
+          <span class="callout-label">调参经验 / PROP</span>
+          <p id="aero-b12">竞速机用 5 寸三叶、高 KV 换取响应；远航机用 7–10 寸低 KV 换取效率。换桨后必须重新检查电流、电调温度与 PID——气动特性变了，控制回路也跟着变。</p>
+        </div>
+
+        <div class="refs reveal">
+          <span class="refs-label">依据 / SOURCES</span>
+          升力公式 <code>L = ½ρV²SC<sub>L</sub></code> 与失速由迎角决定，属标准空气动力学，可对照 NASA 的入门条目 <a href="https://www.grc.nasa.gov/www/k-12/airplane/lifteq.html" target="_blank" rel="noopener">Lift Equation</a>。桨盘载荷—诱导功率、前飞来流降低诱导功率、地面效应与涡环状态为动量理论与叶剖面理论的定性结论（方向可靠，具体数值随机架而异）。
+          <strong>本页刻意不给数值：</strong>效率峰值空速、涡环出现的下降率、地面效应影响高度区间——这些都与桨径、桨距、重量和机体外形强相关，任何跨机型的「通用数字」都不可信，请以自己机型的电流 / 振动实测为准。桨径与 KV 的搭配属于社区共识型经验，标注在本卡片内。
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="章节翻页">
+          <a class="pager-link pager-prev" href="index.html"><span>← 上一页</span><strong>00 · 系统总览</strong></a>
+          <a class="pager-link pager-next" href="control.html"><span>下一页 →</span><strong>02 · 无人机控制</strong></a>
+        </nav>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+                <circle cx="14" cy="14" r="5.5" />
+                <circle cx="34" cy="14" r="5.5" />
+                <circle cx="14" cy="34" r="5.5" />
+                <circle cx="34" cy="34" r="5.5" />
+                <circle cx="24" cy="24" r="3" />
+              </g>
+            </svg>
+            <div>
+              <strong>飞控实验室 · FLIGHTCORE LAB</strong>
+              <p>面向开发者与飞手的无人机飞控知识库。</p>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="官方资料链接">
+            <div>
+              <p>固件与文档</p>
+              <a href="https://docs.px4.io/" target="_blank" rel="noopener">PX4</a>
+              <a href="https://ardupilot.org/" target="_blank" rel="noopener">ArduPilot</a>
+              <a href="https://betaflight.com/" target="_blank" rel="noopener">Betaflight</a>
+              <a href="https://github.com/iNavFlight/inav" target="_blank" rel="noopener">iNAV</a>
+            </div>
+            <div>
+              <p>工具与协议</p>
+              <a href="http://qgroundcontrol.com/" target="_blank" rel="noopener">QGroundControl</a>
+              <a href="https://ardupilot.org/planner/" target="_blank" rel="noopener">Mission Planner</a>
+              <a href="https://review.px4.io/" target="_blank" rel="noopener">Flight Review</a>
+              <a href="https://mavlink.io/" target="_blank" rel="noopener">MAVLink</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-note">内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。</p>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> FLIGHTCORE LAB</span>
+          <span>BUILT FOR MAKERS · FLY RESPONSIBLY</span>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <div class="search-layer" id="siteSearch" role="dialog" aria-modal="true" aria-label="站内关键字搜索" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel">
+      <div class="search-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索全站：EKF variance、ARMING_CHECK、振动、PID…"
+               role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list"
+               aria-label="搜索关键字" />
+        <button class="search-close" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+      </div>
+      <p class="search-meta" id="searchMeta">输入关键字；多个词用空格分隔，全部命中才显示。</p>
+      <div class="search-suggest" id="searchSuggest" hidden></div>
+      <ul class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></ul>
+    </div>
+  </div>
+
+  <script src="assets/js/search-index.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

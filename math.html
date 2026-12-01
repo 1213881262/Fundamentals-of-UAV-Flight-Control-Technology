@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>线性代数 · 学科基础 · 飞控实验室</title>
+  <meta name="description" content="飞控里没有抽象的线性代数，只有每毫秒一次的乘法：旋转矩阵把机体观测搬到世界系，协方差在预测与更新之间传播，混控矩阵把力矩分配到电机。" />
+  <meta name="theme-color" content="#0a0f15" />
+  <meta property="og:title" content="线性代数 · 学科基础 · 飞控实验室" />
+  <meta property="og:description" content="飞控里没有抽象的线性代数，只有每毫秒一次的乘法：旋转矩阵把机体观测搬到世界系，协方差在预测与更新之间传播，混控矩阵把力矩分配到电机。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="飞控实验室，回到首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+            <circle cx="14" cy="14" r="5.5" />
+            <circle cx="34" cy="14" r="5.5" />
+            <circle cx="14" cy="34" r="5.5" />
+            <circle cx="34" cy="34" r="5.5" />
+            <circle cx="24" cy="24" r="3" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>飞控实验室</strong>
+          <small>FLIGHTCORE LAB</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页头导航">
+        <div class="nav-item has-menu is-current">
+          <button class="nav-menu-btn" id="foundationsBtn" type="button" aria-expanded="false" aria-controls="foundationsMenu" aria-haspopup="true">
+            学科基础
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="foundationsMenu" hidden>
+            <a class="nav-menu-link" href="foundations.html">学科基础 · 总览</a>
+            <a class="nav-menu-link" href="aero.html"><span>01</span>空气动力学</a>
+            <a class="nav-menu-link" href="control.html"><span>02</span>无人机控制</a>
+            <a class="nav-menu-link" href="fusion.html"><span>03</span>多源数据融合</a>
+            <a class="nav-menu-link" href="math.html" aria-current="page"><span>04</span>线性代数</a>
+            <a class="nav-menu-link" href="signals.html"><span>05</span>信号与系统</a>
+          </div>
+        </div>
+        <a href="frameworks.html">开源飞控框架</a>
+        <a href="gcs.html">地面站与调试</a>
+        <a class="top-nav-cta" href="checklist.html">起飞检查</a>
+      </nav>
+      <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="siteSearch" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="search-open-text">搜索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
+        目录
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端目录" hidden>
+      <p class="mobile-nav-label">总览</p>
+      <a href="index.html#overview"><span>00</span>系统总览</a>
+      <p class="mobile-nav-label">学科基础</p>
+      <a href="foundations.html"><span>1–5</span>学科基础 · 总览</a>
+      <a href="aero.html"><span>01</span>空气动力学</a>
+      <a href="control.html"><span>02</span>无人机控制</a>
+      <a href="fusion.html"><span>03</span>多源数据融合</a>
+      <a href="math.html" class="is-current" aria-current="page"><span>04</span>线性代数</a>
+      <a href="signals.html"><span>05</span>信号与系统</a>
+      <p class="mobile-nav-label">其他页面</p>
+      <a href="frameworks.html"><span>06</span>开源飞控框架</a>
+      <a href="gcs.html"><span>07</span>地面站与调试</a>
+      <a href="checklist.html"><span>08</span>起飞检查清单</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="side-nav" aria-label="章节目录">
+      <div class="side-nav-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span aria-hidden="true">/</span><a href="foundations.html">学科基础</a>
+            <span aria-hidden="true">/</span><span aria-current="page">线性代数</span>
+          </nav>
+        <p class="side-label">ON THIS PAGE / 本页</p>
+        <div class="side-group">
+          <p class="side-group-label">本章目录</p>
+          <a class="side-link side-sub" href="#math-s2"><span class="side-num">01</span>坐标系与旋转</a>
+          <a class="side-link side-sub" href="#math-s3"><span class="side-num">02</span>四元数：四个数与一次归一化</a>
+          <a class="side-link side-sub" href="#math-s4"><span class="side-num">03</span>矩阵出现在飞控的哪些地方</a>
+          <a class="side-link side-sub" href="#math-s5"><span class="side-num">04</span>状态空间</a>
+          <a class="side-link side-sub" href="#math-s6"><span class="side-num">05</span>控制分配</a>
+          <a class="side-link side-sub" href="#math-s7"><span class="side-num">06</span>传感器校准</a>
+          <a class="side-link side-sub" href="#math-s8"><span class="side-num">07</span>坐标变换</a>
+          <a class="side-link side-sub" href="#math-s9"><span class="side-num">08</span>欧拉角 → 旋转矩阵 / 四元数</a>
+        </div>
+        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <div class="side-group">
+          <p class="side-group-label">总览</p>
+          <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">学科基础</p>
+          <a class="side-link" href="foundations.html"><span class="side-num">1–5</span>学科基础 · 总览</a>
+          <a class="side-link" href="aero.html"><span class="side-num">01</span>空气动力学</a>
+          <a class="side-link" href="control.html"><span class="side-num">02</span>无人机控制</a>
+          <a class="side-link" href="fusion.html"><span class="side-num">03</span>多源数据融合</a>
+          <a class="side-link is-current" href="math.html" aria-current="page"><span class="side-num">04</span>线性代数</a>
+          <a class="side-link" href="signals.html"><span class="side-num">05</span>信号与系统</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">其他页面</p>
+          <a class="side-link" href="frameworks.html"><span class="side-num">06</span>开源飞控框架</a>
+          <a class="side-link" href="gcs.html"><span class="side-num">07</span>地面站与调试</a>
+          <a class="side-link" href="checklist.html"><span class="side-num">08</span>起飞检查清单</a>
+        </div>
+        <div class="side-foot">
+          <p>5 学科 · 4 固件 · 5 交互实验</p>
+          <p class="side-version">KNOWLEDGE BASE · 2026.12</p>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="content-section" id="math">
+        <header class="section-head reveal">
+          <p class="section-index">04 / LINEAR ALGEBRA</p>
+          <h1 id="math-s1">线性代数：旋转、协方差与混控矩阵</h1>
+          <p class="section-lead" id="math-b1">飞控里没有抽象的线性代数，只有每毫秒一次的乘法：旋转矩阵把机体观测搬到世界系，协方差在预测与更新之间传播，混控矩阵把力矩分配到电机。</p>
+        </header>
+
+        <h3 class="sub-head reveal" id="math-s2">坐标系与旋转</h3>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">飞行控制中的常用坐标系</caption>
+            <thead>
+              <tr id="math-b2"><th scope="col">约定</th><th scope="col">轴向</th><th scope="col">常见于</th><th scope="col">注意</th></tr>
+            </thead>
+            <tbody>
+              <tr id="math-b3"><td>NED 世界系</td><td>北 / 东 / 地</td><td>PX4、ArduPilot</td><td>Z 轴向下，高度取负</td></tr>
+              <tr id="math-b4"><td>FRD 机体系</td><td>前 / 右 / 下</td><td>PX4、ArduPilot</td><td>与航空惯例一致</td></tr>
+              <tr id="math-b5"><td>ENU / FLU</td><td>东 / 北 / 上</td><td>ROS、部分视觉算法</td><td>与 NED 的符号完全相反</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal" id="math-b6">同一个向量在不同约定下符号可能完全相反。跨系统对接时，先对齐约定，再谈算法。旋转矩阵满足 <code>RᵀR = I</code>、<code>det R = 1</code>，属于三维特殊正交群 SO(3)。以 ZYX 欧拉角为例：</p>
+        <div class="formula-stack reveal">
+          <div class="formula"><strong>R = R<sub>z</sub>(ψ) · R<sub>y</sub>(θ) · R<sub>x</sub>(φ)</strong><span>同一个乘积的两种读法：绕机体轴「先滚转、再俯仰、最后偏航」，或绕固定轴从 Z 到 X 依次外旋。顺序换了结果就不同</span></div>
+          <div class="formula"><strong>RᵀR = I&nbsp;&nbsp;·&nbsp;&nbsp;det R = 1</strong><span>正交性保证长度与夹角不变，是姿态矩阵的基本约束</span></div>
+        </div>
+        <p class="reveal" id="math-b7">欧拉角直观，但在俯仰 ±90° 附近存在万向锁；旋转矩阵无奇异，却要维护 9 个数；四元数用 4 个数、无奇异、可插值，是飞控内部与 EKF 的主流状态表示。PX4 与 ArduPilot 都用四元数描述姿态。</p>
+
+        <h3 class="sub-head reveal" id="math-s3">四元数：四个数与一次归一化</h3>
+        <p class="reveal" id="math-b8">单位四元数 <code>q = w + xi + yj + zk</code> 表示旋转，向量旋转写成 <code>v′ = q v q*</code>。在 EKF 中通常采用误差状态法：估计一个小旋转 <code>δq</code>，再乘回名义四元数并归一化，避免四个分量自由漂移。</p>
+        <div class="formula-stack reveal">
+          <div class="formula"><strong>q ← normalize(q ⊗ δq)</strong><span>每步归一化，保持 |q| = 1</span></div>
+          <div class="formula"><strong>slerp(q₀, q₁, t) = q₀ (q₀⁻¹ q₁)<sup>t</sup></strong><span>姿态目标插值，避免欧拉角插值的不均匀</span></div>
+        </div>
+
+        <h3 class="sub-head reveal" id="math-s4">矩阵出现在飞控的哪些地方</h3>
+        <div class="grid-2 reveal">
+          <article class="card">
+            <span class="card-tag">STATE SPACE</span>
+            <h3 id="math-s5">状态空间</h3>
+            <p id="math-b9"><code>ẋ = Ax + Bu</code>，<code>z = Hx + v</code>。EKF 的 F 描述状态如何演化，H 描述传感器如何观测状态；协方差 P 定量表达「有多确定」。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">ALLOCATION</span>
+            <h3 id="math-s6">控制分配</h3>
+            <p id="math-b10"><code>τ = M·ω²</code>。几何一变 M 就变；四旋翼求 M⁻¹，冗余构型求伪逆，并把解投影到执行器可行域。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">CALIBRATION</span>
+            <h3 id="math-s7">传感器校准</h3>
+            <p id="math-b11">加速度计与磁力计的椭球拟合可以写成最小二乘 <code>A·x = b</code>，解出尺度、零偏与轴间不正交误差。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">TRANSFORM</span>
+            <h3 id="math-s8">坐标变换</h3>
+            <p id="math-b12"><code>p<sub>world</sub> = R·p<sub>body</sub> + t</code>。链式相乘时顺序不能交换；外参标定错一个符号，融合就会发散。</p>
+          </article>
+        </div>
+
+        <div class="demo reveal" id="rotDemo">
+          <div class="demo-head">
+            <div>
+              <span class="demo-badge">交互实验 04</span>
+              <h3 id="math-s9">欧拉角 → 旋转矩阵 / 四元数</h3>
+              <p id="math-b13">拖动三轴角度，观察机体坐标轴与旋转矩阵的数值变化。矩阵第三列就是机体 Z 轴在世界系中的方向。</p>
+            </div>
+          </div>
+          <div class="rot-layout">
+            <div class="rot-visual">
+              <div class="canvas-wrap">
+                <canvas id="rotCanvas" height="280" role="img" aria-label="三维机体坐标轴随欧拉角旋转"></canvas>
+              </div>
+            </div>
+            <div class="rot-data">
+              <div class="demo-controls rot-controls">
+                <label class="control">
+                  <span>Roll φ <output id="rotRollOut">12°</output></span>
+                  <input id="rotRoll" type="range" min="-180" max="180" step="1" value="12" />
+                </label>
+                <label class="control">
+                  <span>Pitch θ <output id="rotPitchOut">−8°</output></span>
+                  <input id="rotPitch" type="range" min="-180" max="180" step="1" value="-8" />
+                </label>
+                <label class="control">
+                  <span>Yaw ψ <output id="rotYawOut">35°</output></span>
+                  <input id="rotYaw" type="range" min="-180" max="180" step="1" value="35" />
+                </label>
+              </div>
+              <div class="matrix-box">
+                <p class="matrix-title" id="math-b14">R = R<sub>z</sub>(ψ) R<sub>y</sub>(θ) R<sub>x</sub>(φ)</p>
+                <div class="matrix" id="rotMatrix" aria-live="polite"></div>
+              </div>
+              <div class="quat-box">
+                <p class="matrix-title" id="math-b15">单位四元数</p>
+                <div class="quat" aria-live="polite">
+                  <span>w <b id="qW">1.000</b></span>
+                  <span>x <b id="qX">0.000</b></span>
+                  <span>y <b id="qY">0.000</b></span>
+                  <span>z <b id="qZ">0.000</b></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note" id="math-b16">演示采用上面的 ZYX 乘积（R = Rz·Ry·Rx，代码里即 <code>m00 = cy·cp</code> 那一组）。画面为轴测投影，仅用于理解方向关系，不参与任何飞控计算。</p>
+        </div>
+
+        <div class="callout reveal">
+          <span class="callout-label">数值细节 / NORMALIZE</span>
+          <p id="math-b17">单位四元数需要每步归一化；长时间积分后的四元数会「变长」，旋转矩阵随之缩放，表现为姿态估计慢性失真。EKF 用误差状态法避免这一问题。</p>
+        </div>
+
+        <div class="refs reveal">
+          <span class="refs-label">依据 / SOURCES</span>
+          「两大栈都用四元数表示姿态」可回源码确认：ArduPilot EKF3 的状态 <code>0..3</code> 即 <code>QuaternionF quat</code>（<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.4.4/libraries/AP_NavEKF3/AP_NavEKF3_core.h" target="_blank" rel="noopener">AP_NavEKF3_core.h · state_elements</a>），PX4 EKF2 的 <code>ekf.h</code> 同样以四元数为首组状态并按 24 维协方差传播（<a href="https://github.com/PX4/PX4-Autopilot/blob/v1.14.0/src/modules/ekf2/EKF/ekf.h" target="_blank" rel="noopener">src/modules/ekf2/EKF/ekf.h:62, 907-940</a>）。
+          SO(3) 性质、ZYX 欧拉角、<code>v′ = q v q*</code>、slerp、最小二乘校准与 <code>τ = M·ω²</code> 的控制分配均为线性代数与刚体运动学的标准结论，不属于本页的原创判断。NED / FRD 与 ENU / FLU 的符号差异请把你自己的外参写成矩阵再逐轴核对，跨系统联调时这是最常见的错误来源。
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="章节翻页">
+          <a class="pager-link pager-prev" href="fusion.html"><span>← 上一页</span><strong>03 · 多源数据融合</strong></a>
+          <a class="pager-link pager-next" href="signals.html"><span>下一页 →</span><strong>05 · 信号与系统</strong></a>
+        </nav>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+                <circle cx="14" cy="14" r="5.5" />
+                <circle cx="34" cy="14" r="5.5" />
+                <circle cx="14" cy="34" r="5.5" />
+                <circle cx="34" cy="34" r="5.5" />
+                <circle cx="24" cy="24" r="3" />
+              </g>
+            </svg>
+            <div>
+              <strong>飞控实验室 · FLIGHTCORE LAB</strong>
+              <p>面向开发者与飞手的无人机飞控知识库。</p>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="官方资料链接">
+            <div>
+              <p>固件与文档</p>
+              <a href="https://docs.px4.io/" target="_blank" rel="noopener">PX4</a>
+              <a href="https://ardupilot.org/" target="_blank" rel="noopener">ArduPilot</a>
+              <a href="https://betaflight.com/" target="_blank" rel="noopener">Betaflight</a>
+              <a href="https://github.com/iNavFlight/inav" target="_blank" rel="noopener">iNAV</a>
+            </div>
+            <div>
+              <p>工具与协议</p>
+              <a href="http://qgroundcontrol.com/" target="_blank" rel="noopener">QGroundControl</a>
+              <a href="https://ardupilot.org/planner/" target="_blank" rel="noopener">Mission Planner</a>
+              <a href="https://review.px4.io/" target="_blank" rel="noopener">Flight Review</a>
+              <a href="https://mavlink.io/" target="_blank" rel="noopener">MAVLink</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-note">内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。</p>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> FLIGHTCORE LAB</span>
+          <span>BUILT FOR MAKERS · FLY RESPONSIBLY</span>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <div class="search-layer" id="siteSearch" role="dialog" aria-modal="true" aria-label="站内关键字搜索" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel">
+      <div class="search-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索全站：EKF variance、ARMING_CHECK、振动、PID…"
+               role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list"
+               aria-label="搜索关键字" />
+        <button class="search-close" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+      </div>
+      <p class="search-meta" id="searchMeta">输入关键字；多个词用空格分隔，全部命中才显示。</p>
+      <div class="search-suggest" id="searchSuggest" hidden></div>
+      <ul class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></ul>
+    </div>
+  </div>
+
+  <script src="assets/js/search-index.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
