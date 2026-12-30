@@ -5,10 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>项目实战难点 · 仿真与实战 · 飞控实验室</title>
-  <meta name="description" content="项目实战难点：振动、磁干扰、链路、供电、版本漂移、日志六类工程难点，现象到排查的对照表，从仿真到实飞的落差，以及交付前的收尾动作。" />
+  <meta name="description" content="项目实战难点：振动、磁干扰、链路、供电、版本漂移、日志六类工程难点，现象到排查的对照表，多机协同与异构地面站落地难点，从仿真到实飞的落差，以及交付前的收尾动作。" />
   <meta name="theme-color" content="#0a0f15" />
   <meta property="og:title" content="项目实战难点 · 仿真与实战 · 飞控实验室" />
-  <meta property="og:description" content="项目实战难点：振动、磁干扰、链路、供电、版本漂移、日志六类工程难点，现象到排查的对照表，从仿真到实飞的落差，以及交付前的收尾动作。" />
+  <meta property="og:description" content="项目实战难点：振动、磁干扰、链路、供电、版本漂移、日志六类工程难点，现象到排查的对照表，多机协同与异构地面站落地难点，从仿真到实飞的落差，以及交付前的收尾动作。" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/css/main.css" />
@@ -121,9 +121,10 @@
           <p class="side-group-label">本章目录</p>
           <a class="side-link side-sub" href="#pitfalls-s2"><span class="side-num">01</span>工程难点地图</a>
           <a class="side-link side-sub" href="#pitfalls-s9"><span class="side-num">02</span>现象 → 先查什么</a>
-          <a class="side-link side-sub" href="#pitfalls-s10"><span class="side-num">03</span>从仿真到实飞的落差</a>
-          <a class="side-link side-sub" href="#pitfalls-s11"><span class="side-num">04</span>交付前的最后一公里</a>
-          <a class="side-link side-sub" href="#pitfalls-s17"><span class="side-num">05</span>排障顺序：先读文本，再动参数</a>
+          <a class="side-link side-sub" href="#pitfalls-s10"><span class="side-num">03</span>多机协同与异构地面站落地难点</a>
+          <a class="side-link side-sub" href="#pitfalls-s17"><span class="side-num">04</span>从仿真到实飞的落差</a>
+          <a class="side-link side-sub" href="#pitfalls-s18"><span class="side-num">05</span>交付前的最后一公里</a>
+          <a class="side-link side-sub" href="#pitfalls-s24"><span class="side-num">06</span>排障顺序：先读文本，再动参数</a>
         </div>
         <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
         <div class="side-group">
@@ -167,7 +168,7 @@
         <header class="section-head reveal">
           <p class="section-index">14 / PROJECT PITFALLS</p>
           <h1 id="pitfalls-s1">项目实战难点：真正拖慢项目的，往往不是算法</h1>
-          <p class="section-lead" id="pitfalls-b1">把前面各章放进一个真实项目，最先出问题的几乎从来不是 PID：振动、磁干扰、供电、链路、版本漂移、日志——这些「工程杂事」才决定项目能不能按期飞起来。这一页把它们整理成一张难点地图、一张排查表和一套交付前的收尾动作。</p>
+          <p class="section-lead" id="pitfalls-b1">把前面各章放进一个真实项目，最先出问题的几乎从来不是 PID：振动、磁干扰、供电、链路、版本漂移、日志——这些「工程杂事」才决定项目能不能按期飞起来。这一页把它们整理成一张难点地图、一张排查表、一节多机协同与异构地面站的落地难点，和一套交付前的收尾动作。</p>
         </header>
 
         <h3 class="sub-head reveal" id="pitfalls-s2">工程难点地图</h3>
@@ -226,9 +227,38 @@
           </table>
         </div>
 
-        <h3 class="sub-head reveal" id="pitfalls-s10">从仿真到实飞的落差</h3>
-        <p class="reveal" id="pitfalls-b19">仿真能验证逻辑，验证不了物理。把这句话拆开，落差集中在四处：传感器噪声与延迟（仿真里是理想模型）、振动与磁干扰（仿真里没有）、执行器响应与饱和（仿真里是理想模型）、以及操作流程本身——它只有在现场才会被真正练到。</p>
-        <p class="reveal" id="pitfalls-b20">所以合理的推进顺序是：SITL 里把流程跑熟 → 实机不装桨做电机测试 → 低空悬停确认振动与姿态 → 再逐项放开高度与模式。跳过前面任何一步直接「上真机看看」，省下的时间通常会在排障时成倍还回去——这条是经验判断。</p>
+        <h3 class="sub-head reveal" id="pitfalls-s10">多机协同与异构地面站落地难点</h3>
+        <p class="reveal" id="pitfalls-b19">多机协同与异构地面站的公开标准其实早就存在：北约的 STANAG 4586《无人机控制系统标准接口》就是为了解决不同厂商无人机接入同一地面站（UCS）的互操作问题。它把地面站拆成四层——人机界面（HCI）、核心控制单元（CUCS）、数据链接口（DLI）与特定机型模块（VSM），并划分 1–5 级互操作水平（LOI）；开源与行业生态里，MAVLink 2 同样提供路由、签名认证和向后兼容机制。</p>
+        <p class="reveal" id="pitfalls-b20">但公开工程复盘反复印证一个现实：协议标准解决的是「消息格式长一样」，解决不了「不同厂家的控制逻辑、链路带宽和故障语义不一致」。尤其是 VSM（特定机型适配层）的开发和维护，往往是整个异构集成项目里延期最严重、成本最高的一环——公开解读里，一个文档齐全、厂商配合的新 VSM 通常也要 3–6 个月工程，接口不公开时更久；这个量级供立项参考。</p>
+        <p class="reveal" id="pitfalls-b21">不管是应急联勤、巡检编队，还是评估行业级异构指挥平台，剥开酷炫的三维态势屏，真正决定能不能落地的只有三个通信硬指标。</p>
+        <div class="grid-3 reveal">
+          <article class="card">
+            <span class="card-tag">ROUTING</span>
+            <h4 id="pitfalls-s11">路由与消息去重</h4>
+            <p id="pitfalls-b22">单机直连时，丢几个包看不出大碍；一旦多机同时共享中继或组网，广播风暴和重复包会把地面站串口和 UDP 端口直接塞爆。MAVLink 官方指南把 Routing（路由）、Redundancy/Message De-duplication（冗余与消息去重）和 Packet Loss Calculation（丢包监控）单列为独立章节，就是因为多机一上线，首先炸掉的往往不是飞控，而是通信网络的解析队列。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">AUTHORITY</span>
+            <h4 id="pitfalls-s12">控制权边界与消息签名</h4>
+            <p id="pitfalls-b23">异构地面站最怕「双端抢控」和「非授权接入」。STANAG 4586 用 LOI 划清权限：LOI 2 只读态势、LOI 5 才含起降接管，多机管理必须受限于操作员负荷与权限配置，由系统强制执行；MAVLink 2 也专门引入 Message Signing（消息签名）来防范伪造指令。没有权限状态机和签名校验的多机系统，在真实任务里就是隐患放大器——这句是经验判断。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">DEGRADATION</span>
+            <h4 id="pitfalls-s13">高丢包下的优雅降级</h4>
+            <p id="pitfalls-b24">展馆里信号满格，不代表野外山谷、楼宇遮挡或复杂电磁环境下也有满格信号。评估时必须拉高链路丢包率、切断其中一条备份链路，看地面站能不能把「高频图传」和「低频遥测 / 急停指令」做优先级隔离，确保关键控制指令不死锁、失联机型能按独立预案安全撤回。</p>
+          </article>
+        </div>
+        <p class="reveal" id="pitfalls-b25">如果你正在推进多机型接入同一地面站的项目，验收前建议直接拉出一份联调测试单（涉及具体行业标准与法规要求，请以最新官方文件为准）：</p>
+        <ol class="step-list reveal">
+          <li id="pitfalls-b26"><span class="step-num">1</span><div><h4 id="pitfalls-s14">协议边界摸底（平台研发与各机厂共同确认）</h4><p id="pitfalls-b27">先列清楚每家机型到底开放了哪几级控制接口：是只给只读遥测，还是开放航点下发与任务载荷控制？把 VSM 适配工作量和维护责任写进合同附件。</p></div></li>
+          <li id="pitfalls-b28"><span class="step-num">2</span><div><h4 id="pitfalls-s15">压力与切换测试（独立测试组执行）</h4><p id="pitfalls-b29">不要只测单机顺风飞行：至少把目标编队数量全部开机并同时开启遥测回传，模拟 15%–30% 丢包与主链断开，记录指令延迟、界面卡顿和恢复重连耗时。15%–30% 是建议的测试条件，不是标准阈值。</p></div></li>
+          <li id="pitfalls-b30"><span class="step-num">3</span><div><h4 id="pitfalls-s16">权限与安全检查（安全员核验）</h4><p id="pitfalls-b31">验证两个席位同时发送冲突指令时的仲裁机制，确认是否启用消息签名或等价链路加密认证，防止误操作或外部串扰。</p></div></li>
+        </ol>
+        <p class="reveal" id="pitfalls-b32">多机本身的系统 ID、链路分组与逐架起飞流程在<a href="real-flight-multi.html">第 10 章</a>与<a href="sitl-multi.html">第 13 章</a>；本节补的是它们之上的异构集成层：协议边界、权限状态与降级行为。</p>
+
+        <h3 class="sub-head reveal" id="pitfalls-s17">从仿真到实飞的落差</h3>
+        <p class="reveal" id="pitfalls-b33">仿真能验证逻辑，验证不了物理。把这句话拆开，落差集中在四处：传感器噪声与延迟（仿真里是理想模型）、振动与磁干扰（仿真里没有）、执行器响应与饱和（仿真里是理想模型）、以及操作流程本身——它只有在现场才会被真正练到。</p>
+        <p class="reveal" id="pitfalls-b34">所以合理的推进顺序是：SITL 里把流程跑熟 → 实机不装桨做电机测试 → 低空悬停确认振动与姿态 → 再逐项放开高度与模式。跳过前面任何一步直接「上真机看看」，省下的时间通常会在排障时成倍还回去——这条是经验判断。</p>
         <div class="heuristic-row reveal">
           <span class="heuristic-label">经验判断 / 非文档结论</span>
           <span>仿真验证逻辑</span>
@@ -237,26 +267,26 @@
           <span>每次试飞必看日志</span>
         </div>
 
-        <h3 class="sub-head reveal" id="pitfalls-s11">交付前的最后一公里</h3>
-        <p class="reveal" id="pitfalls-b21">项目能不能顺利交接，往往取决于「最后一个飞手不在场时，别人能不能复现你的结果」。官方没有「交付清单」，下面是经验总结出的最小集合：</p>
+        <h3 class="sub-head reveal" id="pitfalls-s18">交付前的最后一公里</h3>
+        <p class="reveal" id="pitfalls-b35">项目能不能顺利交接，往往取决于「最后一个飞手不在场时，别人能不能复现你的结果」。官方没有「交付清单」，下面是经验总结出的最小集合：</p>
         <ol class="step-list reveal">
-          <li id="pitfalls-b22"><span class="step-num">1</span><div><h4 id="pitfalls-s12">导出并标注参数</h4><p id="pitfalls-b23">导出完整参数文件，文件名里带上固件版本、机架编号和日期；不要用 final、final2 这样的名字。</p></div></li>
-          <li id="pitfalls-b24"><span class="step-num">2</span><div><h4 id="pitfalls-s13">备份日志</h4><p id="pitfalls-b25">每次试飞的 DataFlash（.bin）或 ULog（.ulg）与当次参数一起归档，作为下一轮对比的基线。</p></div></li>
-          <li id="pitfalls-b26"><span class="step-num">3</span><div><h4 id="pitfalls-s14">固化检查清单</h4><p id="pitfalls-b27">把本项目的特殊项（桨型、电池、链路与空域许可）补进<a href="checklist.html">起飞检查清单</a>，逐项勾选，而不是靠记忆。</p></div></li>
-          <li id="pitfalls-b28"><span class="step-num">4</span><div><h4 id="pitfalls-s15">版本管理</h4><p id="pitfalls-b29">固件版本、地面站版本、参数文件三者写进同一份项目记录；升级前备份参数，升级后对照参数表逐项核对。</p></div></li>
-          <li id="pitfalls-b30"><span class="step-num">5</span><div><h4 id="pitfalls-s16">记录「为什么」</h4><p id="pitfalls-b31">每个改过的参数后面写一句为什么这样设。下一个接手的人（或三个月后的你自己）才看得懂。</p></div></li>
+          <li id="pitfalls-b36"><span class="step-num">1</span><div><h4 id="pitfalls-s19">导出并标注参数</h4><p id="pitfalls-b37">导出完整参数文件，文件名里带上固件版本、机架编号和日期；不要用 final、final2 这样的名字。</p></div></li>
+          <li id="pitfalls-b38"><span class="step-num">2</span><div><h4 id="pitfalls-s20">备份日志</h4><p id="pitfalls-b39">每次试飞的 DataFlash（.bin）或 ULog（.ulg）与当次参数一起归档，作为下一轮对比的基线。</p></div></li>
+          <li id="pitfalls-b40"><span class="step-num">3</span><div><h4 id="pitfalls-s21">固化检查清单</h4><p id="pitfalls-b41">把本项目的特殊项（桨型、电池、链路与空域许可）补进<a href="checklist.html">起飞检查清单</a>，逐项勾选，而不是靠记忆。</p></div></li>
+          <li id="pitfalls-b42"><span class="step-num">4</span><div><h4 id="pitfalls-s22">版本管理</h4><p id="pitfalls-b43">固件版本、地面站版本、参数文件三者写进同一份项目记录；升级前备份参数，升级后对照参数表逐项核对。</p></div></li>
+          <li id="pitfalls-b44"><span class="step-num">5</span><div><h4 id="pitfalls-s23">记录「为什么」</h4><p id="pitfalls-b45">每个改过的参数后面写一句为什么这样设。下一个接手的人（或三个月后的你自己）才看得懂。</p></div></li>
         </ol>
 
-        <h3 class="sub-head reveal" id="pitfalls-s17">排障顺序：先读文本，再动参数</h3>
-        <p class="reveal" id="pitfalls-b32">飞控给出的报错文本是它「想说」的结论，日志是它「看到」的事实。排障的顺序应该是：先看 HUD 报错原文与日志 → 再查官方文档与参数表 → 最后才动参数。<a href="gcs.html">第 07 章</a>的 HUD 报错速查就是为第一步准备的，<a href="checklist.html">起飞检查清单</a>则负责把结论固化成动作。</p>
+        <h3 class="sub-head reveal" id="pitfalls-s24">排障顺序：先读文本，再动参数</h3>
+        <p class="reveal" id="pitfalls-b46">飞控给出的报错文本是它「想说」的结论，日志是它「看到」的事实。排障的顺序应该是：先看 HUD 报错原文与日志 → 再查官方文档与参数表 → 最后才动参数。<a href="gcs.html">第 07 章</a>的 HUD 报错速查就是为第一步准备的，<a href="checklist.html">起飞检查清单</a>则负责把结论固化成动作。</p>
         <div class="callout reveal">
           <span class="callout-label">经验判断 / RULE OF THUMB</span>
-          <p id="pitfalls-b33">一次只改一个变量，改完立刻复飞并保存日志；「能用」和「可靠」之间差的不是参数，而是测试次数与记录。凭感觉一次改五个参数，即使碰巧调好了，你也不知道是哪一下起了作用。</p>
+          <p id="pitfalls-b47">一次只改一个变量，改完立刻复飞并保存日志；「能用」和「可靠」之间差的不是参数，而是测试次数与记录。凭感觉一次改五个参数，即使碰巧调好了，你也不知道是哪一下起了作用。</p>
         </div>
 
         <div class="refs reveal">
           <span class="refs-label">依据 / SOURCES</span>
-          振动参考判据（30 / 60 m/s²、Clip 对应 16 G）与「<code>LOG_BITMASK</code> 设 65535、用 <code>LOG_FILE_RATEMAX</code> 控体积」出自 ArduPilot <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>；解锁拦截文本与处理出自 <a href="https://ardupilot.org/copter/docs/common-prearm-safety-checks.html" target="_blank" rel="noopener">Pre-Arm Safety Checks</a>；Thrust Loss 与 Yaw Imbalance 告警出自官方 <a href="https://ardupilot.org/copter/docs/thrust_loss_yaw_imbalance.html" target="_blank" rel="noopener">Thrust Loss and Yaw Imbalance Warnings</a>；<code>ARMING_CHECK</code> → <code>ARMING_SKIPCHK</code> 的改名出自 ArduPilot <a href="https://ardupilot.org/copter/docs/parameters.html" target="_blank" rel="noopener">参数表</a> 与 4.7 发布说明（详见第 07 章的核对记录）。排查表中标「经验」的两行、第 4 节的推进顺序与第 5 节的交付清单是经验总结，不是官方流程；阈值与判据请以自己机型的基线实测为准。
+          振动参考判据（30 / 60 m/s²、Clip 对应 16 G）与「<code>LOG_BITMASK</code> 设 65535、用 <code>LOG_FILE_RATEMAX</code> 控体积」出自 ArduPilot <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>；解锁拦截文本与处理出自 <a href="https://ardupilot.org/copter/docs/common-prearm-safety-checks.html" target="_blank" rel="noopener">Pre-Arm Safety Checks</a>；Thrust Loss 与 Yaw Imbalance 告警出自官方 <a href="https://ardupilot.org/copter/docs/thrust_loss_yaw_imbalance.html" target="_blank" rel="noopener">Thrust Loss and Yaw Imbalance Warnings</a>；<code>ARMING_CHECK</code> → <code>ARMING_SKIPCHK</code> 的改名出自 ArduPilot <a href="https://ardupilot.org/copter/docs/parameters.html" target="_blank" rel="noopener">参数表</a> 与 4.7 发布说明（详见第 07 章的核对记录）。排查表中标「经验」的两行、第 4 节的推进顺序与第 5 节的交付清单是经验总结，不是官方流程；阈值与判据请以自己机型的基线实测为准。多机异构一节的 STANAG 4586 四层架构（HCI / CUCS / DLI / VSM）与 LOI 1–5 划分依据公开解读：<a href="https://corvusintell.com/blog/interoperability/stanag-4586-uav-interoperability/" target="_blank" rel="noopener">STANAG 4586: UAS ground control interoperability standard</a>、<a href="https://www.21ic.com/article/895431.html" target="_blank" rel="noopener">有人/无人机协同互操作性研究</a> 与 AEP-84 实施指南摘要；标准正文为受控分发文件，具体条款以最新官方文本为准。MAVLink 指南的独立章节见 <a href="https://mavlink.io/en/guide/routing.html" target="_blank" rel="noopener">Routing</a>、<a href="https://mavlink.io/en/guide/redundancy_deduplication.html" target="_blank" rel="noopener">Redundancy/Message De-duplication</a>、<a href="https://mavlink.io/en/guide/packet_loss.html" target="_blank" rel="noopener">Packet Loss Calculation</a> 与 <a href="https://mavlink.io/en/guide/message_signing.html" target="_blank" rel="noopener">Message Signing</a>。三个通信硬指标、联调测试单与 15%–30% 丢包是经验总结与建议测试条件，不是标准阈值。
         </div>
       </section>
 

@@ -42,7 +42,7 @@
 | [11](#11--sitl-仿真-单机) | SITL 仿真-单机 · 不接硬件，先把飞控跑起来 | SITL 是什么、**能接哪些仿真器（含对 RealFlight `-Mflightaxis` 的更正）**、端口与数据流、sim_vehicle.py 常用参数、让地面站连上 SITL、日志 / 图表 / 摇杆 | [sitl-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-single.html) |
 | [12](#12--simulink-仿真-单机) | Simulink 仿真-单机 · 让模型和飞控说同一种 JSON | 两种接入方式、TCP/UDP/IP 工具箱与 MATLAB 示例、AP_Conector.slx、JSON 一行一帧与字段表、锁步与 no_lockstep 的空格坑 | [simulink-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/simulink-single.html) |
 | [13](#13--sitl-仿真-多机) | SITL 仿真-多机 · 一条命令拉起一支编队 | ArduPilot Swarming（`--count` / `--auto-offset-line` / `--swarm`）、PX4 四条路线（Gazebo Gz / Gazebo Classic / SIH / FlightGear）、系统 ID 与端口规则 | [sitl-multi.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-multi.html) |
-| [14](#14--项目实战难点) | 项目实战难点 · 真正拖慢项目的，往往不是算法 | 六类工程难点地图、现象 → 先查什么、从仿真到实飞的落差、交付前清单、排障顺序 | [project-pitfalls.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/project-pitfalls.html) |
+| [14](#14--项目实战难点) | 项目实战难点 · 真正拖慢项目的，往往不是算法 | 六类工程难点地图、现象 → 先查什么、多机协同与异构地面站落地难点、从仿真到实飞的落差、交付前清单、排障顺序 | [project-pitfalls.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/project-pitfalls.html) |
 
 01–05 五个学科章节归在「学科基础」一级目录下，另有总览页 [foundations.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/foundations.html)：先给出读法建议，再以卡片列出五章的核心问题与入口。
 
@@ -62,7 +62,7 @@
 
 站点的导航按两级目录组织：一级是**学科基础**（下拉展开 01–05 五个章节页与总览）、**开源飞控框架**、**地面站与调试**、**仿真与实战**（下拉展开 09–14 六个章节页与总览），右侧是**起飞检查**；每个页面顶部有面包屑、页内目录（本页有两个以上小标题时）与上一页 / 下一页，移动端换成折叠菜单。旧版单页地址（如 `index.html#gcs`）会自动跳转到对应的新页面锚点。
 
-站点另有一个**全站关键字搜索**：点页头右侧的「搜索」按钮，或按 `Ctrl+K`（macOS `⌘K`）或 `/` 唤起。输入即搜，多个词用空格分隔且需全部命中；索引覆盖全部正文页面（首页与两个目录总览由目录卡片与导航进入，共 489 条片段），每条结果标注「分类 · 主题 / 小标题」，同页结果平滑滚动到目标，跨页结果直接打开对应页面并高亮，↑↓ 选择、Enter 跳转、Esc 关闭，命中词在上下文片段中高亮。索引由 `tools/build_search_index.py` 从页面正文生成、随站点静态加载，不依赖后端或外部服务；README 无法呈现该交互。
+站点另有一个**全站关键字搜索**：点页头右侧的「搜索」按钮，或按 `Ctrl+K`（macOS `⌘K`）或 `/` 唤起。输入即搜，多个词用空格分隔且需全部命中；索引覆盖全部正文页面（首页与两个目录总览由目录卡片与导航进入，共 504 条片段），每条结果标注「分类 · 主题 / 小标题」，同页结果平滑滚动到目标，跨页结果直接打开对应页面并高亮，↑↓ 选择、Enter 跳转、Esc 关闭，命中词在上下文片段中高亮。索引由 `tools/build_search_index.py` 从页面正文生成、随站点静态加载，不依赖后端或外部服务；README 无法呈现该交互。
 
 ---
 
@@ -828,6 +828,7 @@ HUD 上那行红字不是随机文案。ArduPilot 的解锁检查失败文本由
 > **已更正：**「Betaflight 无自主导航」→ 实际提供 `GPS Rescue`（`src/main/pg/gps_rescue_multirotor.c:33-50`）；「EKF 报错等级取自 `GCS.h:1444`」→ `GCS_SEND_TEXT` 宏在 `GCS.h:1305-1323`，该文件仅 1326 行，等级枚举定义在 MAVLink 的 `common.xml`；「`ARMING_CHECK` 语义」→ 4.7.0 起参数已改为取反语义的 `ARMING_SKIPCHK`。
 > **仍是经验判断：**第 07 节「常见故障排查」表、第 04 节 PID 调参顺序、气动章节的定性描述（动量理论与叶剖面理论的标准结论）。它们给出的是排查方向而非可引用数值，实际判据请以对应固件源码与官方文档为准。
 > **2026-12-30 新增「仿真与实战」：**新增 09–14 六个章节页与总览页 [simulation.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/simulation.html)，搜索索引从 276 条扩到 489 条。**已更正：**「SITL 能接哪些仿真器」表里 RealFlight 一行原写 `-Mflightaxis`——核对 [RealFlight 页面](https://ardupilot.org/dev/docs/sitl-with-realflight.html) 与 `Tools/autotest/sim_vehicle.py`（Copter-4.6.3：`-M` 是 `--mavlink-gimbal`，覆盖仿真模型的是 `--model`）后，改为 `-f flightaxis:<IP>` 或 Mission Planner 里 Model 选 `flightaxis`；PX4 多机总览页的 SIH「6 种载具」与 SIH 专页的「8 种、仅四旋翼 Stable」不一致，正文按专页标注。**标为经验判断：**第 09 节的现场经验、第 10 节的多机现场经验、第 13 节的多机仿真经验、第 14 节的落差顺序与交付清单。
+> **2026-12-30 新增「多机协同与异构地面站落地难点」小节：**第 14 章插入一节（协议墙、三个通信硬指标、联调测试单），搜索索引从 489 条扩到 504 条，章内其后各节编号顺延。STANAG 4586 四层架构与 LOI 1–5 依据公开解读（标准正文受控分发，条款以最新官方文本为准）；三个硬指标、联调测试单与 15%–30% 丢包标为经验总结 / 建议测试条件。
 
 ---
 
@@ -846,7 +847,7 @@ HUD 上那行红字不是随机文案。ArduPilot 的解锁检查失败文本由
 | 11 | [SITL 仿真-单机](#11--sitl-仿真-单机) | 能接哪些仿真器 · 端口与数据流 · sim_vehicle.py 常用参数 | [sitl-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-single.html) |
 | 12 | [Simulink 仿真-单机](#12--simulink-仿真-单机) | JSON 行格式与字段 · 锁步与 no_lockstep · TCP/UDP 工具箱与示例 | [simulink-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/simulink-single.html) |
 | 13 | [SITL 仿真-多机](#13--sitl-仿真-多机) | Swarming：--count 与偏移线 · PX4 四条多机路线 · 系统 ID 与端口规则 | [sitl-multi.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-multi.html) |
-| 14 | [项目实战难点](#14--项目实战难点) | 六类工程难点 · 现象与排查表 · 从仿真到实飞的落差 | [project-pitfalls.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/project-pitfalls.html) |
+| 14 | [项目实战难点](#14--项目实战难点) | 六类工程难点 · 现象与排查表 · 多机异构地面站 | [project-pitfalls.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/project-pitfalls.html) |
 
 ---
 
@@ -1306,7 +1307,7 @@ make px4_sitl_sih sihsim_quadx
 
 **14 / PROJECT PITFALLS** · 项目实战难点：真正拖慢项目的，往往不是算法
 
-把前面各章放进一个真实项目，最先出问题的几乎从来不是 PID：振动、磁干扰、供电、链路、版本漂移、日志——这些「工程杂事」才决定项目能不能按期飞起来。这一页把它们整理成一张难点地图、一张排查表和一套交付前的收尾动作。
+把前面各章放进一个真实项目，最先出问题的几乎从来不是 PID：振动、磁干扰、供电、链路、版本漂移、日志——这些「工程杂事」才决定项目能不能按期飞起来。这一页把它们整理成一张难点地图、一张排查表、一节多机协同与异构地面站的落地难点，和一套交付前的收尾动作。
 
 ### 工程难点地图
 
@@ -1336,6 +1337,26 @@ make px4_sitl_sih sihsim_quadx
 | 仿真一切正常，实飞就出问题 | 仿真里没有振动、磁干扰与气流 | 把仿真当逻辑验证，实飞按起飞检查清单逐步放开 | 经验 |
 | 换块电池就低压报警或提前降落 | 电池老化，或门槛参数与实际电池不符 | 核对 `BATT_ARM_VOLT` 等门槛与电池档案 | 官方文档（Pre-Arm）+ 经验 |
 
+### 多机协同与异构地面站落地难点
+
+多机协同与异构地面站的公开标准其实早就存在：北约的 STANAG 4586《无人机控制系统标准接口》就是为了解决不同厂商无人机接入同一地面站（UCS）的互操作问题。它把地面站拆成四层——人机界面（HCI）、核心控制单元（CUCS）、数据链接口（DLI）与特定机型模块（VSM），并划分 1–5 级互操作水平（LOI）；开源与行业生态里，MAVLink 2 同样提供路由、签名认证和向后兼容机制。
+
+但公开工程复盘反复印证一个现实：协议标准解决的是「消息格式长一样」，解决不了「不同厂家的控制逻辑、链路带宽和故障语义不一致」。尤其是 VSM（特定机型适配层）的开发和维护，往往是整个异构集成项目里延期最严重、成本最高的一环——公开解读里，一个文档齐全、厂商配合的新 VSM 通常也要 3–6 个月工程，接口不公开时更久；这个量级供立项参考。
+
+不管是应急联勤、巡检编队，还是评估行业级异构指挥平台，剥开酷炫的三维态势屏，真正决定能不能落地的只有三个通信硬指标。
+
+- **路由与消息去重** `ROUTING` —— 单机直连时，丢几个包看不出大碍；一旦多机同时共享中继或组网，广播风暴和重复包会把地面站串口和 UDP 端口直接塞爆。MAVLink 官方指南把 Routing（路由）、Redundancy/Message De-duplication（冗余与消息去重）和 Packet Loss Calculation（丢包监控）单列为独立章节，就是因为多机一上线，首先炸掉的往往不是飞控，而是通信网络的解析队列。
+- **控制权边界与消息签名** `AUTHORITY` —— 异构地面站最怕「双端抢控」和「非授权接入」。STANAG 4586 用 LOI 划清权限：LOI 2 只读态势、LOI 5 才含起降接管，多机管理必须受限于操作员负荷与权限配置，由系统强制执行；MAVLink 2 也专门引入 Message Signing（消息签名）来防范伪造指令。没有权限状态机和签名校验的多机系统，在真实任务里就是隐患放大器——这句是经验判断。
+- **高丢包下的优雅降级** `DEGRADATION` —— 展馆里信号满格，不代表野外山谷、楼宇遮挡或复杂电磁环境下也有满格信号。评估时必须拉高链路丢包率、切断其中一条备份链路，看地面站能不能把「高频图传」和「低频遥测 / 急停指令」做优先级隔离，确保关键控制指令不死锁、失联机型能按独立预案安全撤回。
+
+如果你正在推进多机型接入同一地面站的项目，验收前建议直接拉出一份联调测试单（涉及具体行业标准与法规要求，请以最新官方文件为准）：
+
+1. **协议边界摸底（平台研发与各机厂共同确认）** —— 先列清楚每家机型到底开放了哪几级控制接口：是只给只读遥测，还是开放航点下发与任务载荷控制？把 VSM 适配工作量和维护责任写进合同附件。
+2. **压力与切换测试（独立测试组执行）** —— 不要只测单机顺风飞行：至少把目标编队数量全部开机并同时开启遥测回传，模拟 15%–30% 丢包与主链断开，记录指令延迟、界面卡顿和恢复重连耗时。15%–30% 是建议的测试条件，不是标准阈值。
+3. **权限与安全检查（安全员核验）** —— 验证两个席位同时发送冲突指令时的仲裁机制，确认是否启用消息签名或等价链路加密认证，防止误操作或外部串扰。
+
+多机本身的系统 ID、链路分组与逐架起飞流程在[第 10 章](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/real-flight-multi.html)与[第 13 章](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-multi.html)；本节补的是它们之上的异构集成层：协议边界、权限状态与降级行为。
+
 ### 从仿真到实飞的落差
 
 仿真能验证逻辑，验证不了物理。把这句话拆开，落差集中在四处：传感器噪声与延迟（仿真里是理想模型）、振动与磁干扰（仿真里没有）、执行器响应与饱和（仿真里是理想模型）、以及操作流程本身——它只有在现场才会被真正练到。
@@ -1363,7 +1384,7 @@ make px4_sitl_sih sihsim_quadx
 > 一次只改一个变量，改完立刻复飞并保存日志；「能用」和「可靠」之间差的不是参数，而是测试次数与记录。凭感觉一次改五个参数，即使碰巧调好了，你也不知道是哪一下起了作用。
 
 > **依据 / SOURCES**
-> 振动参考判据（30 / 60 m/s²、Clip 对应 16 G）与「`LOG_BITMASK` 设 65535、用 `LOG_FILE_RATEMAX` 控体积」出自 ArduPilot [Measuring Vibration](https://ardupilot.org/copter/docs/common-measuring-vibration.html)；解锁拦截文本与处理出自 [Pre-Arm Safety Checks](https://ardupilot.org/copter/docs/common-prearm-safety-checks.html)；Thrust Loss 与 Yaw Imbalance 告警出自官方 [Thrust Loss and Yaw Imbalance Warnings](https://ardupilot.org/copter/docs/thrust_loss_yaw_imbalance.html)；`ARMING_CHECK` → `ARMING_SKIPCHK` 的改名出自 ArduPilot [参数表](https://ardupilot.org/copter/docs/parameters.html) 与 4.7 发布说明（详见第 07 章的核对记录）。排查表中标「经验」的两行、第 4 节的推进顺序与第 5 节的交付清单是经验总结，不是官方流程；阈值与判据请以自己机型的基线实测为准。
+> 振动参考判据（30 / 60 m/s²、Clip 对应 16 G）与「`LOG_BITMASK` 设 65535、用 `LOG_FILE_RATEMAX` 控体积」出自 ArduPilot [Measuring Vibration](https://ardupilot.org/copter/docs/common-measuring-vibration.html)；解锁拦截文本与处理出自 [Pre-Arm Safety Checks](https://ardupilot.org/copter/docs/common-prearm-safety-checks.html)；Thrust Loss 与 Yaw Imbalance 告警出自官方 [Thrust Loss and Yaw Imbalance Warnings](https://ardupilot.org/copter/docs/thrust_loss_yaw_imbalance.html)；`ARMING_CHECK` → `ARMING_SKIPCHK` 的改名出自 ArduPilot [参数表](https://ardupilot.org/copter/docs/parameters.html) 与 4.7 发布说明（详见第 07 章的核对记录）。排查表中标「经验」的两行、第 4 节的推进顺序与第 5 节的交付清单是经验总结，不是官方流程；阈值与判据请以自己机型的基线实测为准。多机异构一节的 STANAG 4586 四层架构（HCI / CUCS / DLI / VSM）与 LOI 1–5 划分依据公开解读：[STANAG 4586: UAS ground control interoperability standard](https://corvusintell.com/blog/interoperability/stanag-4586-uav-interoperability/)、[有人/无人机协同互操作性研究](https://www.21ic.com/article/895431.html) 与 AEP-84 实施指南摘要；标准正文为受控分发文件，具体条款以最新官方文本为准。MAVLink 指南的独立章节见 [Routing](https://mavlink.io/en/guide/routing.html)、[Redundancy/Message De-duplication](https://mavlink.io/en/guide/redundancy_deduplication.html)、[Packet Loss Calculation](https://mavlink.io/en/guide/packet_loss.html) 与 [Message Signing](https://mavlink.io/en/guide/message_signing.html)。三个通信硬指标、联调测试单与 15%–30% 丢包是经验总结与建议测试条件，不是标准阈值。
 
 ---
 
@@ -1392,7 +1413,7 @@ project-pitfalls.html     14 · 项目实战难点
 assets/css/main.css 深色 HUD 风格样式、响应式布局与设计变量
 assets/js/main.js   页头下拉目录、侧边导航定位、阅读进度、锚点高亮、检查清单本地存储
 assets/js/demos.js  五个 Canvas / SVG 交互演示、HUD 报错表过滤与全站关键字搜索
-assets/js/search-index.js 构建脚本生成的搜索索引（489 条片段）
+assets/js/search-index.js 构建脚本生成的搜索索引（504 条片段）
 assets/img/         本 README 使用的站点与演示截图
 tools/build_search_index.py 搜索索引构建脚本
 ```
@@ -1445,6 +1466,7 @@ https://<用户名>.github.io/Fundamentals-of-UAV-Flight-Control-Technology/
 - 协议与基础理论：[MAVLink · MAV_SEVERITY](https://mavlink.io/en/messages/common.html#MAV_SEVERITY) · [NASA Lift Equation](https://www.grc.nasa.gov/www/k-12/airplane/lifteq.html)
 - 社区线索（结论未直接采用，全部回源码复核）：《史上最全｜ArduPilot 地面站 HUD 报错速查》，低空主理人 · 虎总宝宝，2026-11-24
 - 仿真与实战（ArduPilot）：[SITL Simulator](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html) · [Using SITL for ArduPilot Testing](https://ardupilot.org/dev/docs/using-sitl-for-ardupilot-testing.html) · [RealFlight](https://ardupilot.org/dev/docs/sitl-with-realflight.html) · [X-Plane](https://ardupilot.org/dev/docs/sitl-with-xplane.html) · [JSBSim](https://ardupilot.org/dev/docs/sitl-with-jsbsim.html) · [JSON interface](https://ardupilot.org/dev/docs/sitl-with-JSON.html) · [MATLAB and Simulink](https://ardupilot.org/dev/docs/sitl-with-MATLAB.html) · [Simulink Simulation](https://ardupilot.org/dev/docs/MATLAB-Simulink-Simulation.html) · [Arming the motors](https://ardupilot.org/copter/docs/arming_the_motors.html) · [First Flight with Copter](https://ardupilot.org/copter/docs/flying-arducopter.html) · [Multi-Vehicle Flying](https://ardupilot.org/copter/docs/common-multi-vehicle-flying.html) · [Follow 模式](https://ardupilot.org/copter/docs/follow-mode.html) · [Mission Planner Swarming](https://ardupilot.org/planner/docs/swarming.html) · [MAVProxy Multiple Vehicle Guide](https://ardupilot.org/mavproxy/docs/getting_started/multi.html)
+- 多机异构集成（公开标准与解读）：[STANAG 4586: UAS ground control interoperability standard](https://corvusintell.com/blog/interoperability/stanag-4586-uav-interoperability/) · [有人/无人机协同互操作性研究](https://www.21ic.com/article/895431.html) · [AEP-84 实施指南摘要](https://www.antpedia.com/standard/2059987978.html) · MAVLink [Routing](https://mavlink.io/en/guide/routing.html) · [Redundancy/Message De-duplication](https://mavlink.io/en/guide/redundancy_deduplication.html) · [Packet Loss Calculation](https://mavlink.io/en/guide/packet_loss.html) · [Message Signing](https://mavlink.io/en/guide/message_signing.html)
 - 仿真与实战（PX4 / MathWorks）：PX4 [First Flight Guidelines](https://docs.px4.io/main/en/flying/first_flight_guidelines.html) · [Multi-Vehicle Simulation](https://docs.px4.io/main/en/simulation/multi-vehicle-simulation.html) · [Gazebo (Gz)](https://docs.px4.io/main/en/sim_gazebo_gz/multi_vehicle_simulation.html) · [Gazebo Classic](https://docs.px4.io/main/en/sim_gazebo_classic/multi_vehicle_simulation.html) · [SIH](https://docs.px4.io/main/en/sim_sih/) · MathWorks [UAV Toolbox Support Package for ArduPilot Autopilots](https://www.mathworks.com/help/uav/ardupilot-spkg.html) · [TCP/UDP/IP Toolbox 2.0.6](https://www.mathworks.com/matlabcentral/fileexchange/345-tcp-udp-ip-toolbox-2-0-6)
 
 > [!WARNING] 内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。
