@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>项目实战难点 · 仿真与实战 · 飞控实验室</title>
+  <meta name="description" content="项目实战难点：振动、磁干扰、链路、供电、版本漂移、日志六类工程难点，现象到排查的对照表，从仿真到实飞的落差，以及交付前的收尾动作。" />
+  <meta name="theme-color" content="#0a0f15" />
+  <meta property="og:title" content="项目实战难点 · 仿真与实战 · 飞控实验室" />
+  <meta property="og:description" content="项目实战难点：振动、磁干扰、链路、供电、版本漂移、日志六类工程难点，现象到排查的对照表，从仿真到实飞的落差，以及交付前的收尾动作。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="飞控实验室，回到首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+            <circle cx="14" cy="14" r="5.5" />
+            <circle cx="34" cy="14" r="5.5" />
+            <circle cx="14" cy="34" r="5.5" />
+            <circle cx="34" cy="34" r="5.5" />
+            <circle cx="24" cy="24" r="3" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>飞控实验室</strong>
+          <small>FLIGHTCORE LAB</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页头导航">
+        <div class="nav-item has-menu">
+          <button class="nav-menu-btn" id="foundationsBtn" type="button" aria-expanded="false" aria-controls="foundationsMenu" aria-haspopup="true">
+            学科基础
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="foundationsMenu" hidden>
+            <a class="nav-menu-link" href="foundations.html">学科基础 · 总览</a>
+            <a class="nav-menu-link" href="aero.html"><span>01</span>空气动力学</a>
+            <a class="nav-menu-link" href="control.html"><span>02</span>无人机控制</a>
+            <a class="nav-menu-link" href="fusion.html"><span>03</span>多源数据融合</a>
+            <a class="nav-menu-link" href="math.html"><span>04</span>线性代数</a>
+            <a class="nav-menu-link" href="signals.html"><span>05</span>信号与系统</a>
+          </div>
+        </div>
+        <a href="frameworks.html">开源飞控框架</a>
+        <a href="gcs.html">地面站与调试</a>
+        <div class="nav-item has-menu is-current">
+          <button class="nav-menu-btn" id="simBtn" type="button" aria-expanded="false" aria-controls="simMenu" aria-haspopup="true">
+            仿真与实战
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="simMenu" hidden>
+            <a class="nav-menu-link" href="simulation.html">仿真与实战 · 总览</a>
+            <a class="nav-menu-link" href="real-flight-single.html"><span>09</span>单机实飞</a>
+            <a class="nav-menu-link" href="real-flight-multi.html"><span>10</span>多机实飞</a>
+            <a class="nav-menu-link" href="sitl-single.html"><span>11</span>SITL 仿真-单机</a>
+            <a class="nav-menu-link" href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a>
+            <a class="nav-menu-link" href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a>
+            <a class="nav-menu-link" href="project-pitfalls.html" aria-current="page"><span>14</span>项目实战难点</a>
+          </div>
+        </div>
+        <a class="top-nav-cta" href="checklist.html">起飞检查</a>
+      </nav>
+      <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="siteSearch" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="search-open-text">搜索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
+        目录
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端目录" hidden>
+      <p class="mobile-nav-label">总览</p>
+      <a href="index.html#overview"><span>00</span>系统总览</a>
+      <p class="mobile-nav-label">学科基础</p>
+      <a href="foundations.html"><span>1–5</span>学科基础 · 总览</a>
+      <a href="aero.html"><span>01</span>空气动力学</a>
+      <a href="control.html"><span>02</span>无人机控制</a>
+      <a href="fusion.html"><span>03</span>多源数据融合</a>
+      <a href="math.html"><span>04</span>线性代数</a>
+      <a href="signals.html"><span>05</span>信号与系统</a>
+      <p class="mobile-nav-label">其他页面</p>
+      <a href="frameworks.html"><span>06</span>开源飞控框架</a>
+      <a href="gcs.html"><span>07</span>地面站与调试</a>
+      <a href="checklist.html"><span>08</span>起飞检查清单</a>
+      <p class="mobile-nav-label">仿真与实战</p>
+      <a href="simulation.html"><span>09–14</span>仿真与实战 · 总览</a>
+      <a href="real-flight-single.html"><span>09</span>单机实飞</a>
+      <a href="real-flight-multi.html"><span>10</span>多机实飞</a>
+      <a href="sitl-single.html"><span>11</span>SITL 仿真-单机</a>
+      <a href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a>
+      <a href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a>
+      <a href="project-pitfalls.html" class="is-current" aria-current="page"><span>14</span>项目实战难点</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="side-nav" aria-label="章节目录">
+      <div class="side-nav-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span aria-hidden="true">/</span><a href="simulation.html">仿真与实战</a>
+            <span aria-hidden="true">/</span><span aria-current="page">项目实战难点</span>
+          </nav>
+        <p class="side-label">ON THIS PAGE / 本页</p>
+        <div class="side-group">
+          <p class="side-group-label">本章目录</p>
+          <a class="side-link side-sub" href="#pitfalls-s2"><span class="side-num">01</span>工程难点地图</a>
+          <a class="side-link side-sub" href="#pitfalls-s9"><span class="side-num">02</span>现象 → 先查什么</a>
+          <a class="side-link side-sub" href="#pitfalls-s10"><span class="side-num">03</span>从仿真到实飞的落差</a>
+          <a class="side-link side-sub" href="#pitfalls-s11"><span class="side-num">04</span>交付前的最后一公里</a>
+          <a class="side-link side-sub" href="#pitfalls-s17"><span class="side-num">05</span>排障顺序：先读文本，再动参数</a>
+        </div>
+        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <div class="side-group">
+          <p class="side-group-label">总览</p>
+          <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">学科基础</p>
+          <a class="side-link" href="foundations.html"><span class="side-num">1–5</span>学科基础 · 总览</a>
+          <a class="side-link" href="aero.html"><span class="side-num">01</span>空气动力学</a>
+          <a class="side-link" href="control.html"><span class="side-num">02</span>无人机控制</a>
+          <a class="side-link" href="fusion.html"><span class="side-num">03</span>多源数据融合</a>
+          <a class="side-link" href="math.html"><span class="side-num">04</span>线性代数</a>
+          <a class="side-link" href="signals.html"><span class="side-num">05</span>信号与系统</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">其他页面</p>
+          <a class="side-link" href="frameworks.html"><span class="side-num">06</span>开源飞控框架</a>
+          <a class="side-link" href="gcs.html"><span class="side-num">07</span>地面站与调试</a>
+          <a class="side-link" href="checklist.html"><span class="side-num">08</span>起飞检查清单</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">仿真与实战</p>
+          <a class="side-link" href="simulation.html"><span class="side-num">09–14</span>仿真与实战 · 总览</a>
+          <a class="side-link" href="real-flight-single.html"><span class="side-num">09</span>单机实飞</a>
+          <a class="side-link" href="real-flight-multi.html"><span class="side-num">10</span>多机实飞</a>
+          <a class="side-link" href="sitl-single.html"><span class="side-num">11</span>SITL 仿真-单机</a>
+          <a class="side-link" href="simulink-single.html"><span class="side-num">12</span>Simulink 仿真-单机</a>
+          <a class="side-link" href="sitl-multi.html"><span class="side-num">13</span>SITL 仿真-多机</a>
+          <a class="side-link is-current" href="project-pitfalls.html" aria-current="page"><span class="side-num">14</span>项目实战难点</a>
+        </div>
+        <div class="side-foot">
+          <p>5 学科 · 4 固件 · 6 实战 · 5 交互实验</p>
+          <p class="side-version">KNOWLEDGE BASE · 2026.12</p>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="content-section" id="pitfalls">
+        <header class="section-head reveal">
+          <p class="section-index">14 / PROJECT PITFALLS</p>
+          <h1 id="pitfalls-s1">项目实战难点：真正拖慢项目的，往往不是算法</h1>
+          <p class="section-lead" id="pitfalls-b1">把前面各章放进一个真实项目，最先出问题的几乎从来不是 PID：振动、磁干扰、供电、链路、版本漂移、日志——这些「工程杂事」才决定项目能不能按期飞起来。这一页把它们整理成一张难点地图、一张排查表和一套交付前的收尾动作。</p>
+        </header>
+
+        <h3 class="sub-head reveal" id="pitfalls-s2">工程难点地图</h3>
+        <p class="reveal" id="pitfalls-b2">按「出问题的频率 × 排查的难度」来分，项目里最常见的难点可以归成六类。它们大多不在飞控代码里，却都会以「飞控表现不对」的形式出现。</p>
+        <div class="grid-3 reveal">
+          <article class="card">
+            <span class="card-tag">VIBRATION</span>
+            <h4 id="pitfalls-s3">振动与机械</h4>
+            <p id="pitfalls-b3">振动直接进入加速度计和陀螺，把滤波和姿态估计一起带坏。先处理机架刚度、桨的平衡与飞控减震，再谈调参。ArduPilot 的参考判据：振动低于 30 m/s² 通常可接受，超过 60 几乎一定影响定高与定点，削顶（Clip）对应 16 G。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">COMPASS</span>
+            <h4 id="pitfalls-s4">磁干扰与罗盘</h4>
+            <p id="pitfalls-b4">电源线、电调、图传与金属件都会让罗盘偏移变大。<code>Compass offsets too high</code> 反复出现时，先移动罗盘找干扰源，而不是一遍遍重新校准。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">FAILSAFE</span>
+            <h4 id="pitfalls-s5">链路与失控保护</h4>
+            <p id="pitfalls-b5">遥控链路、数传、图传各走各的频段；失效保护必须在地面站里逐项验证——别相信默认值，也别只凭遥控器屏幕上的信号条。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">POWER</span>
+            <h4 id="pitfalls-s6">供电与电池</h4>
+            <p id="pitfalls-b6">电压跌落、虚焊、BEC 过载是最常见的「莫名其妙掉下来」。记录悬停时的电压—电流基线，给每块电池建档。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">VERSIONING</span>
+            <h4 id="pitfalls-s7">版本漂移</h4>
+            <p id="pitfalls-b7">固件、地面站、参数三者的版本要对得上。4.7.0 起 <code>ARMING_CHECK</code> 改名为 <code>ARMING_SKIPCHK</code> 且语义取反，就是最典型的一例：升级前备份参数，升级后逐项核对。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">LOGS</span>
+            <h4 id="pitfalls-s8">日志与复盘</h4>
+            <p id="pitfalls-b8">没有日志的试飞等于没飞。<code>LOG_BITMASK</code> 别省，每次试飞后看振动、角速率跟踪、EKF 新息与电压，把结论写进项目记录。</p>
+          </article>
+        </div>
+
+        <h3 class="sub-head reveal" id="pitfalls-s9">现象 → 先查什么</h3>
+        <p class="reveal" id="pitfalls-b9">下表把常见现象、可能原因、第一步动作和依据类型放在一起。写「官方文档」的行有对应页面支撑；写「经验」的行是排查方向，不是可引用的阈值。</p>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">常见现象、可能原因与第一步排查动作</caption>
+            <thead>
+              <tr id="pitfalls-b10"><th scope="col">现象</th><th scope="col">可能原因</th><th scope="col">先做什么</th><th scope="col">依据</th></tr>
+            </thead>
+            <tbody>
+              <tr id="pitfalls-b11"><td>悬停高频抖动、电机发烫</td><td>振动大、D 偏高、滤波不足</td><td>先看振动日志与频谱，再决定动滤波还是动 PID</td><td>官方文档（Measuring Vibration）</td></tr>
+              <tr id="pitfalls-b12"><td>定高时高度乱跳</td><td>振动或气流干扰气压计；GPS 水平精度差</td><td>看振动与 EKF 新息；检查气压计的安装与遮挡</td><td>经验</td></tr>
+              <tr id="pitfalls-b13"><td>解锁被拒：<code>AHRS: waiting for home</code></td><td>GPS 未定位，没有 Home 点</td><td>到室外开阔处等星，排查射频干扰源</td><td>官方文档（Pre-Arm）</td></tr>
+              <tr id="pitfalls-b14"><td>解锁被拒：<code>Compass offsets too high</code></td><td>罗盘受到磁干扰</td><td>先找干扰源、移动或旋转飞控，再重新校准</td><td>官方文档（Pre-Arm）</td></tr>
+              <tr id="pitfalls-b15"><td><code>Thrust Loss</code> 或 <code>Yaw Imbalance</code> 告警</td><td>某个电机、桨或电调出力不足</td><td>落地检查对应电机、桨向与电调温度</td><td>官方文档（Thrust Loss and Yaw Imbalance Warnings）</td></tr>
+              <tr id="pitfalls-b16"><td>升级后找不到某个参数</td><td>版本漂移：参数改名且取反语义（<code>ARMING_CHECK</code> → <code>ARMING_SKIPCHK</code>）</td><td>对照该版本完整参数表与发布说明</td><td>官方文档（参数表）</td></tr>
+              <tr id="pitfalls-b17"><td>仿真一切正常，实飞就出问题</td><td>仿真里没有振动、磁干扰与气流</td><td>把仿真当逻辑验证，实飞按起飞检查清单逐步放开</td><td>经验</td></tr>
+              <tr id="pitfalls-b18"><td>换块电池就低压报警或提前降落</td><td>电池老化，或门槛参数与实际电池不符</td><td>核对 <code>BATT_ARM_VOLT</code> 等门槛与电池档案</td><td>官方文档（Pre-Arm）+ 经验</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-head reveal" id="pitfalls-s10">从仿真到实飞的落差</h3>
+        <p class="reveal" id="pitfalls-b19">仿真能验证逻辑，验证不了物理。把这句话拆开，落差集中在四处：传感器噪声与延迟（仿真里是理想模型）、振动与磁干扰（仿真里没有）、执行器响应与饱和（仿真里是理想模型）、以及操作流程本身——它只有在现场才会被真正练到。</p>
+        <p class="reveal" id="pitfalls-b20">所以合理的推进顺序是：SITL 里把流程跑熟 → 实机不装桨做电机测试 → 低空悬停确认振动与姿态 → 再逐项放开高度与模式。跳过前面任何一步直接「上真机看看」，省下的时间通常会在排障时成倍还回去——这条是经验判断。</p>
+        <div class="heuristic-row reveal">
+          <span class="heuristic-label">经验判断 / 非文档结论</span>
+          <span>仿真验证逻辑</span>
+          <span>实飞验证物理</span>
+          <span>一次只改一个变量</span>
+          <span>每次试飞必看日志</span>
+        </div>
+
+        <h3 class="sub-head reveal" id="pitfalls-s11">交付前的最后一公里</h3>
+        <p class="reveal" id="pitfalls-b21">项目能不能顺利交接，往往取决于「最后一个飞手不在场时，别人能不能复现你的结果」。官方没有「交付清单」，下面是经验总结出的最小集合：</p>
+        <ol class="step-list reveal">
+          <li id="pitfalls-b22"><span class="step-num">1</span><div><h4 id="pitfalls-s12">导出并标注参数</h4><p id="pitfalls-b23">导出完整参数文件，文件名里带上固件版本、机架编号和日期；不要用 final、final2 这样的名字。</p></div></li>
+          <li id="pitfalls-b24"><span class="step-num">2</span><div><h4 id="pitfalls-s13">备份日志</h4><p id="pitfalls-b25">每次试飞的 DataFlash（.bin）或 ULog（.ulg）与当次参数一起归档，作为下一轮对比的基线。</p></div></li>
+          <li id="pitfalls-b26"><span class="step-num">3</span><div><h4 id="pitfalls-s14">固化检查清单</h4><p id="pitfalls-b27">把本项目的特殊项（桨型、电池、链路与空域许可）补进<a href="checklist.html">起飞检查清单</a>，逐项勾选，而不是靠记忆。</p></div></li>
+          <li id="pitfalls-b28"><span class="step-num">4</span><div><h4 id="pitfalls-s15">版本管理</h4><p id="pitfalls-b29">固件版本、地面站版本、参数文件三者写进同一份项目记录；升级前备份参数，升级后对照参数表逐项核对。</p></div></li>
+          <li id="pitfalls-b30"><span class="step-num">5</span><div><h4 id="pitfalls-s16">记录「为什么」</h4><p id="pitfalls-b31">每个改过的参数后面写一句为什么这样设。下一个接手的人（或三个月后的你自己）才看得懂。</p></div></li>
+        </ol>
+
+        <h3 class="sub-head reveal" id="pitfalls-s17">排障顺序：先读文本，再动参数</h3>
+        <p class="reveal" id="pitfalls-b32">飞控给出的报错文本是它「想说」的结论，日志是它「看到」的事实。排障的顺序应该是：先看 HUD 报错原文与日志 → 再查官方文档与参数表 → 最后才动参数。<a href="gcs.html">第 07 章</a>的 HUD 报错速查就是为第一步准备的，<a href="checklist.html">起飞检查清单</a>则负责把结论固化成动作。</p>
+        <div class="callout reveal">
+          <span class="callout-label">经验判断 / RULE OF THUMB</span>
+          <p id="pitfalls-b33">一次只改一个变量，改完立刻复飞并保存日志；「能用」和「可靠」之间差的不是参数，而是测试次数与记录。凭感觉一次改五个参数，即使碰巧调好了，你也不知道是哪一下起了作用。</p>
+        </div>
+
+        <div class="refs reveal">
+          <span class="refs-label">依据 / SOURCES</span>
+          振动参考判据（30 / 60 m/s²、Clip 对应 16 G）与「<code>LOG_BITMASK</code> 设 65535、用 <code>LOG_FILE_RATEMAX</code> 控体积」出自 ArduPilot <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" target="_blank" rel="noopener">Measuring Vibration</a>；解锁拦截文本与处理出自 <a href="https://ardupilot.org/copter/docs/common-prearm-safety-checks.html" target="_blank" rel="noopener">Pre-Arm Safety Checks</a>；Thrust Loss 与 Yaw Imbalance 告警出自官方 <a href="https://ardupilot.org/copter/docs/thrust_loss_yaw_imbalance.html" target="_blank" rel="noopener">Thrust Loss and Yaw Imbalance Warnings</a>；<code>ARMING_CHECK</code> → <code>ARMING_SKIPCHK</code> 的改名出自 ArduPilot <a href="https://ardupilot.org/copter/docs/parameters.html" target="_blank" rel="noopener">参数表</a> 与 4.7 发布说明（详见第 07 章的核对记录）。排查表中标「经验」的两行、第 4 节的推进顺序与第 5 节的交付清单是经验总结，不是官方流程；阈值与判据请以自己机型的基线实测为准。
+        </div>
+      </section>
+
+        <nav class="pager is-single" aria-label="章节翻页">
+          <a class="pager-link pager-prev" href="sitl-multi.html"><span>← 上一页</span><strong>13 · SITL 仿真-多机</strong></a>
+        </nav>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+                <circle cx="14" cy="14" r="5.5" />
+                <circle cx="34" cy="14" r="5.5" />
+                <circle cx="14" cy="34" r="5.5" />
+                <circle cx="34" cy="34" r="5.5" />
+                <circle cx="24" cy="24" r="3" />
+              </g>
+            </svg>
+            <div>
+              <strong>飞控实验室 · FLIGHTCORE LAB</strong>
+              <p>面向开发者与飞手的无人机飞控知识库。</p>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="官方资料链接">
+            <div>
+              <p>固件与文档</p>
+              <a href="https://docs.px4.io/" target="_blank" rel="noopener">PX4</a>
+              <a href="https://ardupilot.org/" target="_blank" rel="noopener">ArduPilot</a>
+              <a href="https://betaflight.com/" target="_blank" rel="noopener">Betaflight</a>
+              <a href="https://github.com/iNavFlight/inav" target="_blank" rel="noopener">iNAV</a>
+            </div>
+            <div>
+              <p>工具与协议</p>
+              <a href="http://qgroundcontrol.com/" target="_blank" rel="noopener">QGroundControl</a>
+              <a href="https://ardupilot.org/planner/" target="_blank" rel="noopener">Mission Planner</a>
+              <a href="https://review.px4.io/" target="_blank" rel="noopener">Flight Review</a>
+              <a href="https://mavlink.io/" target="_blank" rel="noopener">MAVLink</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-note">内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。</p>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> FLIGHTCORE LAB</span>
+          <span>BUILT FOR MAKERS · FLY RESPONSIBLY</span>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <div class="search-layer" id="siteSearch" role="dialog" aria-modal="true" aria-label="站内关键字搜索" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel">
+      <div class="search-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索全站：EKF variance、ARMING_CHECK、振动、PID…"
+               role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list"
+               aria-label="搜索关键字" />
+        <button class="search-close" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+      </div>
+      <p class="search-meta" id="searchMeta">输入关键字；多个词用空格分隔，全部命中才显示。</p>
+      <div class="search-suggest" id="searchSuggest" hidden></div>
+      <ul class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></ul>
+    </div>
+  </div>
+
+  <script src="assets/js/search-index.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

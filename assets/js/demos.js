@@ -1332,7 +1332,7 @@
         meta.textContent = '输入关键字；多个词用空格分隔，全部命中才显示。';
         suggest.hidden = false;
         suggest.textContent = '';
-        ['EKF variance', 'ARMING_CHECK', '振动', 'PID', 'GPS Rescue', 'MAV_SEVERITY'].forEach((word) => {
+        ['EKF variance', 'ARMING_CHECK', '振动', 'PID', 'GPS Rescue', 'MAV_SEVERITY', 'SITL'].forEach((word) => {
           const chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'search-chip';

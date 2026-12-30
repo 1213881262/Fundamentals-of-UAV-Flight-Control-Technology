@@ -2,13 +2,13 @@
 
 [![纯静态](https://img.shields.io/badge/%E7%BA%AF%E9%9D%99%E6%80%81-HTML%20%2B%20JS-4fe3c1?style=flat-square)](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/)
 [![无框架](https://img.shields.io/badge/%E6%97%A0%E6%A1%86%E6%9E%B6-zero%20dependency-8ab4f8?style=flat-square)](#%E7%AB%99%E7%82%B9%E5%BD%A2%E6%80%81%E4%B8%8E%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84)
-[![9 个章节](https://img.shields.io/badge/9%20%E4%B8%AA%E7%AB%A0%E8%8A%82-00%20%E2%86%92%2008-dfb06a?style=flat-square)](#%E7%9B%AE%E5%BD%95)
-[![10 个页面](https://img.shields.io/badge/10%20%E4%B8%AA%E9%A1%B5%E9%9D%A2-%E4%B8%A4%E7%BA%A7%E7%9B%AE%E5%BD%95-4fe3c1?style=flat-square)](#%E7%AB%99%E7%82%B9%E5%BD%A2%E6%80%81%E4%B8%8E%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84)
+[![15 个章节](https://img.shields.io/badge/15%20%E4%B8%AA%E7%AB%A0%E8%8A%82-00%20%E2%86%92%2014-dfb06a?style=flat-square)](#%E7%9B%AE%E5%BD%95)
+[![17 个页面](https://img.shields.io/badge/17%20%E4%B8%AA%E9%A1%B5%E9%9D%A2-%E4%B8%A4%E7%BA%A7%E7%9B%AE%E5%BD%95-4fe3c1?style=flat-square)](#%E7%AB%99%E7%82%B9%E5%BD%A2%E6%80%81%E4%B8%8E%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84)
 [![5 个交互演示](https://img.shields.io/badge/5%20%E4%B8%AA%E4%BA%A4%E4%BA%92%E6%BC%94%E7%A4%BA-canvas%20%2F%20svg-ef7f7a?style=flat-square)](#%E4%BA%A4%E4%BA%92%E6%BC%94%E7%A4%BA%E7%B4%A2%E5%BC%95)
 
 无人机飞控技术与地面站调试知识库：把一架多旋翼，从桨叶气流讲到地面站日志。
 
-**本 README 是站点正文的完整文字版**：站点按两级目录拆成 10 个页面（首页、学科基础总览与 8 个章节页），每一页的章节、表格、公式与提示框都逐条转录在下面。GitHub 会对 README 的 HTML 做净化（sanitize），因此站点里的五个交互演示、深色 HUD 主题、分级导航与页内目录在这里无法运行，只能以文字、图片与公式的形式呈现。**可交互的完整版本请见 GitHub Pages 部署：<https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/>**。
+**本 README 是站点正文的完整文字版**：站点按两级目录拆成 17 个页面（首页、两个目录总览与 14 个章节页），每一页的章节、表格、公式与提示框都逐条转录在下面。GitHub 会对 README 的 HTML 做净化（sanitize），因此站点里的五个交互演示、深色 HUD 主题、分级导航与页内目录在这里无法运行，只能以文字、图片与公式的形式呈现。**可交互的完整版本请见 GitHub Pages 部署：<https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/>**。
 
 ![飞控实验室站点首屏：深色 HUD 风格的姿态仪面板与章节导航](assets/img/site-hero.png)
 
@@ -37,8 +37,16 @@
 | [06](#06--开源飞控框架) | 开源飞控框架 · 四种工程取舍 | PX4、ArduPilot、Betaflight、iNAV 逐个拆解 + 八维度对照表 | [frameworks.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/frameworks.html) |
 | [07](#07--地面站与调试) | 地面站与调试 · 把日志变成判断 | 四大地面站、八步标准流程、PID 调参方法、日志格式对照、**HUD 报错速查（PreArm / Arm 38 条 + 飞行中 9 条，逐条带源码行号）**、故障排查表 | [gcs.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/gcs.html) |
 | [08](#08--起飞检查清单) | 起飞检查清单 · 起飞前 12 项 | 12 项预飞检查（本地存储）、后续学习路线 | [checklist.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/checklist.html) |
+| [09](#09--单机实飞) | 单机实飞 · 把第一次起飞变成可复现的流程 | PX4 首飞五原则、ArduPilot 解锁前检查与常见拦截、解锁 / 上锁动作与自动逻辑、离地后的第一分钟 | [real-flight-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/real-flight-single.html) |
+| [10](#10--多机实飞) | 多机实飞 · 一套地面站，多架飞机 | 设备清单（电台对 / Mesh 电台）、MAV_SYSID 与 NetID 分组、Mission Planner 逐架起飞与手动接管、Follow / Swarming / MAVProxy | [real-flight-multi.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/real-flight-multi.html) |
+| [11](#11--sitl-仿真-单机) | SITL 仿真-单机 · 不接硬件，先把飞控跑起来 | SITL 是什么、**能接哪些仿真器（含对 RealFlight `-Mflightaxis` 的更正）**、端口与数据流、sim_vehicle.py 常用参数、让地面站连上 SITL、日志 / 图表 / 摇杆 | [sitl-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-single.html) |
+| [12](#12--simulink-仿真-单机) | Simulink 仿真-单机 · 让模型和飞控说同一种 JSON | 两种接入方式、TCP/UDP/IP 工具箱与 MATLAB 示例、AP_Conector.slx、JSON 一行一帧与字段表、锁步与 no_lockstep 的空格坑 | [simulink-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/simulink-single.html) |
+| [13](#13--sitl-仿真-多机) | SITL 仿真-多机 · 一条命令拉起一支编队 | ArduPilot Swarming（`--count` / `--auto-offset-line` / `--swarm`）、PX4 四条路线（Gazebo Gz / Gazebo Classic / SIH / FlightGear）、系统 ID 与端口规则 | [sitl-multi.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-multi.html) |
+| [14](#14--项目实战难点) | 项目实战难点 · 真正拖慢项目的，往往不是算法 | 六类工程难点地图、现象 → 先查什么、从仿真到实飞的落差、交付前清单、排障顺序 | [project-pitfalls.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/project-pitfalls.html) |
 
 01–05 五个学科章节归在「学科基础」一级目录下，另有总览页 [foundations.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/foundations.html)：先给出读法建议，再以卡片列出五章的核心问题与入口。
+
+09–14 六个实战章节归在「仿真与实战」一级目录下，另有总览页 [simulation.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/simulation.html)：先给出读法建议，再以六张卡片列出每章的核心问题、主题标签与节数。
 
 ### 交互演示索引
 
@@ -52,9 +60,9 @@
 
 除这五个仿真演示外，[07 · 地面站与调试](#07--地面站与调试) 的 HUD 报错表上还有一个关键字过滤框：输入 `compass`、`HDOP`、`frame class`、`vibration` 等任意片段即实时隐藏不匹配的行，并显示「命中 / 总数」，按 Esc 清空。README 里的表格是其完整静态版本，不含过滤交互。
 
-站点的导航按两级目录组织：一级是**学科基础**（下拉展开 01–05 五个章节页与总览）、**开源飞控框架**、**地面站与调试**，右侧是**起飞检查**；每个页面顶部有面包屑、页内目录（本页有两个以上小标题时）与上一页 / 下一页，移动端换成折叠菜单。旧版单页地址（如 `index.html#gcs`）会自动跳转到对应的新页面锚点。
+站点的导航按两级目录组织：一级是**学科基础**（下拉展开 01–05 五个章节页与总览）、**开源飞控框架**、**地面站与调试**、**仿真与实战**（下拉展开 09–14 六个章节页与总览），右侧是**起飞检查**；每个页面顶部有面包屑、页内目录（本页有两个以上小标题时）与上一页 / 下一页，移动端换成折叠菜单。旧版单页地址（如 `index.html#gcs`）会自动跳转到对应的新页面锚点。
 
-站点另有一个**全站关键字搜索**：点页头右侧的「搜索」按钮，或按 `Ctrl+K`（macOS `⌘K`）或 `/` 唤起。输入即搜，多个词用空格分隔且需全部命中；索引覆盖全部正文页面（首页与学科基础总览由目录卡片与导航进入），每条结果标注「分类 · 主题 / 小标题」，同页结果平滑滚动到目标，跨页结果直接打开对应页面并高亮，↑↓ 选择、Enter 跳转、Esc 关闭，命中词在上下文片段中高亮。索引由 `tools/build_search_index.py` 从页面正文生成、随站点静态加载，不依赖后端或外部服务；README 无法呈现该交互。
+站点另有一个**全站关键字搜索**：点页头右侧的「搜索」按钮，或按 `Ctrl+K`（macOS `⌘K`）或 `/` 唤起。输入即搜，多个词用空格分隔且需全部命中；索引覆盖全部正文页面（首页与两个目录总览由目录卡片与导航进入，共 489 条片段），每条结果标注「分类 · 主题 / 小标题」，同页结果平滑滚动到目标，跨页结果直接打开对应页面并高亮，↑↓ 选择、Enter 跳转、Esc 关闭，命中词在上下文片段中高亮。索引由 `tools/build_search_index.py` 从页面正文生成、随站点静态加载，不依赖后端或外部服务；README 无法呈现该交互。
 
 ---
 
@@ -819,15 +827,552 @@ HUD 上那行红字不是随机文案。ArduPilot 的解锁检查失败文本由
 > **已降级为「典型 / 依配置」：**各固件的主循环与陀螺采样速率、Betaflight 与 iNAV 的状态估计类型——这些数值由板级目标、固件版本和参数决定，不作为结论表述。
 > **已更正：**「Betaflight 无自主导航」→ 实际提供 `GPS Rescue`（`src/main/pg/gps_rescue_multirotor.c:33-50`）；「EKF 报错等级取自 `GCS.h:1444`」→ `GCS_SEND_TEXT` 宏在 `GCS.h:1305-1323`，该文件仅 1326 行，等级枚举定义在 MAVLink 的 `common.xml`；「`ARMING_CHECK` 语义」→ 4.7.0 起参数已改为取反语义的 `ARMING_SKIPCHK`。
 > **仍是经验判断：**第 07 节「常见故障排查」表、第 04 节 PID 调参顺序、气动章节的定性描述（动量理论与叶剖面理论的标准结论）。它们给出的是排查方向而非可引用数值，实际判据请以对应固件源码与官方文档为准。
+> **2026-12-30 新增「仿真与实战」：**新增 09–14 六个章节页与总览页 [simulation.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/simulation.html)，搜索索引从 276 条扩到 489 条。**已更正：**「SITL 能接哪些仿真器」表里 RealFlight 一行原写 `-Mflightaxis`——核对 [RealFlight 页面](https://ardupilot.org/dev/docs/sitl-with-realflight.html) 与 `Tools/autotest/sim_vehicle.py`（Copter-4.6.3：`-M` 是 `--mavlink-gimbal`，覆盖仿真模型的是 `--model`）后，改为 `-f flightaxis:<IP>` 或 Mission Planner 里 Model 选 `flightaxis`；PX4 多机总览页的 SIH「6 种载具」与 SIH 专页的「8 种、仅四旋翼 Stable」不一致，正文按专页标注。**标为经验判断：**第 09 节的现场经验、第 10 节的多机现场经验、第 13 节的多机仿真经验、第 14 节的落差顺序与交付清单。
+
+---
+
+## 仿真与实战 · 总览
+
+**SIMULATION & FIELD / 仿真与实战** · 六章，从电脑里的 SITL 走到真机现场。
+
+读法建议：先在电脑上把 SITL 单机跑通，把解锁、模式、参数和日志都摸熟；再用 Simulink 做外部动力学与控制研究；接着用 SITL 多机预演编队与系统 ID 管理；最后把同一套流程带到单机实飞与多机实飞现场。项目实战难点放在最后一章，但值得在动手之前先读一遍。
+
+总览页 [simulation.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/simulation.html) 以六张卡片列出每章的核心问题、主题标签与节数：
+
+| 编号 | 章节 | 卡片上的主题标签 | 在线页面 |
+| --- | --- | --- | --- |
+| 09 | [单机实飞](#09--单机实飞) | 首飞五原则 · 解锁前检查与常见拦截 · 解锁 / 上锁动作与自动上锁 | [real-flight-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/real-flight-single.html) |
+| 10 | [多机实飞](#10--多机实飞) | 电台对与 Mesh 电台 · MAV_SYSID 与 NetID 分组 · 逐架起飞与手动接管 | [real-flight-multi.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/real-flight-multi.html) |
+| 11 | [SITL 仿真-单机](#11--sitl-仿真-单机) | 能接哪些仿真器 · 端口与数据流 · sim_vehicle.py 常用参数 | [sitl-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-single.html) |
+| 12 | [Simulink 仿真-单机](#12--simulink-仿真-单机) | JSON 行格式与字段 · 锁步与 no_lockstep · TCP/UDP 工具箱与示例 | [simulink-single.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/simulink-single.html) |
+| 13 | [SITL 仿真-多机](#13--sitl-仿真-多机) | Swarming：--count 与偏移线 · PX4 四条多机路线 · 系统 ID 与端口规则 | [sitl-multi.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-multi.html) |
+| 14 | [项目实战难点](#14--项目实战难点) | 六类工程难点 · 现象与排查表 · 从仿真到实飞的落差 | [project-pitfalls.html](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/project-pitfalls.html) |
+
+---
+
+## 09 · 单机实飞
+
+**09 / REAL FLIGHT · SINGLE** · 单机实飞：把第一次起飞变成可复现的流程
+
+首飞能不能顺利，取决于起飞前你检查了多少件小事。这一章把 PX4 的首飞原则、ArduPilot 的解锁前检查与解锁动作串成一条可以直接照着走的流程；第一次低空悬停，只是这条流程的最后一步。
+
+### 首飞前先想清楚五件事
+
+PX4 官方的《First Flight Guidelines》给出五条原则。它们读起来很朴素，但每一条背后都对应一类真实事故，而且不随固件、机型或参数改变。
+
+1. **先了解法规** —— 许多地方对无人机飞行有严格规定：按重量、用途或机型，可能需要执照或许可。起飞前先弄清楚所在地区的飞行法规，该申请的空域提前申请。
+2. **选一块好场地** —— 开阔是第一要求：附近没有高树、山坡或建筑，否则 GNSS 接收会变差；100 米（300 英尺）内没有人；100 米内也没有房子、车辆、水面、玉米地这类「掉下来就不妙」或「掉进去就找不到」的目标。官方特别注明：100 米只是经验值，法规往往有更明确的距离要求，取更严的那个。
+3. **带上一位老手** —— 第一次飞，请一位有经验的人在场：帮你过一遍起飞前检查，出了问题能在第一时间给出判断或接管。
+4. **先做飞行计划** —— 起飞前就想好整条路线，以及飞机在哪里、以什么方式降落。首飞不需要复杂航线，但一定要有明确的起落点。
+5. **把损失控制在最小** —— 全程手动飞、全程保持视距，在没有人也没有障碍物的安全区域内活动。一旦开始失去控制且无法拉回，就在空旷处尽快落地——尽早落地远比让它飞向人群或飞远失联要好。起飞前把遥控器上的紧急开关位置摸熟，官方也建议为此专门配置一个紧急开关。
+
+### 解锁前：飞控到底在拦什么
+
+ArduPilot 在解锁时会把一组安全检查跑一遍。任何一项失败，解锁被拒绝，原因以红色文字显示在地面站 / HUD 上。未解锁期间，失败的检查大约每 30 秒重新播报一次（把 `ARMING_OPTIONS` 的 bit 1 置 1 可以关掉周期播报，只在解锁失败时提示）。红色文字的第一条通常就是当前最主要的原因：先解决它，再尝试解锁看下一条。
+
+官方文档的措辞很重：**绝不关闭解锁检查（`ARMING_SKIPCHK` 不为 0，旧版本中对应的是取反语义的 `ARMING_CHECK`）**，台架测试除外；任何解锁失败，都必须在再次尝试飞行之前解决。下面列出首飞现场最常撞上的六条提示、它们的含义与现场该做的事——更完整的 HUD 报错速查见[地面站与调试](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/gcs.html)一章。
+
+**表：首飞现场最常见的解锁拦截提示与处理**
+
+| 解锁提示 | 意味着什么 | 现场该做什么 |
+| --- | --- | --- |
+| `3D Accel calibration needed` | 加速度计还没有做过校准 | 回到地面站完成六面校准；校准后不要改变飞控的安装方向 |
+| `Compass not calibrated` | 罗盘偏移量为零，或检测到的罗盘数量发生了变化 | 重新做罗盘校准；若反复出现，先检查线缆与新增的磁干扰源 |
+| `Compass offsets too high` | 罗盘偏移参数过大，通常意味着机身磁干扰 | 把罗盘移离金属件后重新校准；或禁用内部罗盘、按需调高 `COMPASS_OFFS_MAX` |
+| `AHRS: waiting for home` | GPS 还没定位，没有 Home 点 | 到室外开阔处等卫星数稳定；确认罗盘与加计已校准，并排除可能干扰 GPS 的射频源 |
+| `Hardware safety switch` | 硬件安全开关还没按下 | 短按飞机上的安全开关（通常在 GPS 模块上）；除非明确知道后果，不要设置 `BRD_SAFETY_DEFLT=0` |
+| `Battery below minimum arming voltage` | 电池电压低于 `BATT_ARM_VOLT` 设定的门槛 | 换一块满电电池；或按所用电池修正门槛与监测参数 |
+
+还有一条容易忽略的环境类检查：`ARMING_NEED_LOC=1`（「Need location」）启用后，没有有效定位就无法解锁。官方建议需要 RTL、Loiter 等依赖位置的模式时把它打开——否则飞控允许你在没有 GPS 定位时解锁，那些模式也就无从谈起。
+
+### 解锁与上锁：动作、自动逻辑与例外
+
+ArduPilot 多旋翼在默认配置下用遥控器摇杆解锁。官方步骤本身就是一份逐项检查表：
+
+1. **打开遥控器，再接电池** —— 先打开遥控器，然后接上 LiPo 电池。红蓝灯会闪烁几秒，此时陀螺正在校准——不要移动飞机。
+2. **等解锁前检查跑完** —— 检查自动进行；若有问题，LED 闪黄，失败原因显示在地面站上。回到上一节，把拦截项逐条处理掉。
+3. **确认飞行模式开关在安全模式** —— 拨到 Stabilize、ACRO、AltHold、Loiter 或 PosHold 之一。这是首飞该用的手动 / 自稳模式。
+4. **按安全开关** —— 如果飞控带硬件安全开关，按住直到指示灯常亮。
+5. **要用自主模式，先等 GPS 锁定** —— 计划使用 Loiter、RTL、Auto 等自主模式时，先切到 Loiter 或 PosHold，等 LED 闪绿，表示 GPS 已锁定。
+6. **解锁** —— 油门收到最低、方向舵打最右，保持 5 秒。解锁后 LED 常亮，桨开始转动。注意方向舵不要打右超过 15 秒，否则会触发 AutoTrim。
+7. **推油门起飞** —— 缓慢推油门离地，进入下一节。
+
+两条自动逻辑要记住：在 Stabilize、ACRO、AltHold、Loiter、PosHold 任一模式下，油门停留在最低位 15 秒，飞机会自动上锁；主动上锁的动作则是油门最低、方向舵打左保持 2 秒。如果遥控器上配置了解锁 / 上锁开关（`RCx_OPTION` 设为 153、154 或 160 解锁，设为 81、153 或 154 上锁），也可以一键完成。
+
+并不是所有模式都允许解锁。AUTO 默认拒绝解锁（除非 `AUTO_OPTIONS` bit 0 置位「Allow arming in mode」）；AUTOTUNE、BRAKE、CIRCLE、FLIP、LAND、RTL、SMARTRTL、SYSID、AVOIDADSB、FOLLOW 同样不允许。GUIDED 是个例外：在地面站发 MAVLink 的 `DO_ARM/DISARM` 命令、用 Lua 脚本，或在 `GUID_OPTIONS` 开启后使用辅助开关，都可以解锁。
+
+### 离地后的第一分钟
+
+首飞的目标不是飞得漂亮，而是把系统在真实环境里验证一遍。离地一米左右稳住，悬停几秒，同时看三件事：有没有明显的高频抖动或异响（振动与机械）；松杆后有没有持续往一个方向漂（重心、罗盘或校准）；姿态是否跟手（飞控方向与电机顺序）。任何一项不对，立刻落地、上锁，回地面站看日志——而不是升高了再试。
+
+首飞也应该有计划地「浅尝辄止」：先自稳悬停，再小幅平移；GPS 锁定良好时切一次 Loiter 看定点和返航方向；确认一切正常就主动降落，不要因为「感觉不错」就把电池飞到低电量。第一次飞行的价值在于拿到一份干净的日志和一条可信的基线。
+
+### 首飞之后：按官方路线图继续
+
+落地、上锁、拔电池之后，ArduPilot 的 *First Flight* 文档给出了一串后续步骤，它们就是首飞成功后的路线图：解锁前检查、解锁与上锁、起飞前清单、给新手的离地建议（Getting Off the Ground）、起飞油门斜率、调参（Tuning）、测量振动、设置悬停油门、Save Trim 与 AutoTrim、推力损失与偏航失衡告警、室内飞行、花式飞行。按这个顺序逐项去做，比一次性追求「调好」可靠得多。
+
+> [!TIP] 现场经验 / FIELD NOTES
+>
+> 几条不在官方文档里、却能显著降低首飞损失的习惯：首飞不带云台与贵重载荷；电池留出足够余量，降落用掉的不只是悬停时间；起飞点选在下风向，让意外漂移远离人和道路；上电前先确认遥控器摇杆通道方向与模式开关位置；老手的手放在遥控器模式开关附近，而不是等失控了再递遥控器。这些是经验判断，不是文档结论——但它们与「把损失控制在最小」是同一条原则。
+
+> **依据 / SOURCES**
+> 首飞五条原则出自 PX4 官方文档 [First Flight Guidelines](https://docs.px4.io/main/en/flying/first_flight_guidelines.html)；100 米为官方标注的经验值（rule of thumb），并注明法规可能另有距离要求。解锁步骤、5 秒解锁动作、方向舵超过 15 秒触发 AutoTrim、油门最低 15 秒自动上锁、2 秒上锁动作、不允许解锁的模式表、`ARMING_NEED_LOC` 与 `RCx_OPTION` 开关值，出自 ArduPilot [Arming the motors](https://ardupilot.org/copter/docs/arming_the_motors.html)；解锁拦截文本与处理方式出自 [Pre-Arm Safety Checks](https://ardupilot.org/copter/docs/common-prearm-safety-checks.html)（表中加计、罗盘、安全开关、电池四类条目均为该页原文）；「绝不关闭解锁检查」是对官方警告的转述（`ARMING_SKIPCHK` 为当前参数名，4.7.0 之前为 `ARMING_CHECK`）；周期播报约 30 秒与 `ARMING_OPTIONS` bit 1 出自同页。首飞之后的步骤列表出自 ArduPilot [First Flight with Copter](https://ardupilot.org/copter/docs/flying-arducopter.html) 的目录。「现场经验」卡片内为经验判断，非文档结论。
+
+---
+
+## 10 · 多机实飞
+
+**10 / REAL FLIGHT · MULTI** · 多机实飞：一套地面站，多架飞机
+
+多机实飞和单机实飞在飞控层面没有区别，难点全部在「管理」：谁是谁、谁的链路是谁的、谁先飞。只要系统 ID 和链路分组没做好，后面每一步都会踩坑。
+
+### 设备清单：一套系统要准备什么
+
+ArduPilot 官方的「Multi-Vehicle Flying」先列设备。和单机相比，多出来的只有三类东西：能让每架飞机各连各的遥测链路、能同时显示和控制多架飞机的多机地面站，以及每架飞机自己的遥控器。
+
+**表：多机实飞的设备清单与两种遥测链路方案**
+
+| 类别 | 方案 | 说明 |
+| --- | --- | --- |
+| 遥测链路 · 多对独立电台 | 每架飞机一条数传链路，按「对数」准备（例如两倍于飞机数量的电台，一发一收为一对）；每对电台占用地面站一个 USB 口，数量多时用一个 USB HUB 扩展 | 配置最直观，链路彼此物理隔离 |
+| 遥测链路 · Mesh 组网电台 | DroneBridge（ESP32）、RFD900 等支持 Mesh 组网的电台：每架飞机一个节点，地面站电脑再加一个节点 | 多机共用一张网络，节点更少 |
+| 地面站 | 支持同时显示与控制多架飞机的 GCS，例如 Mission Planner、QGroundControl | 下文以 Mission Planner 为例 |
+| 遥控器 | 每架飞机一个 | 手动接管靠它 |
+
+### 地面准备：先让每架飞机「有名有姓」
+
+官方文档的 Pre-Flight Setup 只有五步，核心是两件事：给每架飞机一个唯一的系统 ID，给每条链路一个唯一的信道。
+
+1. **设置唯一的 MAV_SYSID** —— 逐架连接飞控，把 `MAV_SYSID` 设为互不相同的值：第一架 1、第二架 2，以此类推。系统 ID 是地面站区分飞机的唯一凭据。
+2. **为每对 SiK 电台设置唯一 NetID** —— 第一对电台的 `NetID` 设为 23，第二对设为 24……同一个 NetID 的电台会互相通信，不同 NetID 才彼此隔离。
+3. **每对电台一端接飞机，一端接地面站电脑** —— 按「对」逐一接好；地面站一侧的 USB 口不够就用 USB HUB。
+4. **在 Mission Planner 中连接每一路** —— 在 Connect 按钮左侧点鼠标右键，选「Connection Options」，勾选每个遥测电台所在的 COM 口，然后点 Connect。
+5. **确认所有飞机都出现在地图上** —— 并在连接下拉框中各自可选。如果链路偏忙，可把每架飞机的遥测数据速率调低，减轻网络流量。
+
+### 起飞、切机与手动接管
+
+多机时，Mission Planner 用「连接下拉框」决定当前显示和控制的是哪一架飞机；所谓切机，就是切换这个下拉框。官方给出的 Copter 最小测试流程只有五步，每一步都只作用于当前选中的那一架：
+
+1. **逐架切到 GUIDED** —— 每架飞机都要切到 GUIDED 模式，才会接受地面站发出的位置指令。
+2. **逐架起飞** —— 在地图上点右键，选「Takeoff」，输入 2 m。一次只起飞一架。
+3. **Fly to Here** —— 先选中目标飞机的连接，再在地图上右键选「Fly to Here」，把它移到目标点。
+4. **用 Land 或 RTL 结束** —— 把每架飞机的模式改为 Land 或 RTL，让飞机自己降落或返航。
+5. **手动接管** —— 随时用这架飞机自己的遥控器切到 AltHold、Loiter 等手动模式，重新拿回控制权——这就是每架都要配遥控器的原因。
+
+使用 QGroundControl 时逻辑相同：多机场景下用下拉框选择当前「焦点」飞机（in focus），之后的指令只作用于它。
+
+### 进阶：Follow 模式、Swarming 与 MAVProxy
+
+官方多机页面指向两个延伸方向：Mission Planner 的 [Swarming](https://ardupilot.org/planner/docs/swarming.html)（把任务分发给多架飞机）与 [Follow 模式](https://ardupilot.org/copter/docs/follow-mode.html)（飞机跟随地面目标）；命令行一侧则由 [MAVProxy 的 Multiple Vehicle Guide](https://ardupilot.org/mavproxy/docs/getting_started/multi.html) 覆盖。它们都适合在 SITL 里先演练——第 13 章的 [SITL 多机](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/sitl-multi.html)就是实飞前最好的排练场。
+
+### 多机现场经验
+
+官方文档给的是最小可用流程。实飞现场还有几条经验，能显著减少「互相干扰」和「分不清谁是谁」：
+
+> **经验判断 / 非文档结论**：起飞一架、悬停确认，再上下一架 · 空域分层：不同高度或水平间隔 · 提前做数传拉距与信道规划 · 每架电池单独记录，先落低电量的 · 事先排好「谁先落」的顺序
+
+这五条都可以在 SITL 多机里先走一遍流程：系统 ID 分配、连接顺序、逐架起飞与降落。仿真里跑顺了，现场才只需要对付风。
+
+> **依据 / SOURCES**
+> 设备清单、Pre-Flight Setup 五步、Mission Planner 的连接选项与连接下拉框、Copter 的 GUIDED / Takeoff（2 m）/ Fly to Here / Land·RTL / 手动接管流程，均出自 ArduPilot 官方 [Multi-Vehicle Flying](https://ardupilot.org/copter/docs/common-multi-vehicle-flying.html) 页面（该页同时注明其示例已被 50 架编队演示大幅超越）；[Follow 模式](https://ardupilot.org/copter/docs/follow-mode.html)、[Mission Planner Swarming](https://ardupilot.org/planner/docs/swarming.html) 与 [MAVProxy Multiple Vehicle Guide](https://ardupilot.org/mavproxy/docs/getting_started/multi.html) 为该页指向的延伸资料。QGroundControl 用下拉框切换「焦点」飞机的说法，来自 PX4 [Multi-Vehicle Simulation](https://docs.px4.io/main/en/simulation/multi-vehicle-simulation.html) 文档中对 QGroundControl 行为的描述。「现场经验」一行是经验判断，不是文档结论。
+
+---
+
+## 11 · SITL 仿真-单机
+
+**11 / SITL · SINGLE** · SITL 仿真-单机：不接硬件，先把飞控跑起来
+
+SITL（Software In The Loop）把飞控固件用普通的 C++ 编译器编译成电脑上的原生程序，配上内置的物理模型，就能像真机一样解锁、切模式、跑任务。这一章先回答「SITL 能接哪些仿真器」，再讲清端口和启动命令。
+
+### SITL 是什么：把飞控编译成电脑上的程序
+
+SITL 用普通的 C++ 编译器把 ArduPilot 代码构建成一个原生可执行文件，不需要任何硬件，就能在电脑上运行 Plane、Copter 或 Rover。传感器数据来自飞行动力学模型：ArduPilot 为每种载具内置了物理模型，所以大多数情况下不需要另起一个仿真器进程。也可以换成外部物理模型——JSBSim，或走 JSON 接口的 Gazebo、Webots 与自写脚本；FlightGear 则只用来「显示」飞机，不参与物理计算。
+
+对开发者来说，SITL 的最大好处是桌面那一整套工具链——交互式调试器、静态分析、动态分析——都能直接用在飞控代码上，不必先烧到飞控板再说。
+
+### SITL 能接哪些仿真器
+
+SITL 不是非得接外部仿真器才能跑。官方把可选的后端分成这么几类（来源：[`ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html`](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html)）：
+
+**表：SITL 可接入的仿真器后端：怎么用、适合什么**
+
+| 后端 | 怎么用 | 适合什么 |
+| --- | --- | --- |
+| 内置物理模型 | 直接跑 `sim_vehicle.py`，或用 MP 的 Simulation 页 | 只测逻辑、跑航线、验参数，不需要 3D 画面 |
+| RealFlight | `-f flightaxis:<IP>`，或 MP 里 Model 选 `flightaxis` | 有 3D 画面、能自制机型，只在 Windows 上跑 |
+| X-Plane | `-f xplane`，UDP 49001 / 49000 | 想要更好的气动和画面，支持 10 / 11 / 12 |
+| FlightGear | 只做显示 | 看姿态，不参与物理计算 |
+| JSBSim | 当作外部飞行动力学模型 | 需要独立 FDM 做对比验证 |
+| JSON 接口 | Gazebo、Webots、或自己写脚本 | 视觉仿真、避障、编队这类研究 |
+
+### 端口与数据流：另一端连到哪
+
+一个 SITL 实例启动后，会在本机打开一组固定端口。下表是第一个实例的默认端口；用 `-I n` 再起实例时，所有端口都会加上 10×n，而且大多数端口都能在命令行里改。
+
+**表：SITL 第一个实例的默认端口**
+
+| 用途 | 默认端口 | 说明 |
+| --- | --- | --- |
+| SERIAL0（飞控串口 0） | TCP 5760 | sim_vehicle.py 启动的 MAVProxy 从这里连上飞控；加 `--no-mavproxy` 时，它就是地面站直连的入口 |
+| RC 输入 | UDP 5501 | 遥控器 / 摇杆输入的注入通道 |
+| 到地面站的 MAVLink | UDP 14550 | MAVProxy 把 MAVLink 转发到这里，Mission Planner / QGroundControl 在本机监听即可 |
+| SERIAL1 | TCP 5762 | 第二个地面站、伴飞电脑或模拟外设 |
+| SERIAL2 | TCP 5763 | 同上 |
+
+要分清两层关系：SERIAL0 / 1 / 2 是「飞控的串口」，外部仿真器接的则是「物理模型」那一层。把内置物理模型换成 JSBSim 或 JSON 后端，地面站这一侧的端口并不变。
+
+### 用 sim_vehicle.py 启动：常用参数
+
+`sim_vehicle.py` 会自动完成一串事情：构建当前代码分支的 SITL 固件、加载仿真模型、启动仿真器、设置环境与载具参数，并启动 MAVProxy。在载具目录（`ArduCopter` 等）下直接运行，默认就是该载具；不带任何参数、又不在载具目录里运行时，弹出的是一个图形化启动器（需要 wxPython）。
+
+```text
+# 在载具目录下启动：默认就是 Copter（默认机架 quad），起点选 Ballarat
+cd ArduCopter
+sim_vehicle.py -L Ballarat --console --map
+
+# 在仓库根目录启动：-v 指定载具，-f 指定机架
+sim_vehicle.py -v ArduPlane -f quadplane --console --map
+```
+
+**表：sim_vehicle.py 常用启动参数**
+
+| 参数 | 作用 |
+| --- | --- |
+| `-v ArduPlane` | 指定载具类型；在载具目录下运行时默认取目录对应的载具 |
+| `-f quadplane` | 指定机架类型。它不只加载对应参数集，还决定物理模型——QuadPlane 不选对机架型号，SITL 里就没有正确的物理模型 |
+| `-L Ballarat` | 用 `Tools/autotest/locations.txt` 里的命名地点作起点；自定义地点写到 `~/.config/ardupilot/locations.txt`，格式为 Lat,Lng,Alt,Heading（高度为 MSL 米，航向为度） |
+| `--add-param-file=<path>` | 启动时追加一份参数文件，省去启动后再用地面站加载 |
+| `-w` | 清空启动目录里的 `eeprom.bin`，只用固件默认值启动 |
+| `-T` | 顺便拉起一个虚拟 AntennaTracker |
+| `-A "--serial2=uart:/dev/ttyUSB0"` | 把真实串口设备接到某个 SERIAL 口（例如真实 GPS、OSD），可用 serial0–serial7 |
+| `--aircraft NAME` | 用命名子目录组织这次仿真的日志与参数 |
+| `--console --map` | 打开 MAVProxy 的控制台与地图窗口 |
+
+关于 `-w`：SITL 把改过的参数存在启动目录的 `eeprom.bin` 里，下次启动会继续沿用；想从干净状态开始，就删掉这个文件或用 `-w`。
+
+### 让地面站连上 SITL
+
+默认情况下 sim_vehicle.py 会连同 MAVProxy 一起启动，MAVProxy 把 MAVLink 转发到本机 UDP 14550。在 MAVProxy 提示符输入 `output` 可以看到已有输出，通常有 `127.0.0.1:14550` 与 `127.0.0.1:14551` 两条：Mission Planner 选 UDP、端口 14550 即可。要转给另一台电脑上的地面站，就在 MAVProxy 里追加一条输出：
+
+```text
+GUIDED> output add 192.168.14.82:14550
+```
+
+不想用 MAVProxy 时加 `--no-mavproxy`：SITL 会自己在 TCP 5760 上等地面站连进来，Mission Planner / QGroundControl 选 TCP，地址填 127.0.0.1（或运行 SITL 的机器 IP），端口 5760。要走 UDP，则让 SERIAL0 主动把心跳发给地面站：
+
+```text
+sim_vehicle.py -A "--serial0=udpclient:<gcs ip>:14550" --console --map
+```
+
+其中 `<gcs ip>` 在地面站与 SITL 同机时填 127.0.0.1，否则填地面站电脑的 IP。
+
+### 日志、图表与摇杆
+
+SITL 同时支持 Block 日志和与真机相同的 SD 卡 DataFlash 日志。SD 卡日志保存在启动目录的 `logs/` 子目录（用 Mission Planner 的 Simulation 功能启动时，在它的 sitl/logs 目录），Block 日志在 `blackbox.bin`。推荐加 `--aircraft NAME`：会建一个同名子目录，每次仿真一个独立的运行目录，连同当次参数、下载的航点与地理围栏一起保存。日志也可以照常经 MAVLink 从地面站下载，但直接读 `logs/` 里模拟 SD 卡的日志通常更方便。
+
+```text
+module load graph
+graph RC_CHANNELS.channel3_raw
+module load joystick
+```
+
+在 MAVProxy 里 `module load graph` 之后，可以用 `graph` 命令画输入的输出与内部变量，例如把 RC 通道 3 的原始输入画出来；`graph` 后面连按两次 Tab 会列出可补全的字段名。摇杆方面，接 USB 转接线的遥控器、RealFlight InterLink 手柄或普通手柄都可以：MAVProxy 里 `module load joystick` 加载摇杆模块；Mission Planner 里则在 DATA 页的 Actions 标签点击 Joystick，配置轴与按键后启用。
+
+### SITL 能验证什么，不能验证什么
+
+SITL 跑的是和真机同一份飞控代码，所以它能替你验证「条件 → 动作」的逻辑：解锁前检查、模式切换条件、失效保护是否按预期触发、任务航点与命令的执行顺序、MAVLink 命令流、日志字段是否按你理解的方式记录。它验证不了物理世界：真实振动与噪声、磁干扰、电源跌落、桨与机架的效率差异、传感器延迟——这些只能在实机或更高保真的外部仿真器上暴露出来。
+
+> [!NOTE] 经验判断 / EXPERIENCE
+>
+> 一条实用的分工：凡是「条件 → 动作」的逻辑问题，先在 SITL 里复现；凡是「物理量、噪声、延迟」的问题，别指望 SITL 给你答案。第 14 章会把这条落差展开。
+
+> **依据 / SOURCES**
+> SITL 的编译方式、内置物理模型、端口表与「`-I n` 给所有端口加 10×n」出自 ArduPilot [SITL Simulator (Software in the Loop)](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html)；「SITL 能接哪些仿真器」表整理自同一页面及其链接的 [X-Plane](https://ardupilot.org/dev/docs/sitl-with-xplane.html)、[RealFlight](https://ardupilot.org/dev/docs/sitl-with-realflight.html)、[JSBSim](https://ardupilot.org/dev/docs/sitl-with-jsbsim.html)、[JSON interface](https://ardupilot.org/dev/docs/sitl-with-JSON.html) 等页面；X-Plane 行与 JSBSim 行可对照各自页面（SITL 在 UDP 49001 监听 X-Plane 数据、向 49000 发送指令，支持 X-Plane 10 / 11 / 12；JSBSim 的启动写法为 `-f jsbsim:MyModel`，模型放在 `Tools/autotest/aircraft/`）。启动参数、GUI 启动器、地点文件、`eeprom.bin` 与 `-w`、`-T`、`-A` 真实串口、`--no-mavproxy`、UDP 转发与 `output add`、日志目录、graph 与 joystick 出自 [Using SITL for ArduPilot Testing](https://ardupilot.org/dev/docs/using-sitl-for-ardupilot-testing.html)。
+> **对原表的更正：**「RealFlight」一行的「怎么用」原写作「`-Mflightaxis`，或 MP 里 Model 选 flightaxis」。核对官方 [RealFlight 页面](https://ardupilot.org/dev/docs/sitl-with-realflight.html) 与 `Tools/autotest/sim_vehicle.py`（Copter-4.6.3）：`-M` 是 `--mavlink-gimbal`（第 1206 行），与仿真模型无关；覆盖仿真模型的选项是 `--model`（第 1243 行）；官方给出的启动方式是 `sim_vehicle.py -f flightaxis:127.0.0.1 --map --console`（WSL1）或 `-f flightaxis:<网关 IP>`（WSL2），Mission Planner 里则是 Model 下拉框选 `flightaxis`。本页正文已按核实后的写法给出。
+
+---
+
+## 12 · Simulink 仿真-单机
+
+**12 / SIMULINK · SINGLE** · Simulink 仿真-单机：让模型和飞控说同一种 JSON
+
+把飞控当作被控对象、把控制律留在 MATLAB / Simulink 里：ArduPilot 的 JSON 接口让外部程序每个周期收一帧传感器、回一帧舵量。它既是做控制器对比的捷径，也是理解「飞控内部到底在算什么」的镜子。
+
+### 两种接入方式：官方示例与 MathWorks 支持包
+
+在 ArduPilot 的文档里，MATLAB 与 Simulink 仿真归在「Community Resources」（社区资源）之下，它依赖 SITL 的 JSON 接口：加 `-f JSON:127.0.0.1` 启动后，飞控每个周期向 127.0.0.1 发一帧传感器数据、接收一帧舵量。官方仓库在 `libraries/SITL/examples/JSON/MATLAB` 下提供了 MATLAB 脚本、Simulink 连接块与整套示例。
+
+另一条路线是 MathWorks 的商业支持包：ArduPilot 文档的「Simulink Support Package」一节指向 [UAV Toolbox Support Package for ArduPilot Autopilots](https://www.mathworks.com/help/uav/ardupilot-spkg.html)；PX4 一侧也有对应的 UAV Toolbox Support Package for PX4 Autopilots。本页以官方仓库里的 JSON 示例为主，支持包只在最后一节介绍。
+
+### 环境准备：TCP/UDP/IP 工具箱与第一个 MATLAB 示例
+
+所有 MATLAB 与 Simulink 函数都依赖 MathWorks File Exchange 上的 [TCP/UDP/IP Toolbox 2.0.6](https://www.mathworks.com/matlabcentral/fileexchange/345-tcp-udp-ip-toolbox-2-0-6)。ArduPilot 仓库自带一份修改版（`libraries/SITL/examples/JSON/MATLAB/tcp_udp_ip_2.0.6`），它会被编译成 MEX 文件：既快，也不再需要官方 TCP/UDP 工具的许可证。官方为 Windows 和 Linux 提供了预编译的 MEX 文件，但仍可能需要本地编译；如果找不到 MEX 文件，最基础的四旋翼示例 `SIM_multicopter.m` 会先尝试编译它。所以顺序是：先跑这个最基础的 MATLAB 示例，确认连接通了，再去动 Simulink。
+
+```text
+sim_vehicle.py -v ArduCopter -f JSON:127.0.0.1 --console --map
+```
+
+这条命令和 SITL 单机一章的命令只差 `-f`：`JSON:127.0.0.1` 表示把内置物理模型换成 JSON 接口，动力学改由外部程序（你的 MATLAB 脚本）提供。
+
+### Simulink 模型：连接块与官方示例
+
+Simulink 一侧，官方提供连接模块 [`AP_Conector.slx`](https://github.com/ArduPilot/ardupilot/blob/master/libraries/SITL/examples/JSON/MATLAB/AP_Conector.slx) 用来读写 ArduPilot SITL，并附带两个完整示例：基础的 Rover 模型，以及更复杂的直升机模型（`libraries/SITL/examples/JSON/MATLAB/Rover` 与 `…/Heli`，两者都需要额外的 MATLAB 工具箱）。连接方式与 MATLAB 示例完全相同，SITL 仍用 `-f JSON:127.0.0.1` 启动。
+
+一个版本上的坑：连接库和示例是用 **MATLAB 2020a** 制作的，更老的 MATLAB 打不开这些文件（有 2020a 的人可以另存为旧版本格式，但能否正常运行没有保证）。官方还建议先跑通 MATLAB 示例再进 Simulink，因为两者走的是同一套连接。
+
+### JSON 接口：一行一帧
+
+JSON 接口是给「自己写物理后端」的人准备的：走 UDP、纯文本，每一帧是一行 JSON 并以换行符 `\n` 结尾。仓库的 `libraries/SITL/examples/JSON` 下有 Python、MATLAB/Simulink 与 C++ 三种示例以及完整的协议说明。官方文档给出的一帧数据长这样：
+
+```text
+{"timestamp":123.456,"latitude":-35.363261,"longitude":149.165230,"altitude":584.0,"no_lockstep":true,"imu":{"gyro":[0.0,0.0,0.0],"accel_body":[0.0,0.0,-9.81]},"attitude":[0.0,0.0,0.0],"velocity":[0.0,0.0,0.0]}
+```
+
+**表：JSON 帧的主要字段**
+
+| 字段 | 含义 |
+| --- | --- |
+| `timestamp` | 仿真时间（秒） |
+| `imu.gyro`、`imu.accel_body` | 陀螺角速度与机体系加速度（比力）；静止时加速度约为 `[0,0,-9.81]` |
+| `attitude` | 姿态角（弧度） |
+| `velocity` | 速度（m/s） |
+| `latitude`、`longitude`、`altitude` | 可选的三件套：全局位置（度、度、米 AMSL）。三项必须同时发送；一旦出现，就替代 `position`，`position` 也不再是必填字段 |
+| `no_lockstep` | 布尔值。物理后端实时运行、无法被 ArduPilot 逐步推进时设为 `true` |
+
+全局位置三件套不会设置仿真的起点。起点由 SITL 自己在启动时确定：`SIM_OPOS_*` 参数，或命令行（sim_vehicle.py 的 `-L` / `-l`，载具可执行文件的 `--home` / `-O`）。外部后端有自己的初始位置时，要把起点设成和它一致。
+
+### 锁步与 no_lockstep
+
+JSON 接口默认是锁步的：ArduPilot 每收到一包传感器数据就前进一步。把 `no_lockstep` 设为 `true`，表示物理后端按自己的时钟实时运行、无法被一步步推进——这时飞控仍会为每包数据最多等 100 ms，并每收到一包前进一步；只有这段时间内一包都没来，它才按 `SIM_RATE_HZ` 的一个循环周期自行推进时间。注意：即使设了 `no_lockstep`，飞控也不会反过来调整自己的帧率去匹配后端。自带世界位置和时钟的现成仿真器（例如飞行模拟器）接进来时，这两个字段就是为它们准备的。
+
+### 一个空格引发的错误：no_lockstep 的坑
+
+官方文档专门用一段「Note」提醒：`no_lockstep` 的冒号和值之间不能有任何空白。`"no_lockstep":true` 会被正确读为真；写成 `"no_lockstep": true`——这恰好是 Python `json.dumps` 的默认输出——就会被读成假。用 Python 生成帧时，按官方建议传入 `separators=(',', ':')`：
+
+```text
+import json
+
+frame = {
+    "timestamp": t,
+    "imu": {"gyro": gyro, "accel_body": accel},
+    "attitude": att,
+    "velocity": vel,
+    "no_lockstep": True,
+}
+line = json.dumps(frame, separators=(",", ":")) + "\n"
+sock.sendto(line.encode(), addr)   # 每帧一行，以 \n 结尾
+```
+
+读一帧被误读的 `no_lockstep` 不会报错，只会让飞控悄悄换一种时间推进方式——对比实验里最怕的就是这种沉默的错误。
+
+### 什么时候值得用 Simulink
+
+Simulink 适合「控制律在外面」的场景：控制器对比实验、教学演示、把飞控当作被控对象做离线整定。它不适合两类需求：需要真实振动、噪声、气动、磁干扰的验证——那该用第 11 章里的 JSBSim、X-Plane、RealFlight 或 Gazebo；以及「只想验证飞控自己的参数与模式逻辑」——内置物理模型就够了，不必绕 JSON。
+
+> [!NOTE] 经验判断 / WHEN TO USE
+>
+> 先问自己：要验证的是飞控，还是你的控制律？验证飞控，SITL 内置模型足矣；验证控制律，才需要把动力学搬到 MATLAB / Simulink。用 JSON 接口时，第一件事永远是确认 `no_lockstep` 的写法与锁步语义——一帧被读成 `false` 的 `no_lockstep`，会让整个对比实验的时间轴悄悄错位。
+
+> **依据 / SOURCES**
+> 依赖 TCP/UDP/IP Toolbox 2.0.6、修改版与 MEX 编译、「先跑基础 MATLAB 示例」、`AP_Conector.slx` 与 Rover / Heli 示例、2020a 版本说明出自 ArduPilot 的 [MATLAB and Simulink](https://ardupilot.org/dev/docs/sitl-with-MATLAB.html) 与 [Simulink Simulation](https://ardupilot.org/dev/docs/MATLAB-Simulink-Simulation.html) 两页；`-f JSON:127.0.0.1`、`--model json:127.0.0.1`、全局位置三件套、起点参数（`SIM_OPOS_*`、`-L` / `-l`、`--home` / `-O`）、锁步与 100 ms、`no_lockstep` 的空格坑与示例帧出自 [JSON interface](https://ardupilot.org/dev/docs/sitl-with-JSON.html) 页。ArduPilot 文档把 MathWorks 的 UAV Toolbox Support Package for ArduPilot Autopilots 列为 Simulink 支持包入口；PX4 一侧见 MathWorks 的 PX4 Autopilot Support 页面（具体功能与版本支持以 MathWorks 页面为准，本页未逐项核对）。Python 代码块是按文档规则写的最小发送骨架，`t` / `gyro` / `accel` / `att` / `vel` / `sock` / `addr` 需由读者自行提供。
+
+---
+
+## 13 · SITL 仿真-多机
+
+**13 / SITL · MULTI** · SITL 仿真-多机：一条命令拉起一支编队
+
+一条 sim_vehicle.py 命令就能在桌面上拉起 5 架 ArduPilot 四旋翼：每架有自己的系统 ID、起始位置和 MAVLink 链路。PX4 一侧则在 Gazebo、Gazebo Classic、SIH、FlightGear 之间做取舍——精度、规模与资源占用各不相同。
+
+### ArduPilot Swarming：一条命令起一支队伍
+
+SITL 支持用一条命令启动多架同类型载具（官方称这项功能为 Swarming），并且只支持同一种载具类型。多机时每架都要有唯一的系统 ID（`MAV_SYSID`），最省事的办法是加 `--auto-sysid`；数量用 `--count` 指定。如果不指定位置，所有飞机会叠在同一个默认起点上。
+
+把飞机错开有两条路。一是「偏移线」：`--auto-offset-line 90,10` 让飞机沿航向 90° 的直线排开、间距 10 米，也就是东西向展开。二是下一节的队形文件。两种方式都必须显式给出 `--location`。想在所有飞机之间互发 MAVLink 数据，再加 `--mcast`。全部拼起来就是官方给出的 5 机示例：
+
+```text
+sim_vehicle.py -v Copter --map --console --count 5 --auto-sysid --location CMAC --auto-offset-line 90,10 --mcast
+```
+
+### 自定义队形：--swarm 配置文件
+
+要排出非直线的队形、或给每架飞机不同的初始航向，就用 `--swarm` 指向一份队形配置文件。仓库里的示例是 `Tools/autotest/swarminit.txt`：它允许为每架飞机分别指定 ENU 偏移和初始绝对航向，文件格式写在文件的头部注释里。
+
+```text
+sim_vehicle.py -v Copter --map --console --count 5 --auto-sysid --location CMAC --swarm Tools/autotest/swarminit.txt
+```
+
+注意示例里的 `--count`、`--location`、`--auto-sysid` 一个都不能少：队形文件只规定每架飞机的偏移与航向，不负责数量与身份。
+
+### 控制多机与端口：每个实例都是独立的
+
+每个 SITL 实例都是独立进程，各自监听一组默认端口；第 n 个实例（`-I n`）的所有端口在默认值上加 10×n（见第 11 章的端口表）。所以多机时，实例 0 的 SERIAL0 是 TCP 5760，实例 1 是 5770，以此类推；看懂了端口规则，地面站就可以直连其中任意一架。
+
+控制整支队伍的方法，官方指向 [MAVProxy 的 Multiple Vehicle Guide](https://ardupilot.org/mavproxy/docs/getting_started/multi.html)：它说明如何用 MAVProxy 管理多个实例、逐个切换并发送指令，具体命令以该指南为准。
+
+### PX4 多机仿真：四条路线怎么选
+
+PX4 的多机仿真有四条路线。官方给出的取舍逻辑是：选哪条取决于要仿的载具、仿真要多「真」、以及同时要跑多少架。
+
+**表：PX4 四种多机仿真方案的取舍**
+
+| 方案 | 精度与资源 | 规模与机型 | 平台与限制 |
+| --- | --- | --- | --- |
+| FlightGear | 精度最高、资源最重 | 一次能跑的架数最少；支持混合不同载具类型 | 社区维护（ThunderFly 的 flightgear-multi 分支）；FlightGear 单线程且气动解算吃内存，多机往往要分到多台电脑 |
+| Gazebo（Gz） | 精度与资源占用居中，功能比 FlightGear 多 | 能同时跑更多架，支持混合机型 | 仅 Linux；Ubuntu 20.04 及以上；Gazebo Classic 的继任者 |
+| Gazebo Classic | 与 Gz 同级：更轻、精度较低 | 能同时跑更多架，支持混合机型 | 多机脚本默认 3 架，上限 254 架 |
+| SIH | 最轻，零外部依赖，无头运行，物理在 PX4 内部计算 | 可起大量实例；官方多机页写 6 种载具，SIH 专页实际列出 8 种 | 只有四旋翼是 Stable 且推荐用于开发，其余机型均为 Experimental |
+
+顺带记下文档之间的一处出入：官方多机总览页写 SIH「支持全部 6 种载具（quad、hex、plane、tailsitter、standard VTOL、rover）」，而 SIH 专页的载具表列了 8 种（另有 Ackermann 车与涵道风扇，还各带一个光流版本），并明确警告只有四旋翼是 Stable，其余为 Experimental，可能出现不真实的飞行行为。两处对照着看，以专页为准。
+
+### Gazebo（Gz）：-i 实例号与 ROS 2 多机
+
+Gazebo（Gz）多机仿真只支持 Linux。先 `make px4_sitl` 构建，然后每个实例在自己的终端里启动，关键是给每个实例一个唯一的 `-i <instance>` 实例号。如果同时用 ROS 2：第一个终端不要设 `PX4_GZ_STANDALONE`（由它启动 gz-server），后续实例设 `PX4_GZ_STANDALONE=1` 复用这个 server。官方的例子是 2 架 X500 四旋翼加 1 架 Cessna 固定翼：
+
+```text
+# 终端 1：启动 gz-server 与实例 1（X500 四旋翼）
+PX4_SYS_AUTOSTART=4001 PX4_SIM_MODEL=gz_x500 ./build/px4_sitl_default/bin/px4 -i 1
+
+# 终端 2：复用已有 gz-server，实例 2 放在 (0,1)
+PX4_GZ_STANDALONE=1 PX4_SYS_AUTOSTART=4001 PX4_GZ_MODEL_POSE="0,1" PX4_SIM_MODEL=gz_x500 ./build/px4_sitl_default/bin/px4 -i 2
+
+# 终端 3：换成固定翼 Cessna，放在 (0,2)
+PX4_GZ_STANDALONE=1 PX4_SYS_AUTOSTART=4003 PX4_GZ_MODEL_POSE="0,2" PX4_SIM_MODEL=gz_rc_cessna ./build/px4_sitl_default/bin/px4 -i 3
+```
+
+几个变量一看就懂：`PX4_SYS_AUTOSTART` 选载具的启动脚本（4001 是 X500 四旋翼，4003 是 Cessna 固定翼），`PX4_SIM_MODEL` 选 Gazebo 模型，`PX4_GZ_MODEL_POSE="x,y"` 指定初始水平位置；不给实例号时默认是 0，与 `PX4_SIM_MODEL` 联用时 Gazebo 会自动把模型命名为 `<模型名>_instance`。ROS 2 一侧再起 `MicroXRCEAgent udp4 -p 8888`，它会自动连上所有实例，各机的话题前缀分别是 `/px4_1/…`、`/px4_2/…`、`/px4_3/…`。
+
+### Gazebo Classic：sitl_multiple_run.sh
+
+Gazebo Classic 的多机脚本是 `Tools/simulation/gazebo-classic/sitl_multiple_run.sh`（在 Firmware 仓库根目录运行），用 `-s` 可以一次混搭多种机型：
+
+```text
+./Tools/simulation/gazebo-classic/sitl_multiple_run.sh -s "iris:3,plane:2,standard_vtol:3"
+```
+
+**表：sitl_multiple_run.sh 的参数**
+
+| 参数 | 含义 |
+| --- | --- |
+| `-m <model>` | 载具类型：`iris`（默认）、`plane`、`standard_vtol`、`rover`、`r1_rover`、`typhoon_h480` |
+| `-n <number>` | 数量：默认 3，最多 254 |
+| `-w <world>` | 世界场景，如 `empty`（默认） |
+| `-s "<model>:<n>,…"` | 混合多机型，覆盖 `-m` 与 `-n`，如上面的例子 |
+| `-t <target>` | 构建目标，如 `px4_sitl_default`（默认）、`px4_sitl_nolockstep` |
+| `-l <label>` | 模型专属标签，如 `rplidar` |
+
+几条硬规则值得记住：每个实例分配到唯一的 MAVLink 系统 ID，从 2 开始（1 被跳过，以便和 ROS 2 命名空间保持一致）；实例依次占用 UDP 端口 14541–14548，再多的实例都落在 14549；上限 254 是因为 MAVLink 的 `MAV_SYS_ID` 在同一网络里只支持 255 个值，而第一个还被跳过了。用 QGroundControl 时，下拉框里选中的就是当前的「焦点」飞机。
+
+### SIH：最轻的多机方案
+
+SIH（Simulation-In-Hardware）把物理模型放在 PX4 内部计算，不需要任何外部仿真器，默认无头运行、资源占用最小，最适合「只想验证多机流程」。官方多机页给出的启动方式如下（以四旋翼为例）：
+
+```text
+# 构建
+make px4_sitl_sih sihsim_quadx
+
+# 一条命令起 3 架
+./Tools/simulation/sitl_multiple_run.sh 3 sihsim_quadx px4_sitl_sih
+
+# 或手动逐实例启动
+./build/px4_sitl_sih/bin/px4 -i 1 -d ./build/px4_sitl_sih/etc
+./build/px4_sitl_sih/bin/px4 -i 2 -d ./build/px4_sitl_sih/etc
+```
+
+**表：SIH 多实例的端口与命名空间**
+
+| 实例 | MAVLink（18570+N） | MAVLink（14540+N） | DDS（8888）命名空间 |
+| --- | --- | --- | --- |
+| 0 | 18570 | 14540 | 默认 |
+| 1 | 18571 | 14541 | `px4_1` |
+| 2 | 18572 | 14542 | `px4_2` |
+
+每个实例有独立的 MAVLink 端口、独立的系统 ID 和独立的 DDS 命名空间，端口随实例号整体平移。SIH 页同时提醒：构建要用 `px4_sitl_sih` 这个目标，`px4_sitl` 虽然也能跑，但会连带编译 Gazebo 的库。
+
+### 多机仿真经验
+
+多机仿真和实飞一样，「谁是谁」比「飞得好不好」更先决定成败。下面几条是经验判断，不是官方结论：
+
+> **经验判断 / 非官方结论**：先用 2 架跑通系统 ID、端口与地面站连接 · 每架日志分开存（ArduPilot 用 --aircraft NAME） · 流程验证选 SIH，要画面再上 Gazebo，要气动精度再上 FlightGear · 多机仿真验证的是管理流程，验证不了气流、链路拥塞与 GPS 多径
+
+流程在 SITL 里跑熟之后，再带着同一套「系统 ID → 链路 → 逐架起飞」的顺序去第 10 章的[多机实飞](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/real-flight-multi.html)现场。
+
+> **依据 / SOURCES**
+> ArduPilot 的 Swarming 说明与两组示例命令（`--count`、`--auto-sysid`、`--location`、`--auto-offset-line`、`--mcast`、`--swarm Tools/autotest/swarminit.txt`）以及「仅支持同类型载具」「队形文件格式写在文件头部」出自 [Using SITL for ArduPilot Testing](https://ardupilot.org/dev/docs/using-sitl-for-ardupilot-testing.html)；`-I n` 端口平移出自 [SITL 总览页](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html)；控制多机指向 [MAVProxy Multiple Vehicle Guide](https://ardupilot.org/mavproxy/docs/getting_started/multi.html)。PX4 四方案的取舍与「SIH 6 种载具」出自 [PX4 Multi-Vehicle Simulation](https://docs.px4.io/main/en/simulation/multi-vehicle-simulation.html)；Gazebo 多机命令与 `-i`、`PX4_GZ_STANDALONE`、`PX4_GZ_MODEL_POSE`、`MicroXRCEAgent`、`/px4_1/…` 话题出自 [Multi-Vehicle Simulation with Gazebo](https://docs.px4.io/main/en/sim_gazebo_gz/multi_vehicle_simulation.html)；Gazebo Classic 的脚本参数、系统 ID 从 2 起、端口 14541–14549 与 254 上限出自 [Multi-Vehicle Simulation with Gazebo Classic](https://docs.px4.io/main/en/sim_gazebo_classic/multi_vehicle_simulation.html)；SIH 的启动命令、端口表、8 种载具（仅四旋翼 Stable）与「用 `px4_sitl_sih` 目标」出自 [PX4 SIH](https://docs.px4.io/main/en/sim_sih/) 页。最后一行经验判断非官方结论。
+
+---
+
+## 14 · 项目实战难点
+
+**14 / PROJECT PITFALLS** · 项目实战难点：真正拖慢项目的，往往不是算法
+
+把前面各章放进一个真实项目，最先出问题的几乎从来不是 PID：振动、磁干扰、供电、链路、版本漂移、日志——这些「工程杂事」才决定项目能不能按期飞起来。这一页把它们整理成一张难点地图、一张排查表和一套交付前的收尾动作。
+
+### 工程难点地图
+
+按「出问题的频率 × 排查的难度」来分，项目里最常见的难点可以归成六类。它们大多不在飞控代码里，却都会以「飞控表现不对」的形式出现。
+
+- **振动与机械** `VIBRATION` —— 振动直接进入加速度计和陀螺，把滤波和姿态估计一起带坏。先处理机架刚度、桨的平衡与飞控减震，再谈调参。ArduPilot 的参考判据：振动低于 30 m/s² 通常可接受，超过 60 几乎一定影响定高与定点，削顶（Clip）对应 16 G。
+- **磁干扰与罗盘** `COMPASS` —— 电源线、电调、图传与金属件都会让罗盘偏移变大。`Compass offsets too high` 反复出现时，先移动罗盘找干扰源，而不是一遍遍重新校准。
+- **链路与失控保护** `FAILSAFE` —— 遥控链路、数传、图传各走各的频段；失效保护必须在地面站里逐项验证——别相信默认值，也别只凭遥控器屏幕上的信号条。
+- **供电与电池** `POWER` —— 电压跌落、虚焊、BEC 过载是最常见的「莫名其妙掉下来」。记录悬停时的电压—电流基线，给每块电池建档。
+- **版本漂移** `VERSIONING` —— 固件、地面站、参数三者的版本要对得上。4.7.0 起 `ARMING_CHECK` 改名为 `ARMING_SKIPCHK` 且语义取反，就是最典型的一例：升级前备份参数，升级后逐项核对。
+- **日志与复盘** `LOGS` —— 没有日志的试飞等于没飞。`LOG_BITMASK` 别省，每次试飞后看振动、角速率跟踪、EKF 新息与电压，把结论写进项目记录。
+
+### 现象 → 先查什么
+
+下表把常见现象、可能原因、第一步动作和依据类型放在一起。写「官方文档」的行有对应页面支撑；写「经验」的行是排查方向，不是可引用的阈值。
+
+**表：常见现象、可能原因与第一步排查动作**
+
+| 现象 | 可能原因 | 先做什么 | 依据 |
+| --- | --- | --- | --- |
+| 悬停高频抖动、电机发烫 | 振动大、D 偏高、滤波不足 | 先看振动日志与频谱，再决定动滤波还是动 PID | 官方文档（Measuring Vibration） |
+| 定高时高度乱跳 | 振动或气流干扰气压计；GPS 水平精度差 | 看振动与 EKF 新息；检查气压计的安装与遮挡 | 经验 |
+| 解锁被拒：`AHRS: waiting for home` | GPS 未定位，没有 Home 点 | 到室外开阔处等星，排查射频干扰源 | 官方文档（Pre-Arm） |
+| 解锁被拒：`Compass offsets too high` | 罗盘受到磁干扰 | 先找干扰源、移动或旋转飞控，再重新校准 | 官方文档（Pre-Arm） |
+| `Thrust Loss` 或 `Yaw Imbalance` 告警 | 某个电机、桨或电调出力不足 | 落地检查对应电机、桨向与电调温度 | 官方文档（Thrust Loss and Yaw Imbalance Warnings） |
+| 升级后找不到某个参数 | 版本漂移：参数改名且取反语义（`ARMING_CHECK` → `ARMING_SKIPCHK`） | 对照该版本完整参数表与发布说明 | 官方文档（参数表） |
+| 仿真一切正常，实飞就出问题 | 仿真里没有振动、磁干扰与气流 | 把仿真当逻辑验证，实飞按起飞检查清单逐步放开 | 经验 |
+| 换块电池就低压报警或提前降落 | 电池老化，或门槛参数与实际电池不符 | 核对 `BATT_ARM_VOLT` 等门槛与电池档案 | 官方文档（Pre-Arm）+ 经验 |
+
+### 从仿真到实飞的落差
+
+仿真能验证逻辑，验证不了物理。把这句话拆开，落差集中在四处：传感器噪声与延迟（仿真里是理想模型）、振动与磁干扰（仿真里没有）、执行器响应与饱和（仿真里是理想模型）、以及操作流程本身——它只有在现场才会被真正练到。
+
+所以合理的推进顺序是：SITL 里把流程跑熟 → 实机不装桨做电机测试 → 低空悬停确认振动与姿态 → 再逐项放开高度与模式。跳过前面任何一步直接「上真机看看」，省下的时间通常会在排障时成倍还回去——这条是经验判断。
+
+> **经验判断 / 非文档结论**：仿真验证逻辑 · 实飞验证物理 · 一次只改一个变量 · 每次试飞必看日志
+
+### 交付前的最后一公里
+
+项目能不能顺利交接，往往取决于「最后一个飞手不在场时，别人能不能复现你的结果」。官方没有「交付清单」，下面是经验总结出的最小集合：
+
+1. **导出并标注参数** —— 导出完整参数文件，文件名里带上固件版本、机架编号和日期；不要用 final、final2 这样的名字。
+2. **备份日志** —— 每次试飞的 DataFlash（.bin）或 ULog（.ulg）与当次参数一起归档，作为下一轮对比的基线。
+3. **固化检查清单** —— 把本项目的特殊项（桨型、电池、链路与空域许可）补进[起飞检查清单](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/checklist.html)，逐项勾选，而不是靠记忆。
+4. **版本管理** —— 固件版本、地面站版本、参数文件三者写进同一份项目记录；升级前备份参数，升级后对照参数表逐项核对。
+5. **记录「为什么」** —— 每个改过的参数后面写一句为什么这样设。下一个接手的人（或三个月后的你自己）才看得懂。
+
+### 排障顺序：先读文本，再动参数
+
+飞控给出的报错文本是它「想说」的结论，日志是它「看到」的事实。排障的顺序应该是：先看 HUD 报错原文与日志 → 再查官方文档与参数表 → 最后才动参数。[第 07 章](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/gcs.html)的 HUD 报错速查就是为第一步准备的，[起飞检查清单](https://1213881262.github.io/Fundamentals-of-UAV-Flight-Control-Technology/checklist.html)则负责把结论固化成动作。
+
+> [!NOTE] 经验判断 / RULE OF THUMB
+>
+> 一次只改一个变量，改完立刻复飞并保存日志；「能用」和「可靠」之间差的不是参数，而是测试次数与记录。凭感觉一次改五个参数，即使碰巧调好了，你也不知道是哪一下起了作用。
+
+> **依据 / SOURCES**
+> 振动参考判据（30 / 60 m/s²、Clip 对应 16 G）与「`LOG_BITMASK` 设 65535、用 `LOG_FILE_RATEMAX` 控体积」出自 ArduPilot [Measuring Vibration](https://ardupilot.org/copter/docs/common-measuring-vibration.html)；解锁拦截文本与处理出自 [Pre-Arm Safety Checks](https://ardupilot.org/copter/docs/common-prearm-safety-checks.html)；Thrust Loss 与 Yaw Imbalance 告警出自官方 [Thrust Loss and Yaw Imbalance Warnings](https://ardupilot.org/copter/docs/thrust_loss_yaw_imbalance.html)；`ARMING_CHECK` → `ARMING_SKIPCHK` 的改名出自 ArduPilot [参数表](https://ardupilot.org/copter/docs/parameters.html) 与 4.7 发布说明（详见第 07 章的核对记录）。排查表中标「经验」的两行、第 4 节的推进顺序与第 5 节的交付清单是经验总结，不是官方流程；阈值与判据请以自己机型的基线实测为准。
 
 ---
 
 ## 站点形态与文件结构
 
-纯静态多页站点：10 个 HTML 页面共用一套样式与脚本，无框架、无构建步骤，直接打开 `index.html` 即可浏览；本 README 即其正文的完整文字版。
+纯静态多页站点：17 个 HTML 页面共用一套样式与脚本，无框架、无构建步骤，直接打开 `index.html` 即可浏览；本 README 即其正文的完整文字版。
 
 ```text
-index.html          首页：Hero、系统总览、目录卡片
+index.html          首页：Hero、系统总览、五个目录卡片
 foundations.html    学科基础总览：五章导读与学科地图
 aero.html           01 · 空气动力学
 control.html        02 · 无人机控制
@@ -837,17 +1382,24 @@ signals.html        05 · 信号与系统
 frameworks.html     06 · 开源飞控框架
 gcs.html            07 · 地面站与调试（含 HUD 报错速查）
 checklist.html      08 · 起飞检查清单
+simulation.html     仿真与实战总览：六章导读与章节卡片
+real-flight-single.html   09 · 单机实飞
+real-flight-multi.html    10 · 多机实飞
+sitl-single.html          11 · SITL 仿真-单机
+simulink-single.html      12 · Simulink 仿真-单机
+sitl-multi.html           13 · SITL 仿真-多机
+project-pitfalls.html     14 · 项目实战难点
 assets/css/main.css 深色 HUD 风格样式、响应式布局与设计变量
-assets/js/main.js   下拉目录、侧边导航定位、阅读进度、锚点高亮、检查清单本地存储
+assets/js/main.js   页头下拉目录、侧边导航定位、阅读进度、锚点高亮、检查清单本地存储
 assets/js/demos.js  五个 Canvas / SVG 交互演示、HUD 报错表过滤与全站关键字搜索
-assets/js/search-index.js 构建脚本生成的搜索索引（276 条片段）
+assets/js/search-index.js 构建脚本生成的搜索索引（489 条片段）
 assets/img/         本 README 使用的站点与演示截图
 tools/build_search_index.py 搜索索引构建脚本
 ```
 
 样式统一由 `--site-*` 设计变量驱动（配色、字体、圆角、间距、字号、动效），改一处即可整体调整；动画遵循系统的 `prefers-reduced-motion` 设置。
 
-页面本身的组成：页头（品牌、两级导航、搜索入口、移动端折叠菜单）、左侧边栏（面包屑 + 页内目录 + 全书页面列表，底部标注 5 学科 · 4 固件 · 5 交互实验）、顶部阅读进度条、正文、上一页 / 下一页与页脚。页面间跳转全部使用相对路径，既可部署在域名根目录，也可部署在仓库子路径下。
+页面本身的组成：页头（品牌、两级导航、搜索入口、移动端折叠菜单）、左侧边栏（面包屑 + 页内目录 + 全书页面列表，底部标注 5 学科 · 4 固件 · 6 实战 · 5 交互实验）、顶部阅读进度条、正文、上一页 / 下一页与页脚。页面间跳转全部使用相对路径，既可部署在域名根目录，也可部署在仓库子路径下。
 
 搜索索引在正文或页面结构变更后重新生成（脚本会打印每页条目数）：
 
@@ -892,6 +1444,8 @@ https://<用户名>.github.io/Fundamentals-of-UAV-Flight-Control-Technology/
 - Betaflight 源码（`master`）：[src/main/pg/gps_rescue_multirotor.c](https://github.com/betaflight/betaflight/blob/master/src/main/pg/gps_rescue_multirotor.c) · [src/main/flight/pid.c](https://github.com/betaflight/betaflight/blob/master/src/main/flight/pid.c)
 - 协议与基础理论：[MAVLink · MAV_SEVERITY](https://mavlink.io/en/messages/common.html#MAV_SEVERITY) · [NASA Lift Equation](https://www.grc.nasa.gov/www/k-12/airplane/lifteq.html)
 - 社区线索（结论未直接采用，全部回源码复核）：《史上最全｜ArduPilot 地面站 HUD 报错速查》，低空主理人 · 虎总宝宝，2026-11-24
+- 仿真与实战（ArduPilot）：[SITL Simulator](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html) · [Using SITL for ArduPilot Testing](https://ardupilot.org/dev/docs/using-sitl-for-ardupilot-testing.html) · [RealFlight](https://ardupilot.org/dev/docs/sitl-with-realflight.html) · [X-Plane](https://ardupilot.org/dev/docs/sitl-with-xplane.html) · [JSBSim](https://ardupilot.org/dev/docs/sitl-with-jsbsim.html) · [JSON interface](https://ardupilot.org/dev/docs/sitl-with-JSON.html) · [MATLAB and Simulink](https://ardupilot.org/dev/docs/sitl-with-MATLAB.html) · [Simulink Simulation](https://ardupilot.org/dev/docs/MATLAB-Simulink-Simulation.html) · [Arming the motors](https://ardupilot.org/copter/docs/arming_the_motors.html) · [First Flight with Copter](https://ardupilot.org/copter/docs/flying-arducopter.html) · [Multi-Vehicle Flying](https://ardupilot.org/copter/docs/common-multi-vehicle-flying.html) · [Follow 模式](https://ardupilot.org/copter/docs/follow-mode.html) · [Mission Planner Swarming](https://ardupilot.org/planner/docs/swarming.html) · [MAVProxy Multiple Vehicle Guide](https://ardupilot.org/mavproxy/docs/getting_started/multi.html)
+- 仿真与实战（PX4 / MathWorks）：PX4 [First Flight Guidelines](https://docs.px4.io/main/en/flying/first_flight_guidelines.html) · [Multi-Vehicle Simulation](https://docs.px4.io/main/en/simulation/multi-vehicle-simulation.html) · [Gazebo (Gz)](https://docs.px4.io/main/en/sim_gazebo_gz/multi_vehicle_simulation.html) · [Gazebo Classic](https://docs.px4.io/main/en/sim_gazebo_classic/multi_vehicle_simulation.html) · [SIH](https://docs.px4.io/main/en/sim_sih/) · MathWorks [UAV Toolbox Support Package for ArduPilot Autopilots](https://www.mathworks.com/help/uav/ardupilot-spkg.html) · [TCP/UDP/IP Toolbox 2.0.6](https://www.mathworks.com/matlabcentral/fileexchange/345-tcp-udp-ip-toolbox-2-0-6)
 
 > [!WARNING] 内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。
 

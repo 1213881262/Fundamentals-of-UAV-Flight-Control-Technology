@@ -30,52 +30,70 @@
   }
 
 
-  /* ---------- Foundations dropdown ---------- */
-  const menuWrap = document.querySelector('.nav-item.has-menu');
-  if (menuWrap) {
-    const menuBtn = menuWrap.querySelector('.nav-menu-btn');
-    const menu = menuWrap.querySelector('.nav-menu');
-    if (menuBtn && menu) {
-      const hoverable = () => window.matchMedia('(hover: hover)').matches && window.innerWidth > 960;
-      const setOpen = (open) => {
-        menuBtn.setAttribute('aria-expanded', String(open));
-        menu.hidden = !open;
+  /* ---------- Header dropdown menus ---------- */
+  const menuWraps = Array.from(document.querySelectorAll('.nav-item.has-menu'));
+  if (menuWraps.length) {
+    const hoverable = () => window.matchMedia('(hover: hover)').matches && window.innerWidth > 960;
+    const entries = [];
+    menuWraps.forEach((wrap) => {
+      const btn = wrap.querySelector('.nav-menu-btn');
+      const menu = wrap.querySelector('.nav-menu');
+      if (!btn || !menu) return;
+      const entry = {
+        wrap,
+        btn,
+        menu,
+        hoverTimer: 0,
+        setOpen(open) {
+          btn.setAttribute('aria-expanded', String(open));
+          menu.hidden = !open;
+          if (open) {
+            entries.forEach((other) => {
+              if (other !== entry && !other.menu.hidden) other.setOpen(false);
+            });
+          }
+        },
       };
-      let hoverTimer = 0;
-      menuBtn.addEventListener('click', () => setOpen(menu.hidden));
-      menuBtn.addEventListener('keydown', (event) => {
+      entries.push(entry);
+    });
+    entries.forEach((entry) => {
+      const { wrap, btn, menu } = entry;
+      btn.addEventListener('click', () => entry.setOpen(menu.hidden));
+      btn.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowDown') {
           event.preventDefault();
-          setOpen(true);
+          entry.setOpen(true);
           const first = menu.querySelector('a');
           if (first) first.focus();
         }
       });
-      menuWrap.addEventListener('keydown', (event) => {
+      wrap.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !menu.hidden) {
           event.preventDefault();
-          setOpen(false);
-          menuBtn.focus();
+          entry.setOpen(false);
+          btn.focus();
         }
       });
-      menuWrap.addEventListener('focusout', (event) => {
-        if (event.relatedTarget && !menuWrap.contains(event.relatedTarget)) setOpen(false);
+      wrap.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !wrap.contains(event.relatedTarget)) entry.setOpen(false);
       });
-      menuWrap.addEventListener('mouseenter', () => {
+      wrap.addEventListener('mouseenter', () => {
         if (!hoverable()) return;
-        window.clearTimeout(hoverTimer);
-        setOpen(true);
+        window.clearTimeout(entry.hoverTimer);
+        entry.setOpen(true);
       });
-      menuWrap.addEventListener('mouseleave', () => {
+      wrap.addEventListener('mouseleave', () => {
         if (!hoverable()) return;
-        hoverTimer = window.setTimeout(() => {
-          if (!menuWrap.contains(document.activeElement)) setOpen(false);
+        entry.hoverTimer = window.setTimeout(() => {
+          if (!wrap.contains(document.activeElement)) entry.setOpen(false);
         }, 160);
       });
-      document.addEventListener('click', (event) => {
-        if (!menuWrap.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      entries.forEach((entry) => {
+        if (!entry.wrap.contains(event.target)) entry.setOpen(false);
       });
-    }
+    });
   }
 
   /* ---------- Deep-link highlight ---------- */

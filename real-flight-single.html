@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>单机实飞 · 仿真与实战 · 飞控实验室</title>
+  <meta name="description" content="单机实飞：首飞五原则、ArduPilot 解锁前检查与常见拦截、解锁与上锁动作、离地后的第一分钟，以及首飞之后的官方路线图。" />
+  <meta name="theme-color" content="#0a0f15" />
+  <meta property="og:title" content="单机实飞 · 仿真与实战 · 飞控实验室" />
+  <meta property="og:description" content="单机实飞：首飞五原则、ArduPilot 解锁前检查与常见拦截、解锁与上锁动作、离地后的第一分钟，以及首飞之后的官方路线图。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="飞控实验室，回到首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+            <circle cx="14" cy="14" r="5.5" />
+            <circle cx="34" cy="14" r="5.5" />
+            <circle cx="14" cy="34" r="5.5" />
+            <circle cx="34" cy="34" r="5.5" />
+            <circle cx="24" cy="24" r="3" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>飞控实验室</strong>
+          <small>FLIGHTCORE LAB</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页头导航">
+        <div class="nav-item has-menu">
+          <button class="nav-menu-btn" id="foundationsBtn" type="button" aria-expanded="false" aria-controls="foundationsMenu" aria-haspopup="true">
+            学科基础
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="foundationsMenu" hidden>
+            <a class="nav-menu-link" href="foundations.html">学科基础 · 总览</a>
+            <a class="nav-menu-link" href="aero.html"><span>01</span>空气动力学</a>
+            <a class="nav-menu-link" href="control.html"><span>02</span>无人机控制</a>
+            <a class="nav-menu-link" href="fusion.html"><span>03</span>多源数据融合</a>
+            <a class="nav-menu-link" href="math.html"><span>04</span>线性代数</a>
+            <a class="nav-menu-link" href="signals.html"><span>05</span>信号与系统</a>
+          </div>
+        </div>
+        <a href="frameworks.html">开源飞控框架</a>
+        <a href="gcs.html">地面站与调试</a>
+        <div class="nav-item has-menu is-current">
+          <button class="nav-menu-btn" id="simBtn" type="button" aria-expanded="false" aria-controls="simMenu" aria-haspopup="true">
+            仿真与实战
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="simMenu" hidden>
+            <a class="nav-menu-link" href="simulation.html">仿真与实战 · 总览</a>
+            <a class="nav-menu-link" href="real-flight-single.html" aria-current="page"><span>09</span>单机实飞</a>
+            <a class="nav-menu-link" href="real-flight-multi.html"><span>10</span>多机实飞</a>
+            <a class="nav-menu-link" href="sitl-single.html"><span>11</span>SITL 仿真-单机</a>
+            <a class="nav-menu-link" href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a>
+            <a class="nav-menu-link" href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a>
+            <a class="nav-menu-link" href="project-pitfalls.html"><span>14</span>项目实战难点</a>
+          </div>
+        </div>
+        <a class="top-nav-cta" href="checklist.html">起飞检查</a>
+      </nav>
+      <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="siteSearch" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="search-open-text">搜索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
+        目录
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端目录" hidden>
+      <p class="mobile-nav-label">总览</p>
+      <a href="index.html#overview"><span>00</span>系统总览</a>
+      <p class="mobile-nav-label">学科基础</p>
+      <a href="foundations.html"><span>1–5</span>学科基础 · 总览</a>
+      <a href="aero.html"><span>01</span>空气动力学</a>
+      <a href="control.html"><span>02</span>无人机控制</a>
+      <a href="fusion.html"><span>03</span>多源数据融合</a>
+      <a href="math.html"><span>04</span>线性代数</a>
+      <a href="signals.html"><span>05</span>信号与系统</a>
+      <p class="mobile-nav-label">其他页面</p>
+      <a href="frameworks.html"><span>06</span>开源飞控框架</a>
+      <a href="gcs.html"><span>07</span>地面站与调试</a>
+      <a href="checklist.html"><span>08</span>起飞检查清单</a>
+      <p class="mobile-nav-label">仿真与实战</p>
+      <a href="simulation.html"><span>09–14</span>仿真与实战 · 总览</a>
+      <a href="real-flight-single.html" class="is-current" aria-current="page"><span>09</span>单机实飞</a>
+      <a href="real-flight-multi.html"><span>10</span>多机实飞</a>
+      <a href="sitl-single.html"><span>11</span>SITL 仿真-单机</a>
+      <a href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a>
+      <a href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a>
+      <a href="project-pitfalls.html"><span>14</span>项目实战难点</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="side-nav" aria-label="章节目录">
+      <div class="side-nav-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span aria-hidden="true">/</span><a href="simulation.html">仿真与实战</a>
+            <span aria-hidden="true">/</span><span aria-current="page">单机实飞</span>
+          </nav>
+        <p class="side-label">ON THIS PAGE / 本页</p>
+        <div class="side-group">
+          <p class="side-group-label">本章目录</p>
+          <a class="side-link side-sub" href="#rfs-s2"><span class="side-num">01</span>首飞前先想清楚五件事</a>
+          <a class="side-link side-sub" href="#rfs-s8"><span class="side-num">02</span>解锁前：飞控到底在拦什么</a>
+          <a class="side-link side-sub" href="#rfs-s9"><span class="side-num">03</span>解锁与上锁：动作、自动逻辑与例外</a>
+          <a class="side-link side-sub" href="#rfs-s17"><span class="side-num">04</span>离地后的第一分钟</a>
+          <a class="side-link side-sub" href="#rfs-s18"><span class="side-num">05</span>首飞之后：按官方路线图继续</a>
+        </div>
+        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <div class="side-group">
+          <p class="side-group-label">总览</p>
+          <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">学科基础</p>
+          <a class="side-link" href="foundations.html"><span class="side-num">1–5</span>学科基础 · 总览</a>
+          <a class="side-link" href="aero.html"><span class="side-num">01</span>空气动力学</a>
+          <a class="side-link" href="control.html"><span class="side-num">02</span>无人机控制</a>
+          <a class="side-link" href="fusion.html"><span class="side-num">03</span>多源数据融合</a>
+          <a class="side-link" href="math.html"><span class="side-num">04</span>线性代数</a>
+          <a class="side-link" href="signals.html"><span class="side-num">05</span>信号与系统</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">其他页面</p>
+          <a class="side-link" href="frameworks.html"><span class="side-num">06</span>开源飞控框架</a>
+          <a class="side-link" href="gcs.html"><span class="side-num">07</span>地面站与调试</a>
+          <a class="side-link" href="checklist.html"><span class="side-num">08</span>起飞检查清单</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">仿真与实战</p>
+          <a class="side-link" href="simulation.html"><span class="side-num">09–14</span>仿真与实战 · 总览</a>
+          <a class="side-link is-current" href="real-flight-single.html" aria-current="page"><span class="side-num">09</span>单机实飞</a>
+          <a class="side-link" href="real-flight-multi.html"><span class="side-num">10</span>多机实飞</a>
+          <a class="side-link" href="sitl-single.html"><span class="side-num">11</span>SITL 仿真-单机</a>
+          <a class="side-link" href="simulink-single.html"><span class="side-num">12</span>Simulink 仿真-单机</a>
+          <a class="side-link" href="sitl-multi.html"><span class="side-num">13</span>SITL 仿真-多机</a>
+          <a class="side-link" href="project-pitfalls.html"><span class="side-num">14</span>项目实战难点</a>
+        </div>
+        <div class="side-foot">
+          <p>5 学科 · 4 固件 · 6 实战 · 5 交互实验</p>
+          <p class="side-version">KNOWLEDGE BASE · 2026.12</p>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="content-section" id="rfs">
+        <header class="section-head reveal">
+          <p class="section-index">09 / REAL FLIGHT · SINGLE</p>
+          <h1 id="rfs-s1">单机实飞：把第一次起飞变成可复现的流程</h1>
+          <p class="section-lead" id="rfs-b1">首飞能不能顺利，取决于起飞前你检查了多少件小事。这一章把 PX4 的首飞原则、ArduPilot 的解锁前检查与解锁动作串成一条可以直接照着走的流程；第一次低空悬停，只是这条流程的最后一步。</p>
+        </header>
+
+        <h3 class="sub-head reveal" id="rfs-s2">首飞前先想清楚五件事</h3>
+        <p class="reveal" id="rfs-b2">PX4 官方的《First Flight Guidelines》给出五条原则。它们读起来很朴素，但每一条背后都对应一类真实事故，而且不随固件、机型或参数改变。</p>
+        <ol class="step-list reveal">
+          <li id="rfs-b3"><span class="step-num">1</span><div><h4 id="rfs-s3">先了解法规</h4><p id="rfs-b4">许多地方对无人机飞行有严格规定：按重量、用途或机型，可能需要执照或许可。起飞前先弄清楚所在地区的飞行法规，该申请的空域提前申请。</p></div></li>
+          <li id="rfs-b5"><span class="step-num">2</span><div><h4 id="rfs-s4">选一块好场地</h4><p id="rfs-b6">开阔是第一要求：附近没有高树、山坡或建筑，否则 GNSS 接收会变差；100 米（300 英尺）内没有人；100 米内也没有房子、车辆、水面、玉米地这类「掉下来就不妙」或「掉进去就找不到」的目标。官方特别注明：100 米只是经验值，法规往往有更明确的距离要求，取更严的那个。</p></div></li>
+          <li id="rfs-b7"><span class="step-num">3</span><div><h4 id="rfs-s5">带上一位老手</h4><p id="rfs-b8">第一次飞，请一位有经验的人在场：帮你过一遍起飞前检查，出了问题能在第一时间给出判断或接管。</p></div></li>
+          <li id="rfs-b9"><span class="step-num">4</span><div><h4 id="rfs-s6">先做飞行计划</h4><p id="rfs-b10">起飞前就想好整条路线，以及飞机在哪里、以什么方式降落。首飞不需要复杂航线，但一定要有明确的起落点。</p></div></li>
+          <li id="rfs-b11"><span class="step-num">5</span><div><h4 id="rfs-s7">把损失控制在最小</h4><p id="rfs-b12">全程手动飞、全程保持视距，在没有人也没有障碍物的安全区域内活动。一旦开始失去控制且无法拉回，就在空旷处尽快落地——尽早落地远比让它飞向人群或飞远失联要好。起飞前把遥控器上的紧急开关位置摸熟，官方也建议为此专门配置一个紧急开关。</p></div></li>
+        </ol>
+
+        <h3 class="sub-head reveal" id="rfs-s8">解锁前：飞控到底在拦什么</h3>
+        <p class="reveal" id="rfs-b13">ArduPilot 在解锁时会把一组安全检查跑一遍。任何一项失败，解锁被拒绝，原因以红色文字显示在地面站 / HUD 上。未解锁期间，失败的检查大约每 30 秒重新播报一次（把 <code>ARMING_OPTIONS</code> 的 bit 1 置 1 可以关掉周期播报，只在解锁失败时提示）。红色文字的第一条通常就是当前最主要的原因：先解决它，再尝试解锁看下一条。</p>
+        <p class="reveal" id="rfs-b14">官方文档的措辞很重：<strong>绝不关闭解锁检查（<code>ARMING_SKIPCHK</code> 不为 0，旧版本中对应的是取反语义的 <code>ARMING_CHECK</code>）</strong>，台架测试除外；任何解锁失败，都必须在再次尝试飞行之前解决。下面列出首飞现场最常撞上的六条提示、它们的含义与现场该做的事——更完整的 HUD 报错速查见<a href="gcs.html">地面站与调试</a>一章。</p>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">首飞现场最常见的解锁拦截提示与处理</caption>
+            <thead>
+              <tr id="rfs-b15"><th scope="col">解锁提示</th><th scope="col">意味着什么</th><th scope="col">现场该做什么</th></tr>
+            </thead>
+            <tbody>
+              <tr id="rfs-b16"><td><code>3D Accel calibration needed</code></td><td>加速度计还没有做过校准</td><td>回到地面站完成六面校准；校准后不要改变飞控的安装方向</td></tr>
+              <tr id="rfs-b17"><td><code>Compass not calibrated</code></td><td>罗盘偏移量为零，或检测到的罗盘数量发生了变化</td><td>重新做罗盘校准；若反复出现，先检查线缆与新增的磁干扰源</td></tr>
+              <tr id="rfs-b18"><td><code>Compass offsets too high</code></td><td>罗盘偏移参数过大，通常意味着机身磁干扰</td><td>把罗盘移离金属件后重新校准；或禁用内部罗盘、按需调高 <code>COMPASS_OFFS_MAX</code></td></tr>
+              <tr id="rfs-b19"><td><code>AHRS: waiting for home</code></td><td>GPS 还没定位，没有 Home 点</td><td>到室外开阔处等卫星数稳定；确认罗盘与加计已校准，并排除可能干扰 GPS 的射频源</td></tr>
+              <tr id="rfs-b20"><td><code>Hardware safety switch</code></td><td>硬件安全开关还没按下</td><td>短按飞机上的安全开关（通常在 GPS 模块上）；除非明确知道后果，不要设置 <code>BRD_SAFETY_DEFLT=0</code></td></tr>
+              <tr id="rfs-b21"><td><code>Battery below minimum arming voltage</code></td><td>电池电压低于 <code>BATT_ARM_VOLT</code> 设定的门槛</td><td>换一块满电电池；或按所用电池修正门槛与监测参数</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal" id="rfs-b22">还有一条容易忽略的环境类检查：<code>ARMING_NEED_LOC=1</code>（「Need location」）启用后，没有有效定位就无法解锁。官方建议需要 RTL、Loiter 等依赖位置的模式时把它打开——否则飞控允许你在没有 GPS 定位时解锁，那些模式也就无从谈起。</p>
+
+        <h3 class="sub-head reveal" id="rfs-s9">解锁与上锁：动作、自动逻辑与例外</h3>
+        <p class="reveal" id="rfs-b23">ArduPilot 多旋翼在默认配置下用遥控器摇杆解锁。官方步骤本身就是一份逐项检查表：</p>
+        <ol class="step-list reveal">
+          <li id="rfs-b24"><span class="step-num">1</span><div><h4 id="rfs-s10">打开遥控器，再接电池</h4><p id="rfs-b25">先打开遥控器，然后接上 LiPo 电池。红蓝灯会闪烁几秒，此时陀螺正在校准——不要移动飞机。</p></div></li>
+          <li id="rfs-b26"><span class="step-num">2</span><div><h4 id="rfs-s11">等解锁前检查跑完</h4><p id="rfs-b27">检查自动进行；若有问题，LED 闪黄，失败原因显示在地面站上。回到上一节，把拦截项逐条处理掉。</p></div></li>
+          <li id="rfs-b28"><span class="step-num">3</span><div><h4 id="rfs-s12">确认飞行模式开关在安全模式</h4><p id="rfs-b29">拨到 Stabilize、ACRO、AltHold、Loiter 或 PosHold 之一。这是首飞该用的手动 / 自稳模式。</p></div></li>
+          <li id="rfs-b30"><span class="step-num">4</span><div><h4 id="rfs-s13">按安全开关</h4><p id="rfs-b31">如果飞控带硬件安全开关，按住直到指示灯常亮。</p></div></li>
+          <li id="rfs-b32"><span class="step-num">5</span><div><h4 id="rfs-s14">要用自主模式，先等 GPS 锁定</h4><p id="rfs-b33">计划使用 Loiter、RTL、Auto 等自主模式时，先切到 Loiter 或 PosHold，等 LED 闪绿，表示 GPS 已锁定。</p></div></li>
+          <li id="rfs-b34"><span class="step-num">6</span><div><h4 id="rfs-s15">解锁</h4><p id="rfs-b35">油门收到最低、方向舵打最右，保持 5 秒。解锁后 LED 常亮，桨开始转动。注意方向舵不要打右超过 15 秒，否则会触发 AutoTrim。</p></div></li>
+          <li id="rfs-b36"><span class="step-num">7</span><div><h4 id="rfs-s16">推油门起飞</h4><p id="rfs-b37">缓慢推油门离地，进入下一节。</p></div></li>
+        </ol>
+        <p class="reveal" id="rfs-b38">两条自动逻辑要记住：在 Stabilize、ACRO、AltHold、Loiter、PosHold 任一模式下，油门停留在最低位 15 秒，飞机会自动上锁；主动上锁的动作则是油门最低、方向舵打左保持 2 秒。如果遥控器上配置了解锁 / 上锁开关（<code>RCx_OPTION</code> 设为 153、154 或 160 解锁，设为 81、153 或 154 上锁），也可以一键完成。</p>
+        <p class="reveal" id="rfs-b39">并不是所有模式都允许解锁。AUTO 默认拒绝解锁（除非 <code>AUTO_OPTIONS</code> bit 0 置位「Allow arming in mode」）；AUTOTUNE、BRAKE、CIRCLE、FLIP、LAND、RTL、SMARTRTL、SYSID、AVOIDADSB、FOLLOW 同样不允许。GUIDED 是个例外：在地面站发 MAVLink 的 <code>DO_ARM/DISARM</code> 命令、用 Lua 脚本，或在 <code>GUID_OPTIONS</code> 开启后使用辅助开关，都可以解锁。</p>
+
+        <h3 class="sub-head reveal" id="rfs-s17">离地后的第一分钟</h3>
+        <p class="reveal" id="rfs-b40">首飞的目标不是飞得漂亮，而是把系统在真实环境里验证一遍。离地一米左右稳住，悬停几秒，同时看三件事：有没有明显的高频抖动或异响（振动与机械）；松杆后有没有持续往一个方向漂（重心、罗盘或校准）；姿态是否跟手（飞控方向与电机顺序）。任何一项不对，立刻落地、上锁，回地面站看日志——而不是升高了再试。</p>
+        <p class="reveal" id="rfs-b41">首飞也应该有计划地「浅尝辄止」：先自稳悬停，再小幅平移；GPS 锁定良好时切一次 Loiter 看定点和返航方向；确认一切正常就主动降落，不要因为「感觉不错」就把电池飞到低电量。第一次飞行的价值在于拿到一份干净的日志和一条可信的基线。</p>
+
+        <h3 class="sub-head reveal" id="rfs-s18">首飞之后：按官方路线图继续</h3>
+        <p class="reveal" id="rfs-b42">落地、上锁、拔电池之后，ArduPilot 的 <em>First Flight</em> 文档给出了一串后续步骤，它们就是首飞成功后的路线图：解锁前检查、解锁与上锁、起飞前清单、给新手的离地建议（Getting Off the Ground）、起飞油门斜率、调参（Tuning）、测量振动、设置悬停油门、Save Trim 与 AutoTrim、推力损失与偏航失衡告警、室内飞行、花式飞行。按这个顺序逐项去做，比一次性追求「调好」可靠得多。</p>
+        <div class="callout reveal">
+          <span class="callout-label">现场经验 / FIELD NOTES</span>
+          <p id="rfs-b43">几条不在官方文档里、却能显著降低首飞损失的习惯：首飞不带云台与贵重载荷；电池留出足够余量，降落用掉的不只是悬停时间；起飞点选在下风向，让意外漂移远离人和道路；上电前先确认遥控器摇杆通道方向与模式开关位置；老手的手放在遥控器模式开关附近，而不是等失控了再递遥控器。这些是经验判断，不是文档结论——但它们与「把损失控制在最小」是同一条原则。</p>
+        </div>
+
+        <div class="refs reveal">
+          <span class="refs-label">依据 / SOURCES</span>
+          首飞五条原则出自 PX4 官方文档 <a href="https://docs.px4.io/main/en/flying/first_flight_guidelines.html" target="_blank" rel="noopener">First Flight Guidelines</a>；100 米为官方标注的经验值（rule of thumb），并注明法规可能另有距离要求。解锁步骤、5 秒解锁动作、方向舵超过 15 秒触发 AutoTrim、油门最低 15 秒自动上锁、2 秒上锁动作、不允许解锁的模式表、<code>ARMING_NEED_LOC</code> 与 <code>RCx_OPTION</code> 开关值，出自 ArduPilot <a href="https://ardupilot.org/copter/docs/arming_the_motors.html" target="_blank" rel="noopener">Arming the motors</a>；解锁拦截文本与处理方式出自 <a href="https://ardupilot.org/copter/docs/common-prearm-safety-checks.html" target="_blank" rel="noopener">Pre-Arm Safety Checks</a>（表中加计、罗盘、安全开关、电池四类条目均为该页原文）；「绝不关闭解锁检查」是对官方警告的转述（<code>ARMING_SKIPCHK</code> 为当前参数名，4.7.0 之前为 <code>ARMING_CHECK</code>）；周期播报约 30 秒与 <code>ARMING_OPTIONS</code> bit 1 出自同页。首飞之后的步骤列表出自 ArduPilot <a href="https://ardupilot.org/copter/docs/flying-arducopter.html" target="_blank" rel="noopener">First Flight with Copter</a> 的目录。「现场经验」卡片内为经验判断，非文档结论。
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="章节翻页">
+          <a class="pager-link pager-prev" href="checklist.html"><span>← 上一页</span><strong>08 · 起飞检查清单</strong></a>
+          <a class="pager-link pager-next" href="real-flight-multi.html"><span>下一页 →</span><strong>10 · 多机实飞</strong></a>
+        </nav>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+                <circle cx="14" cy="14" r="5.5" />
+                <circle cx="34" cy="14" r="5.5" />
+                <circle cx="14" cy="34" r="5.5" />
+                <circle cx="34" cy="34" r="5.5" />
+                <circle cx="24" cy="24" r="3" />
+              </g>
+            </svg>
+            <div>
+              <strong>飞控实验室 · FLIGHTCORE LAB</strong>
+              <p>面向开发者与飞手的无人机飞控知识库。</p>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="官方资料链接">
+            <div>
+              <p>固件与文档</p>
+              <a href="https://docs.px4.io/" target="_blank" rel="noopener">PX4</a>
+              <a href="https://ardupilot.org/" target="_blank" rel="noopener">ArduPilot</a>
+              <a href="https://betaflight.com/" target="_blank" rel="noopener">Betaflight</a>
+              <a href="https://github.com/iNavFlight/inav" target="_blank" rel="noopener">iNAV</a>
+            </div>
+            <div>
+              <p>工具与协议</p>
+              <a href="http://qgroundcontrol.com/" target="_blank" rel="noopener">QGroundControl</a>
+              <a href="https://ardupilot.org/planner/" target="_blank" rel="noopener">Mission Planner</a>
+              <a href="https://review.px4.io/" target="_blank" rel="noopener">Flight Review</a>
+              <a href="https://mavlink.io/" target="_blank" rel="noopener">MAVLink</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-note">内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。</p>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> FLIGHTCORE LAB</span>
+          <span>BUILT FOR MAKERS · FLY RESPONSIBLY</span>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <div class="search-layer" id="siteSearch" role="dialog" aria-modal="true" aria-label="站内关键字搜索" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel">
+      <div class="search-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索全站：EKF variance、ARMING_CHECK、振动、PID…"
+               role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list"
+               aria-label="搜索关键字" />
+        <button class="search-close" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+      </div>
+      <p class="search-meta" id="searchMeta">输入关键字；多个词用空格分隔，全部命中才显示。</p>
+      <div class="search-suggest" id="searchSuggest" hidden></div>
+      <ul class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></ul>
+    </div>
+  </div>
+
+  <script src="assets/js/search-index.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

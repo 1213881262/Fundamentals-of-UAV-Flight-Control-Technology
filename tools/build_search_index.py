@@ -26,6 +26,12 @@ PAGES = [
     ("frameworks.html", "开源飞控框架", ""),
     ("gcs.html", "地面站与调试", ""),
     ("checklist.html", "起飞检查清单", ""),
+    ("real-flight-single.html", "仿真与实战", "单机实飞"),
+    ("real-flight-multi.html", "仿真与实战", "多机实飞"),
+    ("sitl-single.html", "仿真与实战", "SITL 仿真-单机"),
+    ("simulink-single.html", "仿真与实战", "Simulink 仿真-单机"),
+    ("sitl-multi.html", "仿真与实战", "SITL 仿真-多机"),
+    ("project-pitfalls.html", "仿真与实战", "项目实战难点"),
 ]
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",

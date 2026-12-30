@@ -53,6 +53,21 @@
         </div>
         <a href="frameworks.html">开源飞控框架</a>
         <a href="gcs.html">地面站与调试</a>
+        <div class="nav-item has-menu">
+          <button class="nav-menu-btn" id="simBtn" type="button" aria-expanded="false" aria-controls="simMenu" aria-haspopup="true">
+            仿真与实战
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="simMenu" hidden>
+            <a class="nav-menu-link" href="simulation.html">仿真与实战 · 总览</a>
+            <a class="nav-menu-link" href="real-flight-single.html"><span>09</span>单机实飞</a>
+            <a class="nav-menu-link" href="real-flight-multi.html"><span>10</span>多机实飞</a>
+            <a class="nav-menu-link" href="sitl-single.html"><span>11</span>SITL 仿真-单机</a>
+            <a class="nav-menu-link" href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a>
+            <a class="nav-menu-link" href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a>
+            <a class="nav-menu-link" href="project-pitfalls.html"><span>14</span>项目实战难点</a>
+          </div>
+        </div>
         <a class="top-nav-cta" href="checklist.html">起飞检查</a>
       </nav>
       <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="siteSearch" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
@@ -82,6 +97,14 @@
       <a href="frameworks.html"><span>06</span>开源飞控框架</a>
       <a href="gcs.html"><span>07</span>地面站与调试</a>
       <a href="checklist.html"><span>08</span>起飞检查清单</a>
+      <p class="mobile-nav-label">仿真与实战</p>
+      <a href="simulation.html"><span>09–14</span>仿真与实战 · 总览</a>
+      <a href="real-flight-single.html"><span>09</span>单机实飞</a>
+      <a href="real-flight-multi.html"><span>10</span>多机实飞</a>
+      <a href="sitl-single.html"><span>11</span>SITL 仿真-单机</a>
+      <a href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a>
+      <a href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a>
+      <a href="project-pitfalls.html"><span>14</span>项目实战难点</a>
     </nav>
   </header>
 
@@ -108,8 +131,18 @@
           <a class="side-link" href="gcs.html"><span class="side-num">07</span>地面站与调试</a>
           <a class="side-link" href="checklist.html"><span class="side-num">08</span>起飞检查清单</a>
         </div>
+        <div class="side-group">
+          <p class="side-group-label">仿真与实战</p>
+          <a class="side-link" href="simulation.html"><span class="side-num">09–14</span>仿真与实战 · 总览</a>
+          <a class="side-link" href="real-flight-single.html"><span class="side-num">09</span>单机实飞</a>
+          <a class="side-link" href="real-flight-multi.html"><span class="side-num">10</span>多机实飞</a>
+          <a class="side-link" href="sitl-single.html"><span class="side-num">11</span>SITL 仿真-单机</a>
+          <a class="side-link" href="simulink-single.html"><span class="side-num">12</span>Simulink 仿真-单机</a>
+          <a class="side-link" href="sitl-multi.html"><span class="side-num">13</span>SITL 仿真-多机</a>
+          <a class="side-link" href="project-pitfalls.html"><span class="side-num">14</span>项目实战难点</a>
+        </div>
         <div class="side-foot">
-          <p>5 学科 · 4 固件 · 5 交互实验</p>
+          <p>5 学科 · 4 固件 · 6 实战 · 5 交互实验</p>
           <p class="side-version">KNOWLEDGE BASE · 2026.12</p>
         </div>
       </div>
@@ -281,7 +314,7 @@
         <header class="section-head reveal">
           <p class="section-index">SITE MAP / 页面目录</p>
           <h2>从目录进入各章节</h2>
-          <p class="section-lead">全书按主题分页：学科基础回答「为什么」，开源飞控框架与地面站调试回答「怎么选、怎么调」，起飞检查作为最后一道闸门。每个章节独立成页，页内目录与上一页 / 下一页保持连续。</p>
+          <p class="section-lead">全书按主题分页：学科基础回答「为什么」，开源飞控框架与地面站调试回答「怎么选、怎么调」，起飞检查作为最后一道闸门，仿真与实战把前几部分带进 SITL 与实飞现场。每个章节独立成页，页内目录与上一页 / 下一页保持连续。</p>
         </header>
 
         <div class="dir-grid reveal">
@@ -321,6 +354,21 @@
             <p class="dir-desc">把检查清单变成肌肉记忆。勾选状态保存在本机浏览器，出发前逐项确认，未通过的项目不要靠起飞去碰运气。</p>
             <p class="subject-tags dir-tags"><span>12 项检查</span><span>勾选进度本地保存</span></p>
             <a class="dir-enter" href="checklist.html">进入本章 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="dir-card">
+            <p class="dir-kicker">SIMULATION &amp; FIELD · 6 章</p>
+            <h3><a href="simulation.html">仿真与实战</a></h3>
+            <p class="dir-desc">先在 SITL 里把飞控跑熟，再到外场把流程走稳：SITL 单机与多机、Simulink 单机仿真，以及单机 / 多机实飞和项目实战难点。仿真回答「逻辑对不对」，实飞回答「物理行不行」。</p>
+            <ol class="dir-list">
+              <li><a href="real-flight-single.html"><span>09</span>单机实飞</a></li>
+              <li><a href="real-flight-multi.html"><span>10</span>多机实飞</a></li>
+              <li><a href="sitl-single.html"><span>11</span>SITL 仿真-单机</a></li>
+              <li><a href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a></li>
+              <li><a href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a></li>
+              <li><a href="project-pitfalls.html"><span>14</span>项目实战难点</a></li>
+            </ol>
+            <a class="dir-enter" href="simulation.html">查看仿真总览 <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </section>
@@ -375,7 +423,7 @@
   </div>
   <script>
     (() => {
-      const targets = { aero: 'aero.html', control: 'control.html', fusion: 'fusion.html', math: 'math.html', signals: 'signals.html', frameworks: 'frameworks.html', gcs: 'gcs.html', checklist: 'checklist.html' };
+      const targets = { aero: 'aero.html', control: 'control.html', fusion: 'fusion.html', math: 'math.html', signals: 'signals.html', frameworks: 'frameworks.html', gcs: 'gcs.html', checklist: 'checklist.html', simulation: 'simulation.html', rfs: 'real-flight-single.html', rfm: 'real-flight-multi.html', sitl: 'sitl-single.html', simulink: 'simulink-single.html', swarm: 'sitl-multi.html', pitfalls: 'project-pitfalls.html' };
       const hash = location.hash.replace(/^#/, '').split(/[?&]/)[0];
       if (hash && Object.prototype.hasOwnProperty.call(targets, hash)) location.replace(targets[hash] + '#' + hash);
     })();

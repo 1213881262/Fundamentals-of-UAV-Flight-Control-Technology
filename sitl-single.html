@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SITL 仿真-单机 · 仿真与实战 · 飞控实验室</title>
+  <meta name="description" content="ArduPilot SITL 单机仿真：SITL 能接哪些仿真器（内置模型、RealFlight、X-Plane、FlightGear、JSBSim、JSON）、端口与数据流、sim_vehicle.py 常用参数、地面站连接与日志。" />
+  <meta name="theme-color" content="#0a0f15" />
+  <meta property="og:title" content="SITL 仿真-单机 · 仿真与实战 · 飞控实验室" />
+  <meta property="og:description" content="ArduPilot SITL 单机仿真：SITL 能接哪些仿真器（内置模型、RealFlight、X-Plane、FlightGear、JSBSim、JSON）、端口与数据流、sim_vehicle.py 常用参数、地面站连接与日志。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="飞控实验室，回到首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+            <circle cx="14" cy="14" r="5.5" />
+            <circle cx="34" cy="14" r="5.5" />
+            <circle cx="14" cy="34" r="5.5" />
+            <circle cx="34" cy="34" r="5.5" />
+            <circle cx="24" cy="24" r="3" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>飞控实验室</strong>
+          <small>FLIGHTCORE LAB</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页头导航">
+        <div class="nav-item has-menu">
+          <button class="nav-menu-btn" id="foundationsBtn" type="button" aria-expanded="false" aria-controls="foundationsMenu" aria-haspopup="true">
+            学科基础
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="foundationsMenu" hidden>
+            <a class="nav-menu-link" href="foundations.html">学科基础 · 总览</a>
+            <a class="nav-menu-link" href="aero.html"><span>01</span>空气动力学</a>
+            <a class="nav-menu-link" href="control.html"><span>02</span>无人机控制</a>
+            <a class="nav-menu-link" href="fusion.html"><span>03</span>多源数据融合</a>
+            <a class="nav-menu-link" href="math.html"><span>04</span>线性代数</a>
+            <a class="nav-menu-link" href="signals.html"><span>05</span>信号与系统</a>
+          </div>
+        </div>
+        <a href="frameworks.html">开源飞控框架</a>
+        <a href="gcs.html">地面站与调试</a>
+        <div class="nav-item has-menu is-current">
+          <button class="nav-menu-btn" id="simBtn" type="button" aria-expanded="false" aria-controls="simMenu" aria-haspopup="true">
+            仿真与实战
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="nav-menu" id="simMenu" hidden>
+            <a class="nav-menu-link" href="simulation.html">仿真与实战 · 总览</a>
+            <a class="nav-menu-link" href="real-flight-single.html"><span>09</span>单机实飞</a>
+            <a class="nav-menu-link" href="real-flight-multi.html"><span>10</span>多机实飞</a>
+            <a class="nav-menu-link" href="sitl-single.html" aria-current="page"><span>11</span>SITL 仿真-单机</a>
+            <a class="nav-menu-link" href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a>
+            <a class="nav-menu-link" href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a>
+            <a class="nav-menu-link" href="project-pitfalls.html"><span>14</span>项目实战难点</a>
+          </div>
+        </div>
+        <a class="top-nav-cta" href="checklist.html">起飞检查</a>
+      </nav>
+      <button class="search-open" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="siteSearch" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="search-open-text">搜索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
+        目录
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端目录" hidden>
+      <p class="mobile-nav-label">总览</p>
+      <a href="index.html#overview"><span>00</span>系统总览</a>
+      <p class="mobile-nav-label">学科基础</p>
+      <a href="foundations.html"><span>1–5</span>学科基础 · 总览</a>
+      <a href="aero.html"><span>01</span>空气动力学</a>
+      <a href="control.html"><span>02</span>无人机控制</a>
+      <a href="fusion.html"><span>03</span>多源数据融合</a>
+      <a href="math.html"><span>04</span>线性代数</a>
+      <a href="signals.html"><span>05</span>信号与系统</a>
+      <p class="mobile-nav-label">其他页面</p>
+      <a href="frameworks.html"><span>06</span>开源飞控框架</a>
+      <a href="gcs.html"><span>07</span>地面站与调试</a>
+      <a href="checklist.html"><span>08</span>起飞检查清单</a>
+      <p class="mobile-nav-label">仿真与实战</p>
+      <a href="simulation.html"><span>09–14</span>仿真与实战 · 总览</a>
+      <a href="real-flight-single.html"><span>09</span>单机实飞</a>
+      <a href="real-flight-multi.html"><span>10</span>多机实飞</a>
+      <a href="sitl-single.html" class="is-current" aria-current="page"><span>11</span>SITL 仿真-单机</a>
+      <a href="simulink-single.html"><span>12</span>Simulink 仿真-单机</a>
+      <a href="sitl-multi.html"><span>13</span>SITL 仿真-多机</a>
+      <a href="project-pitfalls.html"><span>14</span>项目实战难点</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="side-nav" aria-label="章节目录">
+      <div class="side-nav-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span aria-hidden="true">/</span><a href="simulation.html">仿真与实战</a>
+            <span aria-hidden="true">/</span><span aria-current="page">SITL 仿真-单机</span>
+          </nav>
+        <p class="side-label">ON THIS PAGE / 本页</p>
+        <div class="side-group">
+          <p class="side-group-label">本章目录</p>
+          <a class="side-link side-sub" href="#sitl-s2"><span class="side-num">01</span>SITL 是什么：把飞控编译成电脑上的程序</a>
+          <a class="side-link side-sub" href="#sitl-s3"><span class="side-num">02</span>SITL 能接哪些仿真器</a>
+          <a class="side-link side-sub" href="#sitl-s4"><span class="side-num">03</span>端口与数据流：另一端连到哪</a>
+          <a class="side-link side-sub" href="#sitl-s5"><span class="side-num">04</span>用 sim_vehicle.py 启动：常用参数</a>
+          <a class="side-link side-sub" href="#sitl-s6"><span class="side-num">05</span>让地面站连上 SITL</a>
+          <a class="side-link side-sub" href="#sitl-s7"><span class="side-num">06</span>日志、图表与摇杆</a>
+          <a class="side-link side-sub" href="#sitl-s8"><span class="side-num">07</span>SITL 能验证什么，不能验证什么</a>
+        </div>
+        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <div class="side-group">
+          <p class="side-group-label">总览</p>
+          <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">学科基础</p>
+          <a class="side-link" href="foundations.html"><span class="side-num">1–5</span>学科基础 · 总览</a>
+          <a class="side-link" href="aero.html"><span class="side-num">01</span>空气动力学</a>
+          <a class="side-link" href="control.html"><span class="side-num">02</span>无人机控制</a>
+          <a class="side-link" href="fusion.html"><span class="side-num">03</span>多源数据融合</a>
+          <a class="side-link" href="math.html"><span class="side-num">04</span>线性代数</a>
+          <a class="side-link" href="signals.html"><span class="side-num">05</span>信号与系统</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">其他页面</p>
+          <a class="side-link" href="frameworks.html"><span class="side-num">06</span>开源飞控框架</a>
+          <a class="side-link" href="gcs.html"><span class="side-num">07</span>地面站与调试</a>
+          <a class="side-link" href="checklist.html"><span class="side-num">08</span>起飞检查清单</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label">仿真与实战</p>
+          <a class="side-link" href="simulation.html"><span class="side-num">09–14</span>仿真与实战 · 总览</a>
+          <a class="side-link" href="real-flight-single.html"><span class="side-num">09</span>单机实飞</a>
+          <a class="side-link" href="real-flight-multi.html"><span class="side-num">10</span>多机实飞</a>
+          <a class="side-link is-current" href="sitl-single.html" aria-current="page"><span class="side-num">11</span>SITL 仿真-单机</a>
+          <a class="side-link" href="simulink-single.html"><span class="side-num">12</span>Simulink 仿真-单机</a>
+          <a class="side-link" href="sitl-multi.html"><span class="side-num">13</span>SITL 仿真-多机</a>
+          <a class="side-link" href="project-pitfalls.html"><span class="side-num">14</span>项目实战难点</a>
+        </div>
+        <div class="side-foot">
+          <p>5 学科 · 4 固件 · 6 实战 · 5 交互实验</p>
+          <p class="side-version">KNOWLEDGE BASE · 2026.12</p>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="content-section" id="sitl">
+        <header class="section-head reveal">
+          <p class="section-index">11 / SITL · SINGLE</p>
+          <h1 id="sitl-s1">SITL 仿真-单机：不接硬件，先把飞控跑起来</h1>
+          <p class="section-lead" id="sitl-b1">SITL（Software In The Loop）把飞控固件用普通的 C++ 编译器编译成电脑上的原生程序，配上内置的物理模型，就能像真机一样解锁、切模式、跑任务。这一章先回答「SITL 能接哪些仿真器」，再讲清端口和启动命令。</p>
+        </header>
+
+        <h3 class="sub-head reveal" id="sitl-s2">SITL 是什么：把飞控编译成电脑上的程序</h3>
+        <p class="reveal" id="sitl-b2">SITL 用普通的 C++ 编译器把 ArduPilot 代码构建成一个原生可执行文件，不需要任何硬件，就能在电脑上运行 Plane、Copter 或 Rover。传感器数据来自飞行动力学模型：ArduPilot 为每种载具内置了物理模型，所以大多数情况下不需要另起一个仿真器进程。也可以换成外部物理模型——JSBSim，或走 JSON 接口的 Gazebo、Webots 与自写脚本；FlightGear 则只用来「显示」飞机，不参与物理计算。</p>
+        <p class="reveal" id="sitl-b3">对开发者来说，SITL 的最大好处是桌面那一整套工具链——交互式调试器、静态分析、动态分析——都能直接用在飞控代码上，不必先烧到飞控板再说。</p>
+
+        <h3 class="sub-head reveal" id="sitl-s3">SITL 能接哪些仿真器</h3>
+        <p class="reveal" id="sitl-b4">SITL 不是非得接外部仿真器才能跑。官方把可选的后端分成这么几类（来源：<a href="https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html" target="_blank" rel="noopener"><code>ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html</code></a>）：</p>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">SITL 可接入的仿真器后端：怎么用、适合什么</caption>
+            <thead>
+              <tr id="sitl-b5"><th scope="col">后端</th><th scope="col">怎么用</th><th scope="col">适合什么</th></tr>
+            </thead>
+            <tbody>
+              <tr id="sitl-b6"><td>内置物理模型</td><td>直接跑 <code>sim_vehicle.py</code>，或用 MP 的 Simulation 页</td><td>只测逻辑、跑航线、验参数，不需要 3D 画面</td></tr>
+              <tr id="sitl-b7"><td>RealFlight</td><td><code>-f flightaxis:&lt;IP&gt;</code>，或 MP 里 Model 选 <code>flightaxis</code></td><td>有 3D 画面、能自制机型，只在 Windows 上跑</td></tr>
+              <tr id="sitl-b8"><td>X-Plane</td><td><code>-f xplane</code>，UDP 49001 / 49000</td><td>想要更好的气动和画面，支持 10 / 11 / 12</td></tr>
+              <tr id="sitl-b9"><td>FlightGear</td><td>只做显示</td><td>看姿态，不参与物理计算</td></tr>
+              <tr id="sitl-b10"><td>JSBSim</td><td>当作外部飞行动力学模型</td><td>需要独立 FDM 做对比验证</td></tr>
+              <tr id="sitl-b11"><td>JSON 接口</td><td>Gazebo、Webots、或自己写脚本</td><td>视觉仿真、避障、编队这类研究</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-head reveal" id="sitl-s4">端口与数据流：另一端连到哪</h3>
+        <p class="reveal" id="sitl-b12">一个 SITL 实例启动后，会在本机打开一组固定端口。下表是第一个实例的默认端口；用 <code>-I n</code> 再起实例时，所有端口都会加上 10×n，而且大多数端口都能在命令行里改。</p>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">SITL 第一个实例的默认端口</caption>
+            <thead>
+              <tr id="sitl-b13"><th scope="col">用途</th><th scope="col">默认端口</th><th scope="col">说明</th></tr>
+            </thead>
+            <tbody>
+              <tr id="sitl-b14"><td>SERIAL0（飞控串口 0）</td><td>TCP 5760</td><td>sim_vehicle.py 启动的 MAVProxy 从这里连上飞控；加 <code>--no-mavproxy</code> 时，它就是地面站直连的入口</td></tr>
+              <tr id="sitl-b15"><td>RC 输入</td><td>UDP 5501</td><td>遥控器 / 摇杆输入的注入通道</td></tr>
+              <tr id="sitl-b16"><td>到地面站的 MAVLink</td><td>UDP 14550</td><td>MAVProxy 把 MAVLink 转发到这里，Mission Planner / QGroundControl 在本机监听即可</td></tr>
+              <tr id="sitl-b17"><td>SERIAL1</td><td>TCP 5762</td><td>第二个地面站、伴飞电脑或模拟外设</td></tr>
+              <tr id="sitl-b18"><td>SERIAL2</td><td>TCP 5763</td><td>同上</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal" id="sitl-b19">要分清两层关系：SERIAL0 / 1 / 2 是「飞控的串口」，外部仿真器接的则是「物理模型」那一层。把内置物理模型换成 JSBSim 或 JSON 后端，地面站这一侧的端口并不变。</p>
+
+        <h3 class="sub-head reveal" id="sitl-s5">用 sim_vehicle.py 启动：常用参数</h3>
+        <p class="reveal" id="sitl-b20"><code>sim_vehicle.py</code> 会自动完成一串事情：构建当前代码分支的 SITL 固件、加载仿真模型、启动仿真器、设置环境与载具参数，并启动 MAVProxy。在载具目录（<code>ArduCopter</code> 等）下直接运行，默认就是该载具；不带任何参数、又不在载具目录里运行时，弹出的是一个图形化启动器（需要 wxPython）。</p>
+        <pre class="code-block reveal"><code># 在载具目录下启动：默认就是 Copter（默认机架 quad），起点选 Ballarat
+cd ArduCopter
+sim_vehicle.py -L Ballarat --console --map
+
+# 在仓库根目录启动：-v 指定载具，-f 指定机架
+sim_vehicle.py -v ArduPlane -f quadplane --console --map
+</code></pre>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">sim_vehicle.py 常用启动参数</caption>
+            <thead>
+              <tr id="sitl-b21"><th scope="col">参数</th><th scope="col">作用</th></tr>
+            </thead>
+            <tbody>
+              <tr id="sitl-b22"><td><code>-v ArduPlane</code></td><td>指定载具类型；在载具目录下运行时默认取目录对应的载具</td></tr>
+              <tr id="sitl-b23"><td><code>-f quadplane</code></td><td>指定机架类型。它不只加载对应参数集，还决定物理模型——QuadPlane 不选对机架型号，SITL 里就没有正确的物理模型</td></tr>
+              <tr id="sitl-b24"><td><code>-L Ballarat</code></td><td>用 <code>Tools/autotest/locations.txt</code> 里的命名地点作起点；自定义地点写到 <code>~/.config/ardupilot/locations.txt</code>，格式为 Lat,Lng,Alt,Heading（高度为 MSL 米，航向为度）</td></tr>
+              <tr id="sitl-b25"><td><code>--add-param-file=&lt;path&gt;</code></td><td>启动时追加一份参数文件，省去启动后再用地面站加载</td></tr>
+              <tr id="sitl-b26"><td><code>-w</code></td><td>清空启动目录里的 <code>eeprom.bin</code>，只用固件默认值启动</td></tr>
+              <tr id="sitl-b27"><td><code>-T</code></td><td>顺便拉起一个虚拟 AntennaTracker</td></tr>
+              <tr id="sitl-b28"><td><code>-A "--serial2=uart:/dev/ttyUSB0"</code></td><td>把真实串口设备接到某个 SERIAL 口（例如真实 GPS、OSD），可用 serial0–serial7</td></tr>
+              <tr id="sitl-b29"><td><code>--aircraft NAME</code></td><td>用命名子目录组织这次仿真的日志与参数</td></tr>
+              <tr id="sitl-b30"><td><code>--console --map</code></td><td>打开 MAVProxy 的控制台与地图窗口</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal" id="sitl-b31">关于 <code>-w</code>：SITL 把改过的参数存在启动目录的 <code>eeprom.bin</code> 里，下次启动会继续沿用；想从干净状态开始，就删掉这个文件或用 <code>-w</code>。</p>
+
+        <h3 class="sub-head reveal" id="sitl-s6">让地面站连上 SITL</h3>
+        <p class="reveal" id="sitl-b32">默认情况下 sim_vehicle.py 会连同 MAVProxy 一起启动，MAVProxy 把 MAVLink 转发到本机 UDP 14550。在 MAVProxy 提示符输入 <code>output</code> 可以看到已有输出，通常有 <code>127.0.0.1:14550</code> 与 <code>127.0.0.1:14551</code> 两条：Mission Planner 选 UDP、端口 14550 即可。要转给另一台电脑上的地面站，就在 MAVProxy 里追加一条输出：</p>
+        <pre class="code-block reveal"><code>GUIDED&gt; output add 192.168.14.82:14550
+</code></pre>
+        <p class="reveal" id="sitl-b33">不想用 MAVProxy 时加 <code>--no-mavproxy</code>：SITL 会自己在 TCP 5760 上等地面站连进来，Mission Planner / QGroundControl 选 TCP，地址填 127.0.0.1（或运行 SITL 的机器 IP），端口 5760。要走 UDP，则让 SERIAL0 主动把心跳发给地面站：</p>
+        <pre class="code-block reveal"><code>sim_vehicle.py -A "--serial0=udpclient:&lt;gcs ip&gt;:14550" --console --map
+</code></pre>
+        <p class="reveal" id="sitl-b34">其中 <code>&lt;gcs ip&gt;</code> 在地面站与 SITL 同机时填 127.0.0.1，否则填地面站电脑的 IP。</p>
+
+        <h3 class="sub-head reveal" id="sitl-s7">日志、图表与摇杆</h3>
+        <p class="reveal" id="sitl-b35">SITL 同时支持 Block 日志和与真机相同的 SD 卡 DataFlash 日志。SD 卡日志保存在启动目录的 <code>logs/</code> 子目录（用 Mission Planner 的 Simulation 功能启动时，在它的 sitl/logs 目录），Block 日志在 <code>blackbox.bin</code>。推荐加 <code>--aircraft NAME</code>：会建一个同名子目录，每次仿真一个独立的运行目录，连同当次参数、下载的航点与地理围栏一起保存。日志也可以照常经 MAVLink 从地面站下载，但直接读 <code>logs/</code> 里模拟 SD 卡的日志通常更方便。</p>
+        <pre class="code-block reveal"><code>module load graph
+graph RC_CHANNELS.channel3_raw
+module load joystick
+</code></pre>
+        <p class="reveal" id="sitl-b36">在 MAVProxy 里 <code>module load graph</code> 之后，可以用 <code>graph</code> 命令画输入的输出与内部变量，例如把 RC 通道 3 的原始输入画出来；<code>graph</code> 后面连按两次 Tab 会列出可补全的字段名。摇杆方面，接 USB 转接线的遥控器、RealFlight InterLink 手柄或普通手柄都可以：MAVProxy 里 <code>module load joystick</code> 加载摇杆模块；Mission Planner 里则在 DATA 页的 Actions 标签点击 Joystick，配置轴与按键后启用。</p>
+
+        <h3 class="sub-head reveal" id="sitl-s8">SITL 能验证什么，不能验证什么</h3>
+        <p class="reveal" id="sitl-b37">SITL 跑的是和真机同一份飞控代码，所以它能替你验证「条件 → 动作」的逻辑：解锁前检查、模式切换条件、失效保护是否按预期触发、任务航点与命令的执行顺序、MAVLink 命令流、日志字段是否按你理解的方式记录。它验证不了物理世界：真实振动与噪声、磁干扰、电源跌落、桨与机架的效率差异、传感器延迟——这些只能在实机或更高保真的外部仿真器上暴露出来。</p>
+        <div class="callout reveal">
+          <span class="callout-label">经验判断 / EXPERIENCE</span>
+          <p id="sitl-b38">一条实用的分工：凡是「条件 → 动作」的逻辑问题，先在 SITL 里复现；凡是「物理量、噪声、延迟」的问题，别指望 SITL 给你答案。第 14 章会把这条落差展开。</p>
+        </div>
+
+        <div class="refs reveal">
+          <span class="refs-label">依据 / SOURCES</span>
+          SITL 的编译方式、内置物理模型、端口表与「<code>-I n</code> 给所有端口加 10×n」出自 ArduPilot <a href="https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html" target="_blank" rel="noopener">SITL Simulator (Software in the Loop)</a>；「SITL 能接哪些仿真器」表整理自同一页面及其链接的 <a href="https://ardupilot.org/dev/docs/sitl-with-xplane.html" target="_blank" rel="noopener">X-Plane</a>、<a href="https://ardupilot.org/dev/docs/sitl-with-realflight.html" target="_blank" rel="noopener">RealFlight</a>、<a href="https://ardupilot.org/dev/docs/sitl-with-jsbsim.html" target="_blank" rel="noopener">JSBSim</a>、<a href="https://ardupilot.org/dev/docs/sitl-with-JSON.html" target="_blank" rel="noopener">JSON interface</a> 等页面；X-Plane 行与 JSBSim 行可对照各自页面（SITL 在 UDP 49001 监听 X-Plane 数据、向 49000 发送指令，支持 X-Plane 10 / 11 / 12；JSBSim 的启动写法为 <code>-f jsbsim:MyModel</code>，模型放在 <code>Tools/autotest/aircraft/</code>）。启动参数、GUI 启动器、地点文件、<code>eeprom.bin</code> 与 <code>-w</code>、<code>-T</code>、<code>-A</code> 真实串口、<code>--no-mavproxy</code>、UDP 转发与 <code>output add</code>、日志目录、graph 与 joystick 出自 <a href="https://ardupilot.org/dev/docs/using-sitl-for-ardupilot-testing.html" target="_blank" rel="noopener">Using SITL for ArduPilot Testing</a>。
+          <br><strong>对原表的更正：</strong>「RealFlight」一行的「怎么用」原写作「<code>-Mflightaxis</code>，或 MP 里 Model 选 flightaxis」。核对官方 <a href="https://ardupilot.org/dev/docs/sitl-with-realflight.html" target="_blank" rel="noopener">RealFlight 页面</a> 与 <code>Tools/autotest/sim_vehicle.py</code>（Copter-4.6.3）：<code>-M</code> 是 <code>--mavlink-gimbal</code>（第 1206 行），与仿真模型无关；覆盖仿真模型的选项是 <code>--model</code>（第 1243 行）；官方给出的启动方式是 <code>sim_vehicle.py -f flightaxis:127.0.0.1 --map --console</code>（WSL1）或 <code>-f flightaxis:&lt;网关 IP&gt;</code>（WSL2），Mission Planner 里则是 Model 下拉框选 <code>flightaxis</code>。本页正文已按核实后的写法给出。
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="章节翻页">
+          <a class="pager-link pager-prev" href="real-flight-multi.html"><span>← 上一页</span><strong>10 · 多机实飞</strong></a>
+          <a class="pager-link pager-next" href="simulink-single.html"><span>下一页 →</span><strong>12 · Simulink 仿真-单机</strong></a>
+        </nav>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14 34 34M34 14 14 34" opacity=".45" />
+                <circle cx="14" cy="14" r="5.5" />
+                <circle cx="34" cy="14" r="5.5" />
+                <circle cx="14" cy="34" r="5.5" />
+                <circle cx="34" cy="34" r="5.5" />
+                <circle cx="24" cy="24" r="3" />
+              </g>
+            </svg>
+            <div>
+              <strong>飞控实验室 · FLIGHTCORE LAB</strong>
+              <p>面向开发者与飞手的无人机飞控知识库。</p>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="官方资料链接">
+            <div>
+              <p>固件与文档</p>
+              <a href="https://docs.px4.io/" target="_blank" rel="noopener">PX4</a>
+              <a href="https://ardupilot.org/" target="_blank" rel="noopener">ArduPilot</a>
+              <a href="https://betaflight.com/" target="_blank" rel="noopener">Betaflight</a>
+              <a href="https://github.com/iNavFlight/inav" target="_blank" rel="noopener">iNAV</a>
+            </div>
+            <div>
+              <p>工具与协议</p>
+              <a href="http://qgroundcontrol.com/" target="_blank" rel="noopener">QGroundControl</a>
+              <a href="https://ardupilot.org/planner/" target="_blank" rel="noopener">Mission Planner</a>
+              <a href="https://review.px4.io/" target="_blank" rel="noopener">Flight Review</a>
+              <a href="https://mavlink.io/" target="_blank" rel="noopener">MAVLink</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-note">内容基于公开技术资料整理，参数与操作以各项目官方文档为准。飞行前请遵守当地空域法规，远离人群与敏感设施。</p>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> FLIGHTCORE LAB</span>
+          <span>BUILT FOR MAKERS · FLY RESPONSIBLY</span>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <div class="search-layer" id="siteSearch" role="dialog" aria-modal="true" aria-label="站内关键字搜索" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel">
+      <div class="search-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="m12.5 12.5 3.9 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索全站：EKF variance、ARMING_CHECK、振动、PID…"
+               role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list"
+               aria-label="搜索关键字" />
+        <button class="search-close" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+      </div>
+      <p class="search-meta" id="searchMeta">输入关键字；多个词用空格分隔，全部命中才显示。</p>
+      <div class="search-suggest" id="searchSuggest" hidden></div>
+      <ul class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></ul>
+    </div>
+  </div>
+
+  <script src="assets/js/search-index.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
