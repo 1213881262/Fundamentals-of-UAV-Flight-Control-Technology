@@ -254,7 +254,7 @@
           <li id="pitfalls-b28"><span class="step-num">2</span><div><h4 id="pitfalls-s15">压力与切换测试（独立测试组执行）</h4><p id="pitfalls-b29">不要只测单机顺风飞行：至少把目标编队数量全部开机并同时开启遥测回传，模拟 15%–30% 丢包与主链断开，记录指令延迟、界面卡顿和恢复重连耗时。15%–30% 是建议的测试条件，不是标准阈值。</p></div></li>
           <li id="pitfalls-b30"><span class="step-num">3</span><div><h4 id="pitfalls-s16">权限与安全检查（安全员核验）</h4><p id="pitfalls-b31">验证两个席位同时发送冲突指令时的仲裁机制，确认是否启用消息签名或等价链路加密认证，防止误操作或外部串扰。</p></div></li>
         </ol>
-        <p class="reveal" id="pitfalls-b32">多机本身的系统 ID、链路分组与逐架起飞流程在<a href="real-flight-multi.html">第 10 章</a>与<a href="sitl-multi.html">第 13 章</a>；本节补的是它们之上的异构集成层：协议边界、权限状态与降级行为。</p>
+        <p class="reveal" id="pitfalls-b32">多机实飞（<a href="real-flight-multi.html">第 10 章</a>）与 SITL 仿真-多机（<a href="sitl-multi.html">第 13 章</a>）目前为预留章节、内容待编写；本节先给出它们之上的异构集成层检查单：协议边界、权限状态与降级行为。</p>
 
         <h3 class="sub-head reveal" id="pitfalls-s17">从仿真到实飞的落差</h3>
         <p class="reveal" id="pitfalls-b33">仿真能验证逻辑，验证不了物理。把这句话拆开，落差集中在四处：传感器噪声与延迟（仿真里是理想模型）、振动与磁干扰（仿真里没有）、执行器响应与饱和（仿真里是理想模型）、以及操作流程本身——它只有在现场才会被真正练到。</p>

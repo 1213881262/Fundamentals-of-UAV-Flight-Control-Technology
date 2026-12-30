@@ -5,10 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>单机实飞 · 仿真与实战 · 飞控实验室</title>
-  <meta name="description" content="单机实飞：首飞五原则、ArduPilot 解锁前检查与常见拦截、解锁与上锁动作、离地后的第一分钟，以及首飞之后的官方路线图。" />
+  <meta name="description" content="单机实飞：仿真与实战预留章节，目录与页面结构已就位，正文内容待编写。" />
   <meta name="theme-color" content="#0a0f15" />
   <meta property="og:title" content="单机实飞 · 仿真与实战 · 飞控实验室" />
-  <meta property="og:description" content="单机实飞：首飞五原则、ArduPilot 解锁前检查与常见拦截、解锁与上锁动作、离地后的第一分钟，以及首飞之后的官方路线图。" />
+  <meta property="og:description" content="单机实飞：仿真与实战预留章节，目录与页面结构已就位，正文内容待编写。" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/css/main.css" />
@@ -116,16 +116,7 @@
             <span aria-hidden="true">/</span><a href="simulation.html">仿真与实战</a>
             <span aria-hidden="true">/</span><span aria-current="page">单机实飞</span>
           </nav>
-        <p class="side-label">ON THIS PAGE / 本页</p>
-        <div class="side-group">
-          <p class="side-group-label">本章目录</p>
-          <a class="side-link side-sub" href="#rfs-s2"><span class="side-num">01</span>首飞前先想清楚五件事</a>
-          <a class="side-link side-sub" href="#rfs-s8"><span class="side-num">02</span>解锁前：飞控到底在拦什么</a>
-          <a class="side-link side-sub" href="#rfs-s9"><span class="side-num">03</span>解锁与上锁：动作、自动逻辑与例外</a>
-          <a class="side-link side-sub" href="#rfs-s17"><span class="side-num">04</span>离地后的第一分钟</a>
-          <a class="side-link side-sub" href="#rfs-s18"><span class="side-num">05</span>首飞之后：按官方路线图继续</a>
-        </div>
-        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <p class="side-label">ALL PAGES / 全书</p>
         <div class="side-group">
           <p class="side-group-label">总览</p>
           <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
@@ -166,70 +157,15 @@
       <section class="content-section" id="rfs">
         <header class="section-head reveal">
           <p class="section-index">09 / REAL FLIGHT · SINGLE</p>
-          <h1 id="rfs-s1">单机实飞：把第一次起飞变成可复现的流程</h1>
-          <p class="section-lead" id="rfs-b1">首飞能不能顺利，取决于起飞前你检查了多少件小事。这一章把 PX4 的首飞原则、ArduPilot 的解锁前检查与解锁动作串成一条可以直接照着走的流程；第一次低空悬停，只是这条流程的最后一步。</p>
+          <h1 id="rfs-s1">单机实飞</h1>
+          <p class="section-lead" id="rfs-b1">本章为预留章节：页面与目录结构已就位，正文内容待编写。</p>
         </header>
 
-        <h3 class="sub-head reveal" id="rfs-s2">首飞前先想清楚五件事</h3>
-        <p class="reveal" id="rfs-b2">PX4 官方的《First Flight Guidelines》给出五条原则。它们读起来很朴素，但每一条背后都对应一类真实事故，而且不随固件、机型或参数改变。</p>
-        <ol class="step-list reveal">
-          <li id="rfs-b3"><span class="step-num">1</span><div><h4 id="rfs-s3">先了解法规</h4><p id="rfs-b4">许多地方对无人机飞行有严格规定：按重量、用途或机型，可能需要执照或许可。起飞前先弄清楚所在地区的飞行法规，该申请的空域提前申请。</p></div></li>
-          <li id="rfs-b5"><span class="step-num">2</span><div><h4 id="rfs-s4">选一块好场地</h4><p id="rfs-b6">开阔是第一要求：附近没有高树、山坡或建筑，否则 GNSS 接收会变差；100 米（300 英尺）内没有人；100 米内也没有房子、车辆、水面、玉米地这类「掉下来就不妙」或「掉进去就找不到」的目标。官方特别注明：100 米只是经验值，法规往往有更明确的距离要求，取更严的那个。</p></div></li>
-          <li id="rfs-b7"><span class="step-num">3</span><div><h4 id="rfs-s5">带上一位老手</h4><p id="rfs-b8">第一次飞，请一位有经验的人在场：帮你过一遍起飞前检查，出了问题能在第一时间给出判断或接管。</p></div></li>
-          <li id="rfs-b9"><span class="step-num">4</span><div><h4 id="rfs-s6">先做飞行计划</h4><p id="rfs-b10">起飞前就想好整条路线，以及飞机在哪里、以什么方式降落。首飞不需要复杂航线，但一定要有明确的起落点。</p></div></li>
-          <li id="rfs-b11"><span class="step-num">5</span><div><h4 id="rfs-s7">把损失控制在最小</h4><p id="rfs-b12">全程手动飞、全程保持视距，在没有人也没有障碍物的安全区域内活动。一旦开始失去控制且无法拉回，就在空旷处尽快落地——尽早落地远比让它飞向人群或飞远失联要好。起飞前把遥控器上的紧急开关位置摸熟，官方也建议为此专门配置一个紧急开关。</p></div></li>
-        </ol>
-
-        <h3 class="sub-head reveal" id="rfs-s8">解锁前：飞控到底在拦什么</h3>
-        <p class="reveal" id="rfs-b13">ArduPilot 在解锁时会把一组安全检查跑一遍。任何一项失败，解锁被拒绝，原因以红色文字显示在地面站 / HUD 上。未解锁期间，失败的检查大约每 30 秒重新播报一次（把 <code>ARMING_OPTIONS</code> 的 bit 1 置 1 可以关掉周期播报，只在解锁失败时提示）。红色文字的第一条通常就是当前最主要的原因：先解决它，再尝试解锁看下一条。</p>
-        <p class="reveal" id="rfs-b14">官方文档的措辞很重：<strong>绝不关闭解锁检查（<code>ARMING_SKIPCHK</code> 不为 0，旧版本中对应的是取反语义的 <code>ARMING_CHECK</code>）</strong>，台架测试除外；任何解锁失败，都必须在再次尝试飞行之前解决。下面列出首飞现场最常撞上的六条提示、它们的含义与现场该做的事——更完整的 HUD 报错速查见<a href="gcs.html">地面站与调试</a>一章。</p>
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">首飞现场最常见的解锁拦截提示与处理</caption>
-            <thead>
-              <tr id="rfs-b15"><th scope="col">解锁提示</th><th scope="col">意味着什么</th><th scope="col">现场该做什么</th></tr>
-            </thead>
-            <tbody>
-              <tr id="rfs-b16"><td><code>3D Accel calibration needed</code></td><td>加速度计还没有做过校准</td><td>回到地面站完成六面校准；校准后不要改变飞控的安装方向</td></tr>
-              <tr id="rfs-b17"><td><code>Compass not calibrated</code></td><td>罗盘偏移量为零，或检测到的罗盘数量发生了变化</td><td>重新做罗盘校准；若反复出现，先检查线缆与新增的磁干扰源</td></tr>
-              <tr id="rfs-b18"><td><code>Compass offsets too high</code></td><td>罗盘偏移参数过大，通常意味着机身磁干扰</td><td>把罗盘移离金属件后重新校准；或禁用内部罗盘、按需调高 <code>COMPASS_OFFS_MAX</code></td></tr>
-              <tr id="rfs-b19"><td><code>AHRS: waiting for home</code></td><td>GPS 还没定位，没有 Home 点</td><td>到室外开阔处等卫星数稳定；确认罗盘与加计已校准，并排除可能干扰 GPS 的射频源</td></tr>
-              <tr id="rfs-b20"><td><code>Hardware safety switch</code></td><td>硬件安全开关还没按下</td><td>短按飞机上的安全开关（通常在 GPS 模块上）；除非明确知道后果，不要设置 <code>BRD_SAFETY_DEFLT=0</code></td></tr>
-              <tr id="rfs-b21"><td><code>Battery below minimum arming voltage</code></td><td>电池电压低于 <code>BATT_ARM_VOLT</code> 设定的门槛</td><td>换一块满电电池；或按所用电池修正门槛与监测参数</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="reveal" id="rfs-b22">还有一条容易忽略的环境类检查：<code>ARMING_NEED_LOC=1</code>（「Need location」）启用后，没有有效定位就无法解锁。官方建议需要 RTL、Loiter 等依赖位置的模式时把它打开——否则飞控允许你在没有 GPS 定位时解锁，那些模式也就无从谈起。</p>
-
-        <h3 class="sub-head reveal" id="rfs-s9">解锁与上锁：动作、自动逻辑与例外</h3>
-        <p class="reveal" id="rfs-b23">ArduPilot 多旋翼在默认配置下用遥控器摇杆解锁。官方步骤本身就是一份逐项检查表：</p>
-        <ol class="step-list reveal">
-          <li id="rfs-b24"><span class="step-num">1</span><div><h4 id="rfs-s10">打开遥控器，再接电池</h4><p id="rfs-b25">先打开遥控器，然后接上 LiPo 电池。红蓝灯会闪烁几秒，此时陀螺正在校准——不要移动飞机。</p></div></li>
-          <li id="rfs-b26"><span class="step-num">2</span><div><h4 id="rfs-s11">等解锁前检查跑完</h4><p id="rfs-b27">检查自动进行；若有问题，LED 闪黄，失败原因显示在地面站上。回到上一节，把拦截项逐条处理掉。</p></div></li>
-          <li id="rfs-b28"><span class="step-num">3</span><div><h4 id="rfs-s12">确认飞行模式开关在安全模式</h4><p id="rfs-b29">拨到 Stabilize、ACRO、AltHold、Loiter 或 PosHold 之一。这是首飞该用的手动 / 自稳模式。</p></div></li>
-          <li id="rfs-b30"><span class="step-num">4</span><div><h4 id="rfs-s13">按安全开关</h4><p id="rfs-b31">如果飞控带硬件安全开关，按住直到指示灯常亮。</p></div></li>
-          <li id="rfs-b32"><span class="step-num">5</span><div><h4 id="rfs-s14">要用自主模式，先等 GPS 锁定</h4><p id="rfs-b33">计划使用 Loiter、RTL、Auto 等自主模式时，先切到 Loiter 或 PosHold，等 LED 闪绿，表示 GPS 已锁定。</p></div></li>
-          <li id="rfs-b34"><span class="step-num">6</span><div><h4 id="rfs-s15">解锁</h4><p id="rfs-b35">油门收到最低、方向舵打最右，保持 5 秒。解锁后 LED 常亮，桨开始转动。注意方向舵不要打右超过 15 秒，否则会触发 AutoTrim。</p></div></li>
-          <li id="rfs-b36"><span class="step-num">7</span><div><h4 id="rfs-s16">推油门起飞</h4><p id="rfs-b37">缓慢推油门离地，进入下一节。</p></div></li>
-        </ol>
-        <p class="reveal" id="rfs-b38">两条自动逻辑要记住：在 Stabilize、ACRO、AltHold、Loiter、PosHold 任一模式下，油门停留在最低位 15 秒，飞机会自动上锁；主动上锁的动作则是油门最低、方向舵打左保持 2 秒。如果遥控器上配置了解锁 / 上锁开关（<code>RCx_OPTION</code> 设为 153、154 或 160 解锁，设为 81、153 或 154 上锁），也可以一键完成。</p>
-        <p class="reveal" id="rfs-b39">并不是所有模式都允许解锁。AUTO 默认拒绝解锁（除非 <code>AUTO_OPTIONS</code> bit 0 置位「Allow arming in mode」）；AUTOTUNE、BRAKE、CIRCLE、FLIP、LAND、RTL、SMARTRTL、SYSID、AVOIDADSB、FOLLOW 同样不允许。GUIDED 是个例外：在地面站发 MAVLink 的 <code>DO_ARM/DISARM</code> 命令、用 Lua 脚本，或在 <code>GUID_OPTIONS</code> 开启后使用辅助开关，都可以解锁。</p>
-
-        <h3 class="sub-head reveal" id="rfs-s17">离地后的第一分钟</h3>
-        <p class="reveal" id="rfs-b40">首飞的目标不是飞得漂亮，而是把系统在真实环境里验证一遍。离地一米左右稳住，悬停几秒，同时看三件事：有没有明显的高频抖动或异响（振动与机械）；松杆后有没有持续往一个方向漂（重心、罗盘或校准）；姿态是否跟手（飞控方向与电机顺序）。任何一项不对，立刻落地、上锁，回地面站看日志——而不是升高了再试。</p>
-        <p class="reveal" id="rfs-b41">首飞也应该有计划地「浅尝辄止」：先自稳悬停，再小幅平移；GPS 锁定良好时切一次 Loiter 看定点和返航方向；确认一切正常就主动降落，不要因为「感觉不错」就把电池飞到低电量。第一次飞行的价值在于拿到一份干净的日志和一条可信的基线。</p>
-
-        <h3 class="sub-head reveal" id="rfs-s18">首飞之后：按官方路线图继续</h3>
-        <p class="reveal" id="rfs-b42">落地、上锁、拔电池之后，ArduPilot 的 <em>First Flight</em> 文档给出了一串后续步骤，它们就是首飞成功后的路线图：解锁前检查、解锁与上锁、起飞前清单、给新手的离地建议（Getting Off the Ground）、起飞油门斜率、调参（Tuning）、测量振动、设置悬停油门、Save Trim 与 AutoTrim、推力损失与偏航失衡告警、室内飞行、花式飞行。按这个顺序逐项去做，比一次性追求「调好」可靠得多。</p>
         <div class="callout reveal">
-          <span class="callout-label">现场经验 / FIELD NOTES</span>
-          <p id="rfs-b43">几条不在官方文档里、却能显著降低首飞损失的习惯：首飞不带云台与贵重载荷；电池留出足够余量，降落用掉的不只是悬停时间；起飞点选在下风向，让意外漂移远离人和道路；上电前先确认遥控器摇杆通道方向与模式开关位置；老手的手放在遥控器模式开关附近，而不是等失控了再递遥控器。这些是经验判断，不是文档结论——但它们与「把损失控制在最小」是同一条原则。</p>
+          <span class="callout-label">待编写 / PLACEHOLDER</span>
+          <p id="rfs-b2">应要求，本章不自动填充内容。正文待编写，完成后将按本站体例补充小节、清单、图表与「依据 / SOURCES」。</p>
         </div>
 
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          首飞五条原则出自 PX4 官方文档 <a href="https://docs.px4.io/main/en/flying/first_flight_guidelines.html" target="_blank" rel="noopener">First Flight Guidelines</a>；100 米为官方标注的经验值（rule of thumb），并注明法规可能另有距离要求。解锁步骤、5 秒解锁动作、方向舵超过 15 秒触发 AutoTrim、油门最低 15 秒自动上锁、2 秒上锁动作、不允许解锁的模式表、<code>ARMING_NEED_LOC</code> 与 <code>RCx_OPTION</code> 开关值，出自 ArduPilot <a href="https://ardupilot.org/copter/docs/arming_the_motors.html" target="_blank" rel="noopener">Arming the motors</a>；解锁拦截文本与处理方式出自 <a href="https://ardupilot.org/copter/docs/common-prearm-safety-checks.html" target="_blank" rel="noopener">Pre-Arm Safety Checks</a>（表中加计、罗盘、安全开关、电池四类条目均为该页原文）；「绝不关闭解锁检查」是对官方警告的转述（<code>ARMING_SKIPCHK</code> 为当前参数名，4.7.0 之前为 <code>ARMING_CHECK</code>）；周期播报约 30 秒与 <code>ARMING_OPTIONS</code> bit 1 出自同页。首飞之后的步骤列表出自 ArduPilot <a href="https://ardupilot.org/copter/docs/flying-arducopter.html" target="_blank" rel="noopener">First Flight with Copter</a> 的目录。「现场经验」卡片内为经验判断，非文档结论。
-        </div>
       </section>
 
         <nav class="pager" aria-label="章节翻页">

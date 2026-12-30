@@ -5,10 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SITL 仿真-多机 · 仿真与实战 · 飞控实验室</title>
-  <meta name="description" content="SITL 多机仿真：ArduPilot Swarming（--count、--auto-sysid、--auto-offset-line、--mcast、--swarm 队形文件），以及 PX4 的 Gazebo、Gazebo Classic、SIH、FlightGear 四条多机路线。" />
+  <meta name="description" content="SITL 仿真-多机：仿真与实战预留章节，目录与页面结构已就位，正文内容待编写。" />
   <meta name="theme-color" content="#0a0f15" />
   <meta property="og:title" content="SITL 仿真-多机 · 仿真与实战 · 飞控实验室" />
-  <meta property="og:description" content="SITL 多机仿真：ArduPilot Swarming（--count、--auto-sysid、--auto-offset-line、--mcast、--swarm 队形文件），以及 PX4 的 Gazebo、Gazebo Classic、SIH、FlightGear 四条多机路线。" />
+  <meta property="og:description" content="SITL 仿真-多机：仿真与实战预留章节，目录与页面结构已就位，正文内容待编写。" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/css/main.css" />
@@ -116,19 +116,7 @@
             <span aria-hidden="true">/</span><a href="simulation.html">仿真与实战</a>
             <span aria-hidden="true">/</span><span aria-current="page">SITL 仿真-多机</span>
           </nav>
-        <p class="side-label">ON THIS PAGE / 本页</p>
-        <div class="side-group">
-          <p class="side-group-label">本章目录</p>
-          <a class="side-link side-sub" href="#swarm-s2"><span class="side-num">01</span>ArduPilot Swarming：一条命令起一支队伍</a>
-          <a class="side-link side-sub" href="#swarm-s3"><span class="side-num">02</span>自定义队形：--swarm 配置文件</a>
-          <a class="side-link side-sub" href="#swarm-s4"><span class="side-num">03</span>控制多机与端口：每个实例都是独立的</a>
-          <a class="side-link side-sub" href="#swarm-s5"><span class="side-num">04</span>PX4 多机仿真：四条路线怎么选</a>
-          <a class="side-link side-sub" href="#swarm-s6"><span class="side-num">05</span>Gazebo（Gz）：-i 实例号与 ROS 2 多机</a>
-          <a class="side-link side-sub" href="#swarm-s7"><span class="side-num">06</span>Gazebo Classic：sitl_multiple_run.sh</a>
-          <a class="side-link side-sub" href="#swarm-s8"><span class="side-num">07</span>SIH：最轻的多机方案</a>
-          <a class="side-link side-sub" href="#swarm-s9"><span class="side-num">08</span>多机仿真经验</a>
-        </div>
-        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <p class="side-label">ALL PAGES / 全书</p>
         <div class="side-group">
           <p class="side-group-label">总览</p>
           <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
@@ -169,121 +157,15 @@
       <section class="content-section" id="swarm">
         <header class="section-head reveal">
           <p class="section-index">13 / SITL · MULTI</p>
-          <h1 id="swarm-s1">SITL 仿真-多机：一条命令拉起一支编队</h1>
-          <p class="section-lead" id="swarm-b1">一条 sim_vehicle.py 命令就能在桌面上拉起 5 架 ArduPilot 四旋翼：每架有自己的系统 ID、起始位置和 MAVLink 链路。PX4 一侧则在 Gazebo、Gazebo Classic、SIH、FlightGear 之间做取舍——精度、规模与资源占用各不相同。</p>
+          <h1 id="swarm-s1">SITL 仿真-多机</h1>
+          <p class="section-lead" id="swarm-b1">本章为预留章节：页面与目录结构已就位，正文内容待编写。</p>
         </header>
 
-        <h3 class="sub-head reveal" id="swarm-s2">ArduPilot Swarming：一条命令起一支队伍</h3>
-        <p class="reveal" id="swarm-b2">SITL 支持用一条命令启动多架同类型载具（官方称这项功能为 Swarming），并且只支持同一种载具类型。多机时每架都要有唯一的系统 ID（<code>MAV_SYSID</code>），最省事的办法是加 <code>--auto-sysid</code>；数量用 <code>--count</code> 指定。如果不指定位置，所有飞机会叠在同一个默认起点上。</p>
-        <p class="reveal" id="swarm-b3">把飞机错开有两条路。一是「偏移线」：<code>--auto-offset-line 90,10</code> 让飞机沿航向 90° 的直线排开、间距 10 米，也就是东西向展开。二是下一节的队形文件。两种方式都必须显式给出 <code>--location</code>。想在所有飞机之间互发 MAVLink 数据，再加 <code>--mcast</code>。全部拼起来就是官方给出的 5 机示例：</p>
-        <pre class="code-block reveal"><code>sim_vehicle.py -v Copter --map --console --count 5 --auto-sysid --location CMAC --auto-offset-line 90,10 --mcast
-</code></pre>
-
-        <h3 class="sub-head reveal" id="swarm-s3">自定义队形：--swarm 配置文件</h3>
-        <p class="reveal" id="swarm-b4">要排出非直线的队形、或给每架飞机不同的初始航向，就用 <code>--swarm</code> 指向一份队形配置文件。仓库里的示例是 <code>Tools/autotest/swarminit.txt</code>：它允许为每架飞机分别指定 ENU 偏移和初始绝对航向，文件格式写在文件的头部注释里。</p>
-        <pre class="code-block reveal"><code>sim_vehicle.py -v Copter --map --console --count 5 --auto-sysid --location CMAC --swarm Tools/autotest/swarminit.txt
-</code></pre>
-        <p class="reveal" id="swarm-b5">注意示例里的 <code>--count</code>、<code>--location</code>、<code>--auto-sysid</code> 一个都不能少：队形文件只规定每架飞机的偏移与航向，不负责数量与身份。</p>
-
-        <h3 class="sub-head reveal" id="swarm-s4">控制多机与端口：每个实例都是独立的</h3>
-        <p class="reveal" id="swarm-b6">每个 SITL 实例都是独立进程，各自监听一组默认端口；第 n 个实例（<code>-I n</code>）的所有端口在默认值上加 10×n（见第 11 章的端口表）。所以多机时，实例 0 的 SERIAL0 是 TCP 5760，实例 1 是 5770，以此类推；看懂了端口规则，地面站就可以直连其中任意一架。</p>
-        <p class="reveal" id="swarm-b7">控制整支队伍的方法，官方指向 <a href="https://ardupilot.org/mavproxy/docs/getting_started/multi.html" target="_blank" rel="noopener">MAVProxy 的 Multiple Vehicle Guide</a>：它说明如何用 MAVProxy 管理多个实例、逐个切换并发送指令，具体命令以该指南为准。</p>
-
-        <h3 class="sub-head reveal" id="swarm-s5">PX4 多机仿真：四条路线怎么选</h3>
-        <p class="reveal" id="swarm-b8">PX4 的多机仿真有四条路线。官方给出的取舍逻辑是：选哪条取决于要仿的载具、仿真要多「真」、以及同时要跑多少架。</p>
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">PX4 四种多机仿真方案的取舍</caption>
-            <thead>
-              <tr id="swarm-b9"><th scope="col">方案</th><th scope="col">精度与资源</th><th scope="col">规模与机型</th><th scope="col">平台与限制</th></tr>
-            </thead>
-            <tbody>
-              <tr id="swarm-b10"><td>FlightGear</td><td>精度最高、资源最重</td><td>一次能跑的架数最少；支持混合不同载具类型</td><td>社区维护（ThunderFly 的 flightgear-multi 分支）；FlightGear 单线程且气动解算吃内存，多机往往要分到多台电脑</td></tr>
-              <tr id="swarm-b11"><td>Gazebo（Gz）</td><td>精度与资源占用居中，功能比 FlightGear 多</td><td>能同时跑更多架，支持混合机型</td><td>仅 Linux；Ubuntu 20.04 及以上；Gazebo Classic 的继任者</td></tr>
-              <tr id="swarm-b12"><td>Gazebo Classic</td><td>与 Gz 同级：更轻、精度较低</td><td>能同时跑更多架，支持混合机型</td><td>多机脚本默认 3 架，上限 254 架</td></tr>
-              <tr id="swarm-b13"><td>SIH</td><td>最轻，零外部依赖，无头运行，物理在 PX4 内部计算</td><td>可起大量实例；官方多机页写 6 种载具，SIH 专页实际列出 8 种</td><td>只有四旋翼是 Stable 且推荐用于开发，其余机型均为 Experimental</td></tr>
-            </tbody>
-          </table>
+        <div class="callout reveal">
+          <span class="callout-label">待编写 / PLACEHOLDER</span>
+          <p id="swarm-b2">应要求，本章不自动填充内容。正文待编写，完成后将按本站体例补充小节、清单、图表与「依据 / SOURCES」。</p>
         </div>
-        <p class="reveal" id="swarm-b14">顺带记下文档之间的一处出入：官方多机总览页写 SIH「支持全部 6 种载具（quad、hex、plane、tailsitter、standard VTOL、rover）」，而 SIH 专页的载具表列了 8 种（另有 Ackermann 车与涵道风扇，还各带一个光流版本），并明确警告只有四旋翼是 Stable，其余为 Experimental，可能出现不真实的飞行行为。两处对照着看，以专页为准。</p>
 
-        <h3 class="sub-head reveal" id="swarm-s6">Gazebo（Gz）：-i 实例号与 ROS 2 多机</h3>
-        <p class="reveal" id="swarm-b15">Gazebo（Gz）多机仿真只支持 Linux。先 <code>make px4_sitl</code> 构建，然后每个实例在自己的终端里启动，关键是给每个实例一个唯一的 <code>-i &lt;instance&gt;</code> 实例号。如果同时用 ROS 2：第一个终端不要设 <code>PX4_GZ_STANDALONE</code>（由它启动 gz-server），后续实例设 <code>PX4_GZ_STANDALONE=1</code> 复用这个 server。官方的例子是 2 架 X500 四旋翼加 1 架 Cessna 固定翼：</p>
-        <pre class="code-block reveal"><code># 终端 1：启动 gz-server 与实例 1（X500 四旋翼）
-PX4_SYS_AUTOSTART=4001 PX4_SIM_MODEL=gz_x500 ./build/px4_sitl_default/bin/px4 -i 1
-
-# 终端 2：复用已有 gz-server，实例 2 放在 (0,1)
-PX4_GZ_STANDALONE=1 PX4_SYS_AUTOSTART=4001 PX4_GZ_MODEL_POSE="0,1" PX4_SIM_MODEL=gz_x500 ./build/px4_sitl_default/bin/px4 -i 2
-
-# 终端 3：换成固定翼 Cessna，放在 (0,2)
-PX4_GZ_STANDALONE=1 PX4_SYS_AUTOSTART=4003 PX4_GZ_MODEL_POSE="0,2" PX4_SIM_MODEL=gz_rc_cessna ./build/px4_sitl_default/bin/px4 -i 3
-</code></pre>
-        <p class="reveal" id="swarm-b16">几个变量一看就懂：<code>PX4_SYS_AUTOSTART</code> 选载具的启动脚本（4001 是 X500 四旋翼，4003 是 Cessna 固定翼），<code>PX4_SIM_MODEL</code> 选 Gazebo 模型，<code>PX4_GZ_MODEL_POSE="x,y"</code> 指定初始水平位置；不给实例号时默认是 0，与 <code>PX4_SIM_MODEL</code> 联用时 Gazebo 会自动把模型命名为 <code>&lt;模型名&gt;_instance</code>。ROS 2 一侧再起 <code>MicroXRCEAgent udp4 -p 8888</code>，它会自动连上所有实例，各机的话题前缀分别是 <code>/px4_1/…</code>、<code>/px4_2/…</code>、<code>/px4_3/…</code>。</p>
-
-        <h3 class="sub-head reveal" id="swarm-s7">Gazebo Classic：sitl_multiple_run.sh</h3>
-        <p class="reveal" id="swarm-b17">Gazebo Classic 的多机脚本是 <code>Tools/simulation/gazebo-classic/sitl_multiple_run.sh</code>（在 Firmware 仓库根目录运行），用 <code>-s</code> 可以一次混搭多种机型：</p>
-        <pre class="code-block reveal"><code>./Tools/simulation/gazebo-classic/sitl_multiple_run.sh -s "iris:3,plane:2,standard_vtol:3"
-</code></pre>
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">sitl_multiple_run.sh 的参数</caption>
-            <thead>
-              <tr id="swarm-b18"><th scope="col">参数</th><th scope="col">含义</th></tr>
-            </thead>
-            <tbody>
-              <tr id="swarm-b19"><td><code>-m &lt;model&gt;</code></td><td>载具类型：<code>iris</code>（默认）、<code>plane</code>、<code>standard_vtol</code>、<code>rover</code>、<code>r1_rover</code>、<code>typhoon_h480</code></td></tr>
-              <tr id="swarm-b20"><td><code>-n &lt;number&gt;</code></td><td>数量：默认 3，最多 254</td></tr>
-              <tr id="swarm-b21"><td><code>-w &lt;world&gt;</code></td><td>世界场景，如 <code>empty</code>（默认）</td></tr>
-              <tr id="swarm-b22"><td><code>-s "&lt;model&gt;:&lt;n&gt;,…"</code></td><td>混合多机型，覆盖 <code>-m</code> 与 <code>-n</code>，如上面的例子</td></tr>
-              <tr id="swarm-b23"><td><code>-t &lt;target&gt;</code></td><td>构建目标，如 <code>px4_sitl_default</code>（默认）、<code>px4_sitl_nolockstep</code></td></tr>
-              <tr id="swarm-b24"><td><code>-l &lt;label&gt;</code></td><td>模型专属标签，如 <code>rplidar</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="reveal" id="swarm-b25">几条硬规则值得记住：每个实例分配到唯一的 MAVLink 系统 ID，从 2 开始（1 被跳过，以便和 ROS 2 命名空间保持一致）；实例依次占用 UDP 端口 14541–14548，再多的实例都落在 14549；上限 254 是因为 MAVLink 的 <code>MAV_SYS_ID</code> 在同一网络里只支持 255 个值，而第一个还被跳过了。用 QGroundControl 时，下拉框里选中的就是当前的「焦点」飞机。</p>
-
-        <h3 class="sub-head reveal" id="swarm-s8">SIH：最轻的多机方案</h3>
-        <p class="reveal" id="swarm-b26">SIH（Simulation-In-Hardware）把物理模型放在 PX4 内部计算，不需要任何外部仿真器，默认无头运行、资源占用最小，最适合「只想验证多机流程」。官方多机页给出的启动方式如下（以四旋翼为例）：</p>
-        <pre class="code-block reveal"><code># 构建
-make px4_sitl_sih sihsim_quadx
-
-# 一条命令起 3 架
-./Tools/simulation/sitl_multiple_run.sh 3 sihsim_quadx px4_sitl_sih
-
-# 或手动逐实例启动
-./build/px4_sitl_sih/bin/px4 -i 1 -d ./build/px4_sitl_sih/etc
-./build/px4_sitl_sih/bin/px4 -i 2 -d ./build/px4_sitl_sih/etc
-</code></pre>
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">SIH 多实例的端口与命名空间</caption>
-            <thead>
-              <tr id="swarm-b27"><th scope="col">实例</th><th scope="col">MAVLink（18570+N）</th><th scope="col">MAVLink（14540+N）</th><th scope="col">DDS（8888）命名空间</th></tr>
-            </thead>
-            <tbody>
-              <tr id="swarm-b28"><td>0</td><td>18570</td><td>14540</td><td>默认</td></tr>
-              <tr id="swarm-b29"><td>1</td><td>18571</td><td>14541</td><td><code>px4_1</code></td></tr>
-              <tr id="swarm-b30"><td>2</td><td>18572</td><td>14542</td><td><code>px4_2</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="reveal" id="swarm-b31">每个实例有独立的 MAVLink 端口、独立的系统 ID 和独立的 DDS 命名空间，端口随实例号整体平移。SIH 页同时提醒：构建要用 <code>px4_sitl_sih</code> 这个目标，<code>px4_sitl</code> 虽然也能跑，但会连带编译 Gazebo 的库。</p>
-
-        <h3 class="sub-head reveal" id="swarm-s9">多机仿真经验</h3>
-        <p class="reveal" id="swarm-b32">多机仿真和实飞一样，「谁是谁」比「飞得好不好」更先决定成败。下面几条是经验判断，不是官方结论：</p>
-        <div class="heuristic-row reveal">
-          <span class="heuristic-label">经验判断 / 非官方结论</span>
-          <span>先用 2 架跑通系统 ID、端口与地面站连接</span>
-          <span>每架日志分开存（ArduPilot 用 --aircraft NAME）</span>
-          <span>流程验证选 SIH，要画面再上 Gazebo，要气动精度再上 FlightGear</span>
-          <span>多机仿真验证的是管理流程，验证不了气流、链路拥塞与 GPS 多径</span>
-        </div>
-        <p class="reveal" id="swarm-b33">流程在 SITL 里跑熟之后，再带着同一套「系统 ID → 链路 → 逐架起飞」的顺序去第 10 章的<a href="real-flight-multi.html">多机实飞</a>现场。</p>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          ArduPilot 的 Swarming 说明与两组示例命令（<code>--count</code>、<code>--auto-sysid</code>、<code>--location</code>、<code>--auto-offset-line</code>、<code>--mcast</code>、<code>--swarm Tools/autotest/swarminit.txt</code>）以及「仅支持同类型载具」「队形文件格式写在文件头部」出自 <a href="https://ardupilot.org/dev/docs/using-sitl-for-ardupilot-testing.html" target="_blank" rel="noopener">Using SITL for ArduPilot Testing</a>；<code>-I n</code> 端口平移出自 <a href="https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html" target="_blank" rel="noopener">SITL 总览页</a>；控制多机指向 <a href="https://ardupilot.org/mavproxy/docs/getting_started/multi.html" target="_blank" rel="noopener">MAVProxy Multiple Vehicle Guide</a>。PX4 四方案的取舍与「SIH 6 种载具」出自 <a href="https://docs.px4.io/main/en/simulation/multi-vehicle-simulation.html" target="_blank" rel="noopener">PX4 Multi-Vehicle Simulation</a>；Gazebo 多机命令与 <code>-i</code>、<code>PX4_GZ_STANDALONE</code>、<code>PX4_GZ_MODEL_POSE</code>、<code>MicroXRCEAgent</code>、<code>/px4_1/…</code> 话题出自 <a href="https://docs.px4.io/main/en/sim_gazebo_gz/multi_vehicle_simulation.html" target="_blank" rel="noopener">Multi-Vehicle Simulation with Gazebo</a>；Gazebo Classic 的脚本参数、系统 ID 从 2 起、端口 14541–14549 与 254 上限出自 <a href="https://docs.px4.io/main/en/sim_gazebo_classic/multi_vehicle_simulation.html" target="_blank" rel="noopener">Multi-Vehicle Simulation with Gazebo Classic</a>；SIH 的启动命令、端口表、8 种载具（仅四旋翼 Stable）与「用 <code>px4_sitl_sih</code> 目标」出自 <a href="https://docs.px4.io/main/en/sim_sih/" target="_blank" rel="noopener">PX4 SIH</a> 页。最后一行经验判断非官方结论。
-        </div>
       </section>
 
         <nav class="pager" aria-label="章节翻页">

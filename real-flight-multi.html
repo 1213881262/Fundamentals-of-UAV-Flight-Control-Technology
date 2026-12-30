@@ -5,10 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>多机实飞 · 仿真与实战 · 飞控实验室</title>
-  <meta name="description" content="多机实飞：设备清单、MAV_SYSID 与 NetID 分组、Mission Planner 多机连接与切机、GUIDED 起飞与手动接管，以及多机现场经验。" />
+  <meta name="description" content="多机实飞：仿真与实战预留章节，目录与页面结构已就位，正文内容待编写。" />
   <meta name="theme-color" content="#0a0f15" />
   <meta property="og:title" content="多机实飞 · 仿真与实战 · 飞控实验室" />
-  <meta property="og:description" content="多机实飞：设备清单、MAV_SYSID 与 NetID 分组、Mission Planner 多机连接与切机、GUIDED 起飞与手动接管，以及多机现场经验。" />
+  <meta property="og:description" content="多机实飞：仿真与实战预留章节，目录与页面结构已就位，正文内容待编写。" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f15'/%3E%3Cg fill='none' stroke='%234fe3c1' stroke-width='2.4'%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke-opacity='.55'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='44' cy='20' r='7'/%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/css/main.css" />
@@ -116,16 +116,7 @@
             <span aria-hidden="true">/</span><a href="simulation.html">仿真与实战</a>
             <span aria-hidden="true">/</span><span aria-current="page">多机实飞</span>
           </nav>
-        <p class="side-label">ON THIS PAGE / 本页</p>
-        <div class="side-group">
-          <p class="side-group-label">本章目录</p>
-          <a class="side-link side-sub" href="#rfm-s2"><span class="side-num">01</span>设备清单：一套系统要准备什么</a>
-          <a class="side-link side-sub" href="#rfm-s3"><span class="side-num">02</span>地面准备：先让每架飞机「有名有姓」</a>
-          <a class="side-link side-sub" href="#rfm-s9"><span class="side-num">03</span>起飞、切机与手动接管</a>
-          <a class="side-link side-sub" href="#rfm-s15"><span class="side-num">04</span>进阶：Follow 模式、Swarming 与 MAVProxy</a>
-          <a class="side-link side-sub" href="#rfm-s16"><span class="side-num">05</span>多机现场经验</a>
-        </div>
-        <p class="side-label side-label-secondary">ALL PAGES / 全书</p>
+        <p class="side-label">ALL PAGES / 全书</p>
         <div class="side-group">
           <p class="side-group-label">总览</p>
           <a class="side-link" href="index.html"><span class="side-num">00</span>系统总览</a>
@@ -166,67 +157,15 @@
       <section class="content-section" id="rfm">
         <header class="section-head reveal">
           <p class="section-index">10 / REAL FLIGHT · MULTI</p>
-          <h1 id="rfm-s1">多机实飞：一套地面站，多架飞机</h1>
-          <p class="section-lead" id="rfm-b1">多机实飞和单机实飞在飞控层面没有区别，难点全部在「管理」：谁是谁、谁的链路是谁的、谁先飞。只要系统 ID 和链路分组没做好，后面每一步都会踩坑。</p>
+          <h1 id="rfm-s1">多机实飞</h1>
+          <p class="section-lead" id="rfm-b1">本章为预留章节：页面与目录结构已就位，正文内容待编写。</p>
         </header>
 
-        <h3 class="sub-head reveal" id="rfm-s2">设备清单：一套系统要准备什么</h3>
-        <p class="reveal" id="rfm-b2">ArduPilot 官方的「Multi-Vehicle Flying」先列设备。和单机相比，多出来的只有三类东西：能让每架飞机各连各的遥测链路、能同时显示和控制多架飞机的多机地面站，以及每架飞机自己的遥控器。</p>
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">多机实飞的设备清单与两种遥测链路方案</caption>
-            <thead>
-              <tr id="rfm-b3"><th scope="col">类别</th><th scope="col">方案</th><th scope="col">说明</th></tr>
-            </thead>
-            <tbody>
-              <tr id="rfm-b4"><td>遥测链路 · 多对独立电台</td><td>每架飞机一条数传链路，按「对数」准备（例如两倍于飞机数量的电台，一发一收为一对）；每对电台占用地面站一个 USB 口，数量多时用一个 USB HUB 扩展</td><td>配置最直观，链路彼此物理隔离</td></tr>
-              <tr id="rfm-b5"><td>遥测链路 · Mesh 组网电台</td><td>DroneBridge（ESP32）、RFD900 等支持 Mesh 组网的电台：每架飞机一个节点，地面站电脑再加一个节点</td><td>多机共用一张网络，节点更少</td></tr>
-              <tr id="rfm-b6"><td>地面站</td><td>支持同时显示与控制多架飞机的 GCS，例如 Mission Planner、QGroundControl</td><td>下文以 Mission Planner 为例</td></tr>
-              <tr id="rfm-b7"><td>遥控器</td><td>每架飞机一个</td><td>手动接管靠它</td></tr>
-            </tbody>
-          </table>
+        <div class="callout reveal">
+          <span class="callout-label">待编写 / PLACEHOLDER</span>
+          <p id="rfm-b2">应要求，本章不自动填充内容。正文待编写，完成后将按本站体例补充小节、清单、图表与「依据 / SOURCES」。</p>
         </div>
 
-        <h3 class="sub-head reveal" id="rfm-s3">地面准备：先让每架飞机「有名有姓」</h3>
-        <p class="reveal" id="rfm-b8">官方文档的 Pre-Flight Setup 只有五步，核心是两件事：给每架飞机一个唯一的系统 ID，给每条链路一个唯一的信道。</p>
-        <ol class="step-list reveal">
-          <li id="rfm-b9"><span class="step-num">1</span><div><h4 id="rfm-s4">设置唯一的 MAV_SYSID</h4><p id="rfm-b10">逐架连接飞控，把 <code>MAV_SYSID</code> 设为互不相同的值：第一架 1、第二架 2，以此类推。系统 ID 是地面站区分飞机的唯一凭据。</p></div></li>
-          <li id="rfm-b11"><span class="step-num">2</span><div><h4 id="rfm-s5">为每对 SiK 电台设置唯一 NetID</h4><p id="rfm-b12">第一对电台的 <code>NetID</code> 设为 23，第二对设为 24……同一个 NetID 的电台会互相通信，不同 NetID 才彼此隔离。</p></div></li>
-          <li id="rfm-b13"><span class="step-num">3</span><div><h4 id="rfm-s6">每对电台一端接飞机，一端接地面站电脑</h4><p id="rfm-b14">按「对」逐一接好；地面站一侧的 USB 口不够就用 USB HUB。</p></div></li>
-          <li id="rfm-b15"><span class="step-num">4</span><div><h4 id="rfm-s7">在 Mission Planner 中连接每一路</h4><p id="rfm-b16">在 Connect 按钮左侧点鼠标右键，选「Connection Options」，勾选每个遥测电台所在的 COM 口，然后点 Connect。</p></div></li>
-          <li id="rfm-b17"><span class="step-num">5</span><div><h4 id="rfm-s8">确认所有飞机都出现在地图上</h4><p id="rfm-b18">并在连接下拉框中各自可选。如果链路偏忙，可把每架飞机的遥测数据速率调低，减轻网络流量。</p></div></li>
-        </ol>
-
-        <h3 class="sub-head reveal" id="rfm-s9">起飞、切机与手动接管</h3>
-        <p class="reveal" id="rfm-b19">多机时，Mission Planner 用「连接下拉框」决定当前显示和控制的是哪一架飞机；所谓切机，就是切换这个下拉框。官方给出的 Copter 最小测试流程只有五步，每一步都只作用于当前选中的那一架：</p>
-        <ol class="step-list reveal">
-          <li id="rfm-b20"><span class="step-num">1</span><div><h4 id="rfm-s10">逐架切到 GUIDED</h4><p id="rfm-b21">每架飞机都要切到 GUIDED 模式，才会接受地面站发出的位置指令。</p></div></li>
-          <li id="rfm-b22"><span class="step-num">2</span><div><h4 id="rfm-s11">逐架起飞</h4><p id="rfm-b23">在地图上点右键，选「Takeoff」，输入 2 m。一次只起飞一架。</p></div></li>
-          <li id="rfm-b24"><span class="step-num">3</span><div><h4 id="rfm-s12">Fly to Here</h4><p id="rfm-b25">先选中目标飞机的连接，再在地图上右键选「Fly to Here」，把它移到目标点。</p></div></li>
-          <li id="rfm-b26"><span class="step-num">4</span><div><h4 id="rfm-s13">用 Land 或 RTL 结束</h4><p id="rfm-b27">把每架飞机的模式改为 Land 或 RTL，让飞机自己降落或返航。</p></div></li>
-          <li id="rfm-b28"><span class="step-num">5</span><div><h4 id="rfm-s14">手动接管</h4><p id="rfm-b29">随时用这架飞机自己的遥控器切到 AltHold、Loiter 等手动模式，重新拿回控制权——这就是每架都要配遥控器的原因。</p></div></li>
-        </ol>
-        <p class="reveal" id="rfm-b30">使用 QGroundControl 时逻辑相同：多机场景下用下拉框选择当前「焦点」飞机（in focus），之后的指令只作用于它。</p>
-
-        <h3 class="sub-head reveal" id="rfm-s15">进阶：Follow 模式、Swarming 与 MAVProxy</h3>
-        <p class="reveal" id="rfm-b31">官方多机页面指向两个延伸方向：Mission Planner 的 <a href="https://ardupilot.org/planner/docs/swarming.html" target="_blank" rel="noopener">Swarming</a>（把任务分发给多架飞机）与 <a href="https://ardupilot.org/copter/docs/follow-mode.html" target="_blank" rel="noopener">Follow 模式</a>（飞机跟随地面目标）；命令行一侧则由 <a href="https://ardupilot.org/mavproxy/docs/getting_started/multi.html" target="_blank" rel="noopener">MAVProxy 的 Multiple Vehicle Guide</a> 覆盖。它们都适合在 SITL 里先演练——第 13 章的 <a href="sitl-multi.html">SITL 多机</a>就是实飞前最好的排练场。</p>
-
-        <h3 class="sub-head reveal" id="rfm-s16">多机现场经验</h3>
-        <p class="reveal" id="rfm-b32">官方文档给的是最小可用流程。实飞现场还有几条经验，能显著减少「互相干扰」和「分不清谁是谁」：</p>
-        <div class="heuristic-row reveal">
-          <span class="heuristic-label">经验判断 / 非文档结论</span>
-          <span>起飞一架、悬停确认，再上下一架</span>
-          <span>空域分层：不同高度或水平间隔</span>
-          <span>提前做数传拉距与信道规划</span>
-          <span>每架电池单独记录，先落低电量的</span>
-          <span>事先排好「谁先落」的顺序</span>
-        </div>
-        <p class="reveal" id="rfm-b33">这五条都可以在 SITL 多机里先走一遍流程：系统 ID 分配、连接顺序、逐架起飞与降落。仿真里跑顺了，现场才只需要对付风。</p>
-
-        <div class="refs reveal">
-          <span class="refs-label">依据 / SOURCES</span>
-          设备清单、Pre-Flight Setup 五步、Mission Planner 的连接选项与连接下拉框、Copter 的 GUIDED / Takeoff（2 m）/ Fly to Here / Land·RTL / 手动接管流程，均出自 ArduPilot 官方 <a href="https://ardupilot.org/copter/docs/common-multi-vehicle-flying.html" target="_blank" rel="noopener">Multi-Vehicle Flying</a> 页面（该页同时注明其示例已被 50 架编队演示大幅超越）；<a href="https://ardupilot.org/copter/docs/follow-mode.html" target="_blank" rel="noopener">Follow 模式</a>、<a href="https://ardupilot.org/planner/docs/swarming.html" target="_blank" rel="noopener">Mission Planner Swarming</a> 与 <a href="https://ardupilot.org/mavproxy/docs/getting_started/multi.html" target="_blank" rel="noopener">MAVProxy Multiple Vehicle Guide</a> 为该页指向的延伸资料。QGroundControl 用下拉框切换「焦点」飞机的说法，来自 PX4 <a href="https://docs.px4.io/main/en/simulation/multi-vehicle-simulation.html" target="_blank" rel="noopener">Multi-Vehicle Simulation</a> 文档中对 QGroundControl 行为的描述。「现场经验」一行是经验判断，不是文档结论。
-        </div>
       </section>
 
         <nav class="pager" aria-label="章节翻页">
